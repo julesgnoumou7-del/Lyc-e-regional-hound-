@@ -4,237 +4,230 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>LYCÉE RÉGIONAL DE HOUNDÉ • PRO+</title>
+<meta name="author" content="LYCEE REGIONAL DE HOUNDE">
+<meta name="description" content="Outil interne LYCÉE RÉGIONAL DE HOUNDÉ - Accès réservé">
+<title>LYCÉE RÉGIONAL DE HOUNDÉ • PRO+ ✨</title>
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{margin:0;background:linear-gradient(180deg,#0b2a5b 0%,#eef2ff 15%,#fefce8 100%);color:#111;padding-bottom:30px}
-header{background:linear-gradient(135deg,#050f2a 0%,#0b2a5b 35%,#1e40af 65%,#0b2a5b 100%);color:#fff;padding:20px 14px 16px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.45);border-bottom:5px solid gold;position:relative}
-header::after{content:"PRO+ • OFFICIEL • HOUNDÉ";position:absolute;top:8px;right:10px;font-size:9px;background:gold;color:#0b2a5b;padding:3px 8px;border-radius:20px;font-weight:900}
-header img{width:82px;height:82px;border-radius:50%;object-fit:cover;background:#fff;border:4px solid gold}
-header h1{margin:8px 0 0;font-size:23px;letter-spacing:1px}
-header p{margin:4px;font-size:13px;opacity:.95}
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif} body{margin:0;background:linear-gradient(180deg,#0b2a5b 0%,#eef2ff 15%,#fefce8 100%);color:#111;padding-bottom:20px;-webkit-user-select:none;user-select:none}
+header{background:linear-gradient(135deg,#050f2a 0%,#0b2a5b 35%,#1e40af 65%,#0b2a5b 100%);color:#fff;padding:20px 14px 16px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.45);border-bottom:5px solid gold;position:relative;overflow:hidden}
+header::after{content:"PRO+ • OFFICIEL • HOUNDÉ";position:absolute;top:8px;right:10px;font-size:9px;background:gold;color:#0b2a5b;padding:3px 8px;border-radius:20px;font-weight:900;letter-spacing:.5px}
+header img{width:82px;height:82px;border-radius:50%;object-fit:cover;background:#fff;border:4px solid gold;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+header h1{margin:8px 0 0;font-size:23px;letter-spacing:1px;text-shadow:0 2px 6px rgba(0,0,0,.4)} header p{margin:4px;font-size:13px;opacity:.95}
+.watermark{position:fixed;bottom:8px;right:8px;font-size:10px;opacity:.75;z-index:999;background:#fff;padding:5px 10px;border-radius:20px;border:1px solid gold;box-shadow:0 2px 8px rgba(0,0,0,.15);font-weight:700}
 .card{background:#fff;margin:12px;border-radius:20px;padding:15px;box-shadow:0 6px 22px rgba(11,42,91,.13);border:1px solid #e0e7ff}
 .card h3{color:#0b2a5b;font-size:17px;margin-top:0}
-.btn{border:0;padding:12px 15px;border-radius:13px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.14);width:100%}
+.btn{border:0;padding:12px 15px;border-radius:13px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.14)}
 .btn:active{transform:scale(.97)}
-.btn-blue{background:linear-gradient(135deg,#0b2a5b,#2563eb);color:#fff}
-.btn-gold{background:linear-gradient(135deg,#facc15,#f59e0b);color:#111}
-.btn-red{background:linear-gradient(135deg,#e11d48,#be123c);color:#fff}
-.btn-green{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff}
-.btn-gray{background:#eef2ff;color:#0b2a5b}
-.btn-orange{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff}
-input,select,textarea{width:100%;padding:11px;margin:5px 0;border:2px solid #e2e8f0;border-radius:12px;background:#f8fafc;font-size:15px}
-input:focus,select:focus{border-color:#2563eb;outline:none;background:#fff}
-.flex{display:flex;gap:8px;flex-wrap:wrap}
-.avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#ddd;border:3px solid gold}
-.student{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#ffffff,#eff6ff);padding:11px;border-radius:15px;margin:7px 0;border:1px solid #dbeafe}
+.btn-blue{background:linear-gradient(135deg,#0b2a5b,#2563eb);color:#fff}.btn-gold{background:linear-gradient(135deg,#facc15,#f59e0b);color:#111}.btn-red{background:linear-gradient(135deg,#e11d48,#be123c);color:#fff}.btn-green{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff}.btn-gray{background:#eef2ff;color:#0b2a5b}.btn-orange{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff}
+input,select,textarea{width:100%;padding:11px;margin:5px 0;border:2px solid #e2e8f0;border-radius:12px;background:#f8fafc;font-size:15px} input:focus,select:focus{border-color:#2563eb;outline:none;background:#fff}
+.flex{display:flex;gap:8px;flex-wrap:wrap}.avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#ddd;border:3px solid gold;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.student{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#ffffff,#eff6ff);padding:11px;border-radius:15px;margin:7px 0;border:1px solid #dbeafe;cursor:pointer;box-shadow:0 2px 6px rgba(11,42,91,.06)}
 .student.absent{background:linear-gradient(90deg,#fff1f2,#ffe4e6);border:2px solid #e11d48}
-.numero{background:linear-gradient(135deg,#0b2a5b,#2563eb);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0}
+.numero{background:linear-gradient(135deg,#0b2a5b,#2563eb);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;box-shadow:0 2px 6px rgba(11,42,91,.3)}
 .numero.absent{background:#e11d48}
-.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #e2e8f0;padding:7px;text-align:left} th{background:#0b2a5b;color:#fff}
+.hidden{display:none} .alert{border:2px solid #e11d48;background:#fff1f2;animation:blink 1s infinite;border-radius:12px} @keyframes blink{50%{background:#ffe4e6}}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;background:#fff;border-radius:14px;margin:10px;box-shadow:0 3px 12px rgba(0,0,0,.09);border:1px solid #e0e7ff}
-.pro-header{background:linear-gradient(90deg,#0b2a5b,#2563eb,#f59e0b);color:#fff;padding:8px 12px;border-radius:12px;font-size:12px;font-weight:800;text-align:center;margin:0 12px}
+.moncompte{background:linear-gradient(135deg,#fffbeb,#fef9c3);border:2px solid gold}
+.abandon-card{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:2px solid #fb923c}
+.expulse-card{background:linear-gradient(135deg,#fff1f2,#ffe4e6);border:2px solid #fda4af}
+.appel-card{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:2px solid #2563eb}
+.pro-badge{background:linear-gradient(135deg,#0b2a5b,#f59e0b);color:#fff;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:.5px}
+.badge-az{background:#0b2a5b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.badge-vert{background:#dcfce7;color:#166534;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.badge-rouge{background:#ffe4e6;color:#991b1b;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.absent-jour{background:#fff1f2;border:2px solid #e11d48;border-radius:14px;padding:10px;margin-top:10px}
+.recherche{border:2px solid #2563eb!important;background:#fff!important;font-size:16px}
 .choix-role{flex:1;padding:16px;font-size:18px}
-.watermark{position:fixed;bottom:8px;right:8px;font-size:10px;z-index:999;background:#fff;padding:5px 10px;border-radius:20px;border:1px solid gold;font-weight:700}
+.pro-header{background:linear-gradient(90deg,#0b2a5b,#2563eb,#f59e0b);color:#fff;padding:8px 12px;border-radius:12px;font-size:12px;font-weight:800;text-align:center;margin:0 12px}
 </style>
 </head>
 <body>
 <div class="watermark">✨ LYCÉE RÉGIONAL DE HOUNDÉ • PRO+ • Protégé • Officiel</div>
-
 <header>
 <label style="cursor:pointer">📸 Logo<br>
-<img id="logoImg" src="https://via.placeholder.com/82?text=LRH" alt="Logo">
-<input type="file" id="logoInput" accept="image/*" hidden>
+<img id="logoImg" src="https://via.placeholder.com/70?text=LRH" onclick="document.getElementById('logoInput').click()">
+<input type="file" id="logoInput" accept="image/*" hidden onchange="loadImg(this,'logoImg','logo')">
 </label>
 <h1>LYCÉE RÉGIONAL DE HOUNDÉ</h1>
 <p>✨ Studio Absences • Conseiller & Surveillants • Année <span id="anneeLabel">2026-2027</span> ✨</p>
-<select id="anneeSelect"></select>
-<div class="flex" style="margin-top:8px">
-<input type="text" id="nouvelleAnnee" placeholder="Ex: 2035-2036" style="flex:1">
-<button type="button" class="btn btn-gold" id="btnAjoutAnnee" style="width:110px">+ ANNÉE ∞</button>
+<select id="anneeSelect" onchange="changerAnnee(this.value)"></select>
+<div style="display:flex;gap:6px;margin-top:6px">
+<input id="nouvelleAnneeInput" placeholder="Ex: 2035-2036" style="background:#fff;margin:0;padding:9px;font-size:14px">
+<button onclick="ajouterAnnee()" style="width:auto;padding:9px 12px;border-radius:10px;border:0;background:gold;font-weight:800;cursor:pointer">+ ANNÉE ∞</button>
 </div>
-<p style="font-size:12px;text-align:left">♾️ Années infinies : de 2020 jusqu'à 2100 + tu peux ajouter la tienne</p>
+<p style="font-size:11px;opacity:.8;margin:4px 0 0">♾️ Années infinies : de 2020 jusqu'à 2100 + tu peux ajouter la tienne</p>
 </header>
+<div class="pro-header">🏆 VERSION PRO+ • SÉCURISÉE • RÉSERVÉE À L'ÉQUIPE DE SURVEILLANCE • NE PAS PARTAGER 🏆</div>
 
-<p class="pro-header">🏆 VERSION PRO+ • SÉCURISÉE • RÉSERVÉE À L'ÉQUIPE DE SURVEILLANCE • NE PAS PARTAGER 🏆</p>
-
-<!-- ===== CONNEXION ===== -->
-<div class="card" id="blocConnexion">
-<h3 style="text-align:center;font-size:20px">🔐 Connexion Sécurisée PRO+</h3>
-<p style="text-align:center;font-size:18px">Qui es-tu ?<br>Tape <b>C</b> pour Conseiller, <b>1</b> pour Surveillant 1, <b>2</b> pour Surveillant 2</p>
+<div id="login" class="card" style="text-align:center;border:2px solid #0b2a5b">
+<h2 style="color:#0b2a5b">🔐 Connexion Sécurisée PRO+</h2>
+<div id="etape1">
+<p><b>Qui es-tu ?</b><br>Tape <b>C</b> pour Conseiller, <b>1</b> pour Surveillant 1, <b>2</b> pour Surveillant 2</p>
 <div class="flex">
-<button type="button" class="btn btn-blue choix-role" id="btnC">👑 C<br>CONSEILLER</button>
-<button type="button" class="btn btn-gold choix-role" id="btnS1">1<br>SURVEILLANT 1</button>
-<button type="button" class="btn btn-orange choix-role" id="btnS2">2<br>SURVEILLANT 2</button>
+<button class="btn btn-blue choix-role" onclick="choisirRole('conseiller')">👑 C<br><small>CONSEILLER</small></button>
+<button class="btn btn-gray choix-role" onclick="choisirRole('s1')">1<br><small>SURVEILLANT 1</small></button>
+<button class="btn btn-gray choix-role" onclick="choisirRole('s2')">2<br><small>SURVEILLANT 2</small></button>
 </div>
-<input type="text" id="qui" placeholder="C, 1 ou 2" readonly>
-<button type="button" class="btn btn-green" id="btnContinuer" style="font-size:18px;padding:16px">CONTINUER ➜</button>
-<p id="msgErreur" style="color:red;text-align:center;font-weight:bold;display:none">Choisis d'abord C, 1 ou 2 !</p>
+<p style="font-size:12px;color:#666">Ou tape au clavier :</p>
+<input id="choixClavier" placeholder="Tape C, 1 ou 2 puis CONTINUER" maxlength="1">
+<button class="btn btn-blue" onclick="choisirParClavier()">CONTINUER ➜</button>
+</div>
+<div id="etape2" class="hidden">
+<p id="texteEtape2" style="font-weight:800;color:#0b2a5b;font-size:17px"></p>
+<p style="font-size:13px;color:#666">Entre TON code secret. Personne d'autre ne le voit.</p>
+<input id="codeLogin" type="password" placeholder="Ton code secret">
+<button class="btn btn-blue" onclick="validerCode()">ENTRER ➜ ✨</button>
+<button class="btn btn-gray" onclick="retourEtape1()">← Retour</button>
+<p id="loginMsg" style="color:red"></p>
+</div>
 </div>
 
-<!-- ===== DASHBOARD ===== -->
-<div id="blocDashboard" class="hidden">
-<div class="topbar">
-<span id="texteBienvenue">Bienvenue</span>
-<button type="button" class="btn btn-red" id="btnDeconnexion" style="width:auto;padding:8px 14px">Déconnexion</button>
-</div>
-
-<div class="card">
-<h3>➕ Ajouter un élève</h3>
-<input type="text" id="nomEleve" placeholder="Nom et prénom de l'élève">
-<select id="classeEleve">
-<option>4ème A</option><option>4ème B</option><option>4ème C</option><option>3ème A</option><option>3ème B</option><option>6ème A</option><option>6ème B</option><option>5ème A</option><option>5ème B</option><option>2nde A</option><option>1ère A</option><option>Tle A</option>
-</select>
-<button type="button" class="btn btn-blue" id="btnAjoutEleve">Ajouter l'élève</button>
-</div>
+<div id="app" class="hidden">
+<div class="topbar"><b id="qui" style="color:#0b2a5b">👑 Conseiller</b><span class="pro-badge">PRO+ ✅</span><button class="btn btn-gray" onclick="logout()">Déconnexion</button></div>
 
 <div class="card">
-<h3>🔍 Rechercher un élève</h3>
-<input type="text" id="recherche" placeholder="Tape le nom...">
+<h3>🏫 ÉQUIPE DE SURVEILLANCE 💙💛 <span class="pro-badge">PRO+</span></h3>
 <div class="flex">
-<button type="button" class="btn btn-gray" id="btnTous">Tous</button>
-<button type="button" class="btn btn-red" id="btnAbsents">Absents du jour</button>
-<button type="button" class="btn btn-green" id="btnPresents">Présents</button>
+<div style="flex:1;text-align:center;background:#fffbeb;padding:10px;border-radius:14px;border:1px solid #fde68a"><img id="imgConseiller" class="avatar" src="https://via.placeholder.com/54?text=C"><br><b>👑 CONSEILLER</b><br><span id="nomConseiller" style="font-weight:800;color:#0b2a5b">M. Kaboré</span><br><input type="file" accept="image/*" onchange="loadImg(this,'imgConseiller','conseiller')"></div>
+<div style="flex:1;text-align:center;background:#eff6ff;padding:10px;border-radius:14px;border:1px solid #bfdbfe"><img id="imgS1" class="avatar" src="https://via.placeholder.com/54?text=S1"><br><b>SURVEILLANT 1</b><br><span id="nomS1" style="font-weight:800;color:#0b2a5b">M. Ouédraogo</span><br><input type="file" accept="image/*" onchange="loadImg(this,'imgS1','s1')"></div>
+<div style="flex:1;text-align:center;background:#f0fdf4;padding:10px;border-radius:14px;border:1px solid #bbf7d0"><img id="imgS2" class="avatar" src="https://via.placeholder.com/54?text=S2"><br><b>SURVEILLANT 2</b><br><span id="nomS2" style="font-weight:800;color:#0b2a5b">Mme Sawadogo</span><br><input type="file" accept="image/*" onchange="loadImg(this,'imgS2','s2')"></div>
+</div>
+<p style="font-size:12px;color:#666;text-align:center">Chacun change SON nom dans MON COMPTE ci-dessous.</p>
+</div>
+
+<div class="card moncompte">
+<h3>⚙️ MON COMPTE - Changer MON nom + MON code ✨</h3>
+<p style="font-size:13px">Tu es : <b id="monRoleAffiche" style="color:#0b2a5b">Conseiller</b></p>
+<label>✏️ Mon nouveau nom :</label>
+<input id="nouveauNom" placeholder="Écris ton nouveau nom">
+<input id="ancienCode" type="password" placeholder="Ancien code">
+<input id="nouveauCode" type="password" placeholder="Nouveau code">
+<button class="btn btn-gold" onclick="changerMonCompte()">✅ CHANGER MON NOM + MON CODE</button>
+<p id="msgCompte"></p>
+</div>
+
+<div class="card" style="border:2px solid #e11d48">
+<h3>🔐 VERROUILLAGE ANNÉE + EMPREINTE CONSEILLER SEUL 🛡️</h3>
+<p>Code Secret : <b id="codeSecretLabel">••••</b> <button class="btn btn-gray" onclick="changerCodeSecret()">Changer</button></p>
+<input id="codeVerrou" type="password" placeholder="Entre Code Secret pour verrouiller">
+<button class="btn btn-red" onclick="verrouillerAnnee()">🔒 VERROUILLER L'ANNÉE</button>
+<button class="btn btn-green" onclick="deverrouillerEmpreinte()">👆 DÉVERROUILLER AVEC EMPREINTE + CODE</button>
+<p id="etatVerrou">État : 🟢 ANNÉE OUVERTE - On peut modifier</p>
+</div>
+
+<div class="card">
+<h3>📚 CLASSES - LYCÉE RÉGIONAL DE HOUNDÉ</h3>
+<div class="flex"><input id="nouvelleClasse" placeholder="Ex: 2nde A" style="flex:1"><button class="btn btn-blue" onclick="ajouterClasse()">+ CLASSE</button></div>
+<div id="listeClasses" class="flex"></div>
+</div>
+
+<div class="card appel-card">
+<h3>📋 FAIRE L'APPEL RAPIDE - CONSEILLER 👑</h3>
+<p style="font-size:13px;background:#fff;padding:8px;border-radius:10px">👆 <b>Choisis la classe, la matière, l'heure, puis clique sur les absents.</b> Ça écrit ABSENT tout seul !</p>
+<label>Classe pour l'appel :</label>
+<select id="classeAppel"><option>2nde A</option><option>2nde B</option><option>1ère A</option><option>Tle A</option></select>
+<div class="flex">
+<div style="flex:1"><label>Jour :</label><select id="jourAppel"><option>Lundi</option><option>Mardi</option><option>Mercredi</option><option>Jeudi</option><option>Vendredi</option><option>Samedi</option></select></div>
+<div style="flex:1"><label>Matière :</label><select id="matiereAppel"><option>Maths</option><option>Français</option><option>Anglais</option><option>Physique-Chimie</option><option>SVT</option><option>Histoire-Géo</option><option>Philosophie</option><option>EPS</option><option>Allemand</option><option>Espagnol</option><option>Informatique</option><option>Autre</option></select></div>
+</div>
+<label>🕐 Horaire :</label>
+<select id="horaireAppel"><option>7h - 8h</option><option>8h - 9h</option><option>9h - 10h</option><option>10h - 11h</option><option>11h - 12h</option><option>12h - 13h</option><option>13h - 14h</option><option>14h - 15h</option><option>15h - 16h</option><option>16h - 17h</option><option>17h - 18h</option></select>
+<button class="btn btn-blue" onclick="ouvrirAppel()">📋 OUVRIR LA LISTE D'APPEL DE CETTE CLASSE</button>
+<div id="zoneAppel" class="hidden">
+<p style="font-weight:800;color:#0b2a5b">👆 CLIQUE SUR L'ÉLÈVE ABSENT !</p>
+<input id="rechercheAppel" class="recherche" placeholder="🔍 Rechercher un élève dans l'appel... Ex: Gn Juste" oninput="filtrerAppel=this.value;afficherAppel()">
+<div id="listeAppel"></div>
+<div class="absent-jour">
+<h3 style="margin:0;color:#991b1b">📕 LISTE DES ABSENTS DU JOUR - <span id="titreAbsJour"></span> <span id="compteurAbsJour" style="background:#e11d48;color:#fff;padding:2px 10px;border-radius:20px">0</span></h3>
+<div id="listeAbsJour"></div>
+<button class="btn btn-green" onclick="validerAppel()">✅ VALIDER L'APPEL DU JOUR</button>
+<button class="btn btn-gray" onclick="reinitialiserAppel()">🔄 REMETTRE TOUT LE MONDE PRÉSENT</button>
+</div>
 </div>
 </div>
 
 <div class="card">
-<h3>📋 Liste des élèves - <span id="compteur">0 élève</span></h3>
-<div id="listeEleves"><p style="text-align:center;color:gray">Aucun élève pour le moment.<br>Ajoute un élève ci-dessus.</p></div>
+<h3>➕ AJOUTER UN ÉLÈVE - <span id="classeActive">2nde A</span></h3>
+<input id="nomEleve" placeholder="Nom">
+<input id="prenomEleve" placeholder="Prénom">
+<input id="parentEleve" placeholder="Nom du parent">
+<input id="telParent" placeholder="Téléphone du parent">
+<label>📸 Photo élève <input type="file" id="photoEleve" accept="image/*"></label>
+<label><input type="checkbox" id="estChef"> ⭐ Chef de classe (max 2)</label>
+<button class="btn btn-green" onclick="ajouterEleve()">✅ AJOUTER ÉLÈVE</button>
 </div>
 
 <div class="card">
-<h3>📊 Résumé du jour</h3>
-<p id="resumeJour">Présents : 0 | Absents : 0 | Total : 0</p>
-<button type="button" class="btn btn-gold" id="btnExporter">📤 Copier le résumé pour WhatsApp</button>
+<h3>👨‍🎓 LISTE DE CLASSE - ÉLÈVES - <span id="classeActive2">2nde A</span> <span id="totalClasse"></span> <span class="badge-az">A → Z AUTOMATIQUE</span></h3>
+<label>🔍 BARRE DE RECHERCHE - Pour trouver vite un élève dans cette classe :</label>
+<input id="rechercheEleve" class="recherche" placeholder="🔍 Tape le nom... Ex: Gn Juste, Diallo, Zongo..." oninput="filtrerListe=this.value;renderAll()">
+<p style="font-size:12px;color:#0b2a5b;background:#eff6ff;padding:8px;border-radius:10px">📋 <b>Classement A → Z</b> avec N° 1, 2, 3... • Tape 2-3 lettres et l'élève apparaît tout seul.</p>
+<div id="listeEleves"></div>
 </div>
+
+<div class="card expulse-card">
+<h3>🚫 ÉLÈVES EXPULSÉS</h3>
+<div id="listeExpulses"><i>Aucun expulsé</i></div>
+</div>
+
+<div class="card abandon-card">
+<h3>🏃 ÉLÈVES EN ABANDON 🧡</h3>
+<p style="font-size:12px;color:#9a3412">Les élèves qui ont quitté le lycée. On garde leur fiche, on ne les efface pas.</p>
+<div id="listeAbandons"><i>Aucun abandon</i></div>
+</div>
+
+<div class="card">
+<h3>📉 BILAN TRIMESTRE - POINTS À RETIRER</h3>
+<p>Règle : 1 absence Non Justifiée = <input id="reglePoints" type="number" value="2" style="width:60px"> points <button class="btn btn-gray" onclick="calculerBilan()">Calculer</button></p>
+<div id="bilan"></div>
+<button class="btn btn-blue" onclick="window.print()">🖨️ IMPRIMER BILAN + LOGO HOUNDÉ</button>
+</div>
+
+<div class="card">
+<h3>🚨 ALERTE INTELLIGENTE DU CONSEILLER</h3>
+<p>Si <input id="seuilAbs" type="number" value="3" style="width:60px"> absences Non Justifiées en <input id="seuilJours" type="number" value="7" style="width:60px"> jours → ALERTE</p>
+<div id="alertes"></div>
+</div>
+</div>
+
+<div id="fiche" class="card hidden" style="border:2px solid #0b2a5b">
+<h3 id="ficheTitre">FICHE ÉLÈVE</h3>
+<div id="ficheContenu"></div>
+<h4>➕ Ajouter une absence</h4>
+<label>Jour :</label><select id="jourAbs"><option>Lundi</option><option>Mardi</option><option>Mercredi</option><option>Jeudi</option><option>Vendredi</option><option>Samedi</option></select>
+<label>📚 Matière où l'élève est absent :</label><select id="matiereAbs"><option>Maths</option><option>Français</option><option>Anglais</option><option>Physique-Chimie</option><option>SVT</option><option>Histoire-Géo</option><option>Philosophie</option><option>EPS</option><option>Allemand</option><option>Espagnol</option><option>Informatique</option><option>Autre</option></select>
+<label>🕐 Horaire :</label><select id="horaireAbs"><option>7h - 8h</option><option>8h - 9h</option><option>9h - 10h</option><option>10h - 11h</option><option>11h - 12h</option><option>12h - 13h</option><option>13h - 14h</option><option>14h - 15h</option><option>15h - 16h</option><option>16h - 17h</option><option>17h - 18h</option></select>
+<label>Motif :</label><select id="motifAbs"><option>Maladie</option><option>Retard</option><option>Famille</option><option>Sans motif</option><option>Autre</option></select>
+<label>Observation :</label><select id="obsAbs"><option>Justifiée</option><option>Non Justifiée</option></select>
+<button class="btn btn-blue" onclick="ajouterAbsence()">ENREGISTRER ABSENCE</button>
+<button class="btn btn-red" onclick="expulserEleve()">🚫 EXPULSER</button>
+<button class="btn btn-orange" onclick="abandonnerEleve()">🏃 ABANDON</button>
+<button class="btn btn-green" onclick="genererConvocation()">📄 CONVOCATION PARENTS + WhatsApp</button>
+<div id="convocationZone"></div>
+<br><button class="btn btn-gray" onclick="fermerFiche()">Fermer</button>
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function(){
-
-// --- ANNÉES 2020 à 2100 ---
-var anneeSelect = document.getElementById('anneeSelect');
-for(var a=2020; a<=2100; a++){
-  var opt = document.createElement('option');
-  opt.value = a + '-' + (a+1);
-  opt.textContent = a + '-' + (a+1);
-  if(opt.value === '2026-2027') opt.selected = true;
-  anneeSelect.appendChild(opt);
-}
-anneeSelect.addEventListener('change', function(){
-  document.getElementById('anneeLabel').textContent = this.value;
+(function(){
+console.clear();
+console.log("%c⛔ LYCÉE RÉGIONAL DE HOUNDÉ - PRO+ %c ACCÈS RÉSERVÉ - Outil interne, ne pas copier.","background:#0b2a5b;color:#fff;padding:8px;font-weight:bold","background:gold;color:#111;padding:8px;font-weight:bold");
+})();
+let protectionActive=true;
+setInterval(function(){
+let w=window.outerWidth-window.innerWidth, h=window.outerHeight-window.innerHeight;
+if((w>160||h>160) && protectionActive){document.body.style.filter="blur(15px)";setTimeout(()=>{if(window.outerWidth-window.innerWidth>160){alert("⛔ Protection PRO+ : Outils de développeur détectés - LYCÉE RÉGIONAL DE HOUNDÉ");document.body.style.filter="none";}},800);}
+},1500);
+document.addEventListener("keydown",function(e){
+if(e.key==="F12"||(e.ctrlKey&&e.shiftKey&&(e.key==="I"||e.key==="J"||e.key==="C"))||(e.ctrlKey&&e.key==="u")||(e.ctrlKey&&e.key==="s")||(e.ctrlKey&&e.key==="c")&&window.getSelection().toString().length>30){e.preventDefault();alert("⛔ Action bloquée - Protection PRO+ LYCÉE RÉGIONAL DE HOUNDÉ");return false;}
 });
-document.getElementById('btnAjoutAnnee').addEventListener('click', function(){
-  var v = document.getElementById('nouvelleAnnee').value.trim();
-  if(!v){ alert('Écris une année, ex: 2035-2036'); return; }
-  var o = document.createElement('option');
-  o.value = v; o.textContent = v; o.selected = true;
-  anneeSelect.appendChild(o);
-  document.getElementById('anneeLabel').textContent = v;
-  document.getElementById('nouvelleAnnee').value = '';
-  alert('Année ' + v + ' ajoutée !');
-});
+document.addEventListener("contextmenu",e=>{e.preventDefault();alert("⛔ Copie / Inspection bloquée - Protection PRO+ LYCÉE RÉGIONAL DE HOUNDÉ");});
+document.addEventListener("copy",e=>{e.preventDefault();alert("⛔ Copie bloquée - PRO+");});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){document.body.style.filter="blur(12px)";}else{document.body.style.filter="none";}});
+document.addEventListener("keyup",e=>{if(e.key==="PrintScreen"){document.body.style.filter="blur(12px)";setTimeout(()=>document.body.style.filter="none",1500);alert("⛔ Capture bloquée - PRO+");}});
 
-// --- LOGO ---
-document.getElementById('logoImg').addEventListener('click', function(){
-  document.getElementById('logoInput').click();
-});
-document.getElementById('logoInput').addEventListener('change', function(){
-  var f = this.files[0];
-  if(!f) return;
-  var r = new FileReader();
-  r.onload = function(e){ document.getElementById('logoImg').src = e.target.result; };
-  r.readAsDataURL(f);
-});
-
-// --- CONNEXION : LES BOUTONS QUI MARCHENT ---
-var roleChoisi = '';
-function choisirRole(v, nom){
-  roleChoisi = v;
-  document.getElementById('qui').value = v;
-  document.getElementById('msgErreur').style.display = 'none';
-}
-document.getElementById('btnC').addEventListener('click', function(){ choisirRole('C','CONSEILLER'); });
-document.getElementById('btnS1').addEventListener('click', function(){ choisirRole('1','SURVEILLANT 1'); });
-document.getElementById('btnS2').addEventListener('click', function(){ choisirRole('2','SURVEILLANT 2'); });
-
-document.getElementById('btnContinuer').addEventListener('click', function(){
-  var v = document.getElementById('qui').value.trim().toUpperCase();
-  if(!v){
-    document.getElementById('msgErreur').style.display = 'block';
-    return;
-  }
-  var nomRole = v === 'C' ? 'CONSEILLER 👑' : 'SURVEILLANT ' + v;
-  document.getElementById('blocConnexion').classList.add('hidden');
-  document.getElementById('blocDashboard').classList.remove('hidden');
-  document.getElementById('texteBienvenue').textContent = 'Bienvenue ' + nomRole + ' - ' + document.getElementById('anneeLabel').textContent;
-  window.scrollTo(0,0);
-});
-
-document.getElementById('btnDeconnexion').addEventListener('click', function(){
-  document.getElementById('blocDashboard').classList.add('hidden');
-  document.getElementById('blocConnexion').classList.remove('hidden');
-  document.getElementById('qui').value = '';
-  roleChoisi = '';
-});
-
-// --- GESTION ÉLÈVES ---
-var eleves = JSON.parse(localStorage.getItem('lrh_eleves') || '[]');
-var filtre = 'tous';
-
-function sauvegarder(){ localStorage.setItem('lrh_eleves', JSON.stringify(eleves)); }
-function afficher(){
-  var rech = document.getElementById('recherche').value.toLowerCase();
-  var div = document.getElementById('listeEleves');
-  var liste = eleves.filter(function(e){
-    if(filtre === 'absents' && !e.absent) return false;
-    if(filtre === 'presents' && e.absent) return false;
-    if(rech && e.nom.toLowerCase().indexOf(rech) === -1) return false;
-    return true;
-  });
-  var nbAbsent = eleves.filter(function(e){ return e.absent; }).length;
-  document.getElementById('compteur').textContent = liste.length + ' élève(s)';
-  document.getElementById('resumeJour').textContent = 'Présents : ' + (eleves.length - nbAbsent) + ' | Absents : ' + nbAbsent + ' | Total : ' + eleves.length;
-  if(liste.length === 0){ div.innerHTML = '<p style="text-align:center;color:gray">Aucun élève trouvé.</p>'; return; }
-  var html = '';
-  liste.forEach(function(e, i){
-    var idx = eleves.indexOf(e);
-    html += '<div class="student ' + (e.absent ? 'absent' : '') + '">';
-    html += '<div class="numero ' + (e.absent ? 'absent' : '') + '">' + (i+1) + '</div>';
-    html += '<div style="flex:1"><b>' + e.nom + '</b><br><small>' + e.classe + ' • ' + (e.absent ? '❌ ABSENT' : '✅ PRÉSENT') + '</small></div>';
-    html += '<button type="button" class="btn ' + (e.absent ? 'btn-green' : 'btn-red') + '" style="width:auto;padding:8px 10px" onclick="basculerAbsent(' + idx + ')">' + (e.absent ? 'Présent' : 'Absent') + '</button>';
-    html += '<button type="button" class="btn btn-gray" style="width:auto;padding:8px 10px" onclick="supprimerEleve(' + idx + ')">🗑️</button>';
-    html += '</div>';
-  });
-  div.innerHTML = html;
-}
-window.basculerAbsent = function(idx){ eleves[idx].absent = !eleves[idx].absent; sauvegarder(); afficher(); };
-window.supprimerEleve = function(idx){ if(confirm('Supprimer cet élève ?')){ eleves.splice(idx,1); sauvegarder(); afficher(); } };
-
-document.getElementById('btnAjoutEleve').addEventListener('click', function(){
-  var nom = document.getElementById('nomEleve').value.trim();
-  if(!nom){ alert('Écris le nom de l\'élève !'); return; }
-  eleves.push({nom: nom, classe: document.getElementById('classeEleve').value, absent: false});
-  document.getElementById('nomEleve').value = '';
-  sauvegarder(); afficher();
-  alert('Élève ajouté : ' + nom);
-});
-document.getElementById('recherche').addEventListener('input', afficher);
-document.getElementById('btnTous').addEventListener('click', function(){ filtre='tous'; afficher(); });
-document.getElementById('btnAbsents').addEventListener('click', function(){ filtre='absents'; afficher(); });
-document.getElementById('btnPresents').addEventListener('click', function(){ filtre='presents'; afficher(); });
-
-document.getElementById('btnExporter').addEventListener('click', function(){
-  var nbAbsent = eleves.filter(function(e){ return e.absent; }).length;
-  var txt = 'LYCÉE RÉGIONAL DE HOUNDÉ - ' + document.getElementById('anneeLabel').textContent + '\nPrésents : ' + (eleves.length - nbAbsent) + ' | Absents : ' + nbAbsent + ' | Total : ' + eleves.length + '\nAbsents : ';
-  eleves.forEach(function(e){ if(e.absent) txt += '\n- ' + e.nom + ' (' + e.classe + ')'; });
-  if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(function(){ alert('Résumé copié ! Colle-le dans WhatsApp.'); }); }
-  else { prompt('Copie ce texte pour WhatsApp :', txt); }
-});
-
-afficher();
-});
-</script>
-</body>
-</html>
+let anneesPerso=JSON.parse(localStorage.getItem("hounde_annees_perso")||"[]");
+let anneeCourante="2026-2027";
+function genererAnnees(){let sel=document.getElementById("anneeSelect");let liste=[];for(let a=2020;a<=2100;a++){liste.push(a+"-"+(a+1));}anneesPerso.forEach(a=>{if(!liste.includes(a)) liste.push(a);});liste.sort();let auj=new Date();let anneeAuto=auj.getMonth()>=8 ? auj.getFullYear()+"-"+(auj.getFullYear()+1) : (auj.getFullYear()-1)+"-"+auj.getFullYear();if(!anneeCourante) anneeCourante=anneeAuto;sel.innerHTML=liste.map(a=>`<option ${a===anneeCourante?'selected':''}>${a}</option>`).join('');document.getElementById("anneeLabel").innerText=anneeCourante;}
+function ajouterAnnee(){let v=document.getElementById("nouvelleAnneeInput").value.trim();if(!v) return alert("Écris une année Ex: 2035-2036");if(!/^\d{4}-\d{4}$/.test(v)) return alert("Écris comme ça : 2035-2036");if(!anneesPerso.includes(v)){anneesPerso.push(v);localStorage.setItem("hounde_annees_perso",JSON.stringify(anneesPerso));}anneeCourante=v;genererAnnees();changerAnnee(v);document.getElementById("nouvelleAnneeInput").value="";alert("✅ Année "+v+" ajoutée pour l'infini !");}
+function changerAnnee(v){anneeCourante=v;document.getElementById("anneeLabel").innerText=v;localStorage.setItem("hounde_annee_courante",JSON.stringify(v));alert("Année "+v+" affichée. 
