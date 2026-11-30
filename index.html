@@ -229,5 +229,65 @@ document.addEventListener("keyup",e=>{if(e.key==="PrintScreen"){document.body.st
 let anneesPerso=JSON.parse(localStorage.getItem("hounde_annees_perso")||"[]");
 let anneeCourante="2026-2027";
 function genererAnnees(){let sel=document.getElementById("anneeSelect");let liste=[];for(let a=2020;a<=2100;a++){liste.push(a+"-"+(a+1));}anneesPerso.forEach(a=>{if(!liste.includes(a)) liste.push(a);});liste.sort();let auj=new Date();let anneeAuto=auj.getMonth()>=8 ? auj.getFullYear()+"-"+(auj.getFullYear()+1) : (auj.getFullYear()-1)+"-"+auj.getFullYear();if(!anneeCourante) anneeCourante=anneeAuto;sel.innerHTML=liste.map(a=>`<option ${a===anneeCourante?'selected':''}>${a}</option>`).join('');document.getElementById("anneeLabel").innerText=anneeCourante;}
-function ajouterAnnee(){let v=document.getElementById("nouvelleAnneeInput").value.trim();if(!v) return alert("Écris une année Ex: 2035-2036");if(!/^\d{4}-\d{4}$/.test(v)) return alert("Écris comme ça : 2035-2036");if(!anneesPerso.includes(v)){anneesPerso.push(v);localStorage.setItem("hounde_annees_perso",JSON.stringify(anneesPerso));}anneeCourante=v;genererAnnees();changerAnnee(v);document.getElementById("nouvelleAnneeInput").value="";alert("✅ Année "+v+" ajoutée pour l'infini !");}
+function ajouterAnnee(){let v=document.getElementById("nouvelleAnneeInput").value.trim();if(!v) return alert("Écris une année Ex: 2035-2036");if(!/^\d{4}-\d{4}$/.test(v)) return alert("Écris comme ça : 2035-2036");if(!anneesPerso.includes(v)){anneesPerso.push(v);localStorage.setItem("hounde_annees_perso",JSON.stringify(anneesPerso));}anneeCourante=v;genererAnnees();changerAnnee(v);document.getElementById("nouvelleAnneeInput").value="";alert("✅ Année "+v+" ajoutée pour l'infini !");}<script>
+// REPARATION URGENTE - BRANCHE LES BOUTONS
+document.addEventListener('DOMContentLoaded', function(){
+  var tousBoutons = document.querySelectorAll('button');
+  var inputQui = document.querySelector('input[placeholder*="C"]') || document.getElementById('qui') || document.querySelectorAll('input')[1];
+  // On cherche la case C
+  var inputs = document.querySelectorAll('input');
+  for(var k=0;k<inputs.length;k++){
+    if(inputs[k].placeholder && inputs[k].placeholder.indexOf('C')!==-1){ inputQui = inputs[k]; }
+    if(inputs[k].value === 'C'){ inputQui = inputs[k]; }
+  }
+
+  tousBoutons.forEach(function(btn){
+    var txt = btn.textContent || "";
+    // Bouton C
+    if(txt.indexOf('CONSEILLER')!==-1){
+      btn.addEventListener('click', function(){ if(inputQui) inputQui.value='C'; });
+    }
+    // Bouton 1
+    if(txt.indexOf('SURVEILLANT 1')!==-1){
+      btn.addEventListener('click', function(){ if(inputQui) inputQui.value='1'; });
+    }
+    // Bouton 2
+    if(txt.indexOf('SURVEILLANT 2')!==-1){
+      btn.addEventListener('click', function(){ if(inputQui) inputQui.value='2'; });
+    }
+    // Bouton CONTINUER - C'EST LE PLUS IMPORTANT
+    if(txt.indexOf('CONTINUER')!==-1){
+      btn.addEventListener('click', function(){
+        var v = inputQui ? inputQui.value.trim().toUpperCase() : '';
+        if(!v){ alert('Choisis d\'abord C, 1 ou 2 !'); return; }
+        alert('Bienvenue ' + v + ' ! Tu es connecté.');
+        // On cache la connexion et on montre la suite
+        var cartes = document.querySelectorAll('.card');
+        // La 1ère carte qui contient CONTINUER = connexion, on la cache
+        var carteConnexion = btn.closest('.card');
+        if(carteConnexion) carteConnexion.style.display = 'none';
+        // On montre toutes les autres cartes cachées
+        document.querySelectorAll('.hidden').forEach(function(el){
+          el.classList.remove('hidden');
+          el.style.display = 'block';
+        });
+        window.scrollTo(0,0);
+      });
+    }
+    // Bouton ANNEE
+    if(txt.indexOf('ANNÉE')!==-1){
+      btn.addEventListener('click', function(){
+        var champ = document.querySelector('input[placeholder*="2035"]');
+        if(champ && champ.value.trim()){
+          var sel = document.querySelector('select');
+          var o = document.createElement('option');
+          o.value = champ.value; o.textContent = champ.value; o.selected = true;
+          sel.appendChild(o);
+          alert('Année ' + champ.value + ' ajoutée !');
+        } else { alert('Écris d\'abord une année, ex: 2035-2036'); }
+      });
+    }
+  });
+});
+</script>
 function changerAnnee(v){anneeCourante=v;document.getElementById("anneeLabel").innerText=v;localStorage.setItem("hounde_annee_courante",JSON.stringify(v));alert("Année "+v+" affichée. 
