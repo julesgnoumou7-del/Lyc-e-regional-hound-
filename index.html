@@ -139,7 +139,17 @@ th{background:#0b2a5b;color:#fff;padding:8px} td{padding:8px;border-bottom:1px s
 <div style="text-align:center"><img id="fichePhoto" src="" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:4px solid gold;background:#ddd"><br><b id="ficheNom"></b><br><span id="ficheInfos"></span></div>
 <hr>
 <label>📚 Matière</label><input type="text" id="ficheMatiere" placeholder="Ex: Maths, Français...">
-<label>🕐 Heure</label><input type="text" id="ficheHeure" placeholder="Ex: 8h-9h">
+<label>🕐 Heure</label><input type="text" id="ficheHeure" placeholder="Ex: 8h-9h"><label>💬 Motif de l'absence</label>
+<select id="ficheMotif">
+<option value="Sans motif">❓ Sans motif</option>
+<option value="Maladie">🤒 Maladie</option>
+<option value="Rendez-vous médical">🏥 Rendez-vous médical</option>
+<option value="Retard">⏰ Retard</option>
+<option value="Problème familial">👨‍👩‍👦 Problème familial</option>
+<option value="Voyage">🚌 Voyage</option>
+<option value="Discipline / Exclusion">🚫 Discipline / Exclusion</option>
+<option value="Autre">✏️ Autre</option>
+</select>
 <label>📝 Type d'absence</label><select id="ficheType"><option value="just">✅ Justifiée</option><option value="nonjust">❌ Non Justifiée</option></select>
 <button type="button" class="btn btn-green" id="btnAjoutAbsence">+ Ajouter cette absence</button>
 <div id="ficheAbsences"></div>
@@ -246,7 +256,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   function majAbsencesFiche(){var e=eleves[ficheIndex];document.getElementById('ficheAbsences').innerHTML='<p><b>Absences :</b> '+e.just+' Justifiées / '+e.nonjust+' Non Justifiées</p>'+(e.absences.map(function(a){return '<p style="background:#f8fafc;padding:8px;border-radius:10px">📚 '+a.matiere+' • '+a.heure+' • '+(a.type==='just'?'✅ Justifiée':'❌ Non Justifiée')+'</p>';}).join('')||'<p><i>Aucune absence enregistrée</i></p>');}
   document.getElementById('btnAjoutAbsence').addEventListener('click',function(){
-    var e=eleves[ficheIndex]; var type=document.getElementById('ficheType').value;
+    var e=eleves[ficheIndex]; var type=document.getElementById('ficheType').value;e.absences.push({matiere:document.getElementById('ficheMatiere').value||'Matière',heure:document.getElementById('ficheHeure').value||'-',motif:document.getElementById('ficheMotif').value||'Sans motif',type:type});
     e.absences.push({matiere:document.getElementById('ficheMatiere').value||'Matière',heure:document.getElementById('ficheHeure').value||'-',type:type});
     if(type==='just') e.just++; else e.nonjust++;
     save();majAbsencesFiche();afficher();alert('Absence ajoutée pour '+e.nom);
