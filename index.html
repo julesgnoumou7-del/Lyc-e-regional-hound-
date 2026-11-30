@@ -229,7 +229,8 @@ document.addEventListener("keyup",e=>{if(e.key==="PrintScreen"){document.body.st
 let anneesPerso=JSON.parse(localStorage.getItem("hounde_annees_perso")||"[]");
 let anneeCourante="2026-2027";
 function genererAnnees(){let sel=document.getElementById("anneeSelect");let liste=[];for(let a=2020;a<=2100;a++){liste.push(a+"-"+(a+1));}anneesPerso.forEach(a=>{if(!liste.includes(a)) liste.push(a);});liste.sort();let auj=new Date();let anneeAuto=auj.getMonth()>=8 ? auj.getFullYear()+"-"+(auj.getFullYear()+1) : (auj.getFullYear()-1)+"-"+auj.getFullYear();if(!anneeCourante) anneeCourante=anneeAuto;sel.innerHTML=liste.map(a=>`<option ${a===anneeCourante?'selected':''}>${a}</option>`).join('');document.getElementById("anneeLabel").innerText=anneeCourante;}
-function ajouterAnnee(){let v=document.getElementById("nouvelleAnneeInput").value.trim();if(!v) return alert("Écris une année Ex: 2035-2036");if(!/^\d{4}-\d{4}$/.test(v)) return alert("Écris comme ça : 2035-2036");if(!anneesPerso.includes(v)){anneesPerso.push(v);localStorage.setItem("hounde_annees_perso",JSON.stringify(anneesPerso));}anneeCourante=v;genererAnnees();changerAnnee(v);document.getElementById("nouvelleAnneeInput").value="";alert("✅ Année "+v+" ajoutée pour l'infini !");}<script>
+function ajouterAnnee(){let v=document.getElementById("nouvelleAnneeInput").value.trim();if(!v) return alert("Écris une année Ex: 2035-2036");if(!/^\d{4}-\d{4}$/.test(v)) return alert("Écris comme ça : 2035-2036");if(!anneesPerso.includes(v)){anneesPerso.push(v);localStorage.setItem("hounde_annees_perso",JSON.stringify(anneesPerso));}anneeCourante=v;genererAnnees();changerAnnee(v);document.getElementById("nouvelleAnneeInput").value="";alert("✅ Année "+v+" ajoutée pour l'infini !");}
+function changerAnnee(v){anneeCourante=v;document.getElementById("anneeLabel").innerText=v;localStorage.setItem("hounde_annee_courante",JSON.stringify(v));alert("Année "+v+" affichée. <script>
 // REPARATION URGENTE - BRANCHE LES BOUTONS
 document.addEventListener('DOMContentLoaded', function(){
   var tousBoutons = document.querySelectorAll('button');
@@ -289,5 +290,6 @@ document.addEventListener('DOMContentLoaded', function(){
     }
   });
 });
-</script>
-function changerAnnee(v){anneeCourante=v;document.getElementById("anneeLabel").innerText=v;localStorage.setItem("hounde_annee_courante",JSON.stringify(v));alert("Année "+v+" affichée. 
+</script></script>
+</body>
+</html>
