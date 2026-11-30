@@ -1,1004 +1,233 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lycée Régional de Houndé — Studio Absences PRO+</title>
-  <style>
-    :root {
-      --bleu-fonce: #071952;
-      --bleu-royal: #0b3b91;
-      --bleu-clair: #1d5fd6;
-      --jaune-or: #ffd400;
-      --jaune-vif: #ffca00;
-      --blanc: #ffffff;
-      --gris-fond: #f2f5fa;
-      --gris-carte: #e9edf5;
-      --texte-sombre: #111827;
-      --texte-gris: #6b7280;
-      --bordure: #d1d5db;
-      --vert-ok: #15803d;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: #111827;
-      color: var(--texte-sombre);
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 440px;
-      min-height: 100vh;
-      background-color: var(--gris-fond);
-      position: relative;
-      padding-bottom: 56px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
-    }
-
-    .hero-header {
-      background: linear-gradient(165deg, #061442 0%, #0b3584 55%, #1652c7 100%);
-      color: var(--blanc);
-      padding: 14px 18px 26px;
-      text-align: center;
-      border-bottom: 4px solid var(--jaune-or);
-      position: relative;
-    }
-
-    .top-badge-row {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 6px;
-    }
-
-    .badge-pro {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 212, 0, 0.45);
-      color: #fde047;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .logo-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #e5e7eb;
-      cursor: pointer;
-      margin-bottom: 12px;
-      background: transparent;
-      border: none;
-    }
-
-    .logo-trigger:hover {
-      color: var(--jaune-or);
-    }
-
-    .camera-icon {
-      display: inline-block;
-      width: 15px;
-      height: 12px;
-      border: 2px solid currentColor;
-      border-radius: 3px;
-      position: relative;
-    }
-
-    .camera-icon::before {
-      content: "";
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      border: 1.8px solid currentColor;
-      border-radius: 50%;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    .camera-icon::after {
-      content: "";
-      position: absolute;
-      width: 6px;
-      height: 2px;
-      background-color: currentColor;
-      top: -4px;
-      left: 3px;
-      border-radius: 1px;
-    }
-
-    .logo-circle-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .logo-circle {
-      width: 104px;
-      height: 104px;
-      border-radius: 50%;
-      background-color: #d1d5db;
-      border: 5px solid var(--jaune-or);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-      cursor: pointer;
-    }
-
-    .logo-circle span {
-      color: #8c939d;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 1px;
-    }
-
-    .logo-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-
-    .school-title {
-      font-size: 23px;
-      font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .school-subtitle {
-      font-size: 13px;
-      color: #dbeafe;
-      font-weight: 500;
-      margin-bottom: 18px;
-      line-height: 1.4;
-    }
-
-    .year-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      text-align: left;
-    }
-
-    .year-select {
-      width: 100%;
-      height: 50px;
-      border-radius: 12px;
-      border: none;
-      background-color: var(--blanc);
-      color: var(--texte-sombre);
-      font-size: 17px;
-      font-weight: 500;
-      padding: 0 16px;
-      outline: none;
-      cursor: pointer;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
-    }
-
-    .custom-year-row {
-      display: grid;
-      grid-template-columns: 1fr 98px;
-      gap: 10px;
-      align-items: stretch;
-    }
-
-    .custom-year-input {
-      width: 100%;
-      height: 62px;
-      border-radius: 14px;
-      border: none;
-      background-color: var(--blanc);
-      color: var(--texte-sombre);
-      font-size: 17px;
-      padding: 0 16px;
-      outline: none;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
-    }
-
-    .custom-year-input::placeholder {
-      color: #9ca3af;
-    }
-
-    .btn-add-year {
-      background-color: var(--jaune-vif);
-      color: var(--texte-sombre);
-      border: none;
-      border-radius: 14px;
-      font-size: 12px;
-      font-weight: 800;
-      line-height: 1.25;
-      text-align: center;
-      cursor: pointer;
-      padding: 6px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
-      transition: transform 0.12s ease, background-color 0.15s ease;
-    }
-
-    .btn-add-year:hover {
-      background-color: #ffd93b;
-    }
-
-    .btn-add-year:active {
-      transform: scale(0.97);
-    }
-
-    .infinite-note {
-      text-align: center;
-      font-size: 12.5px;
-      color: #e5e7eb;
-      margin-top: 2px;
-      line-height: 1.35;
-    }
-
-    .feedback-msg {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      color: #fde047;
-      min-height: 16px;
-    }
-
-    .security-banner-wrap {
-      padding: 16px 14px 10px;
-    }
-
-    .security-banner {
-      background: linear-gradient(90deg, #0b3b91 0%, #1d5fd6 58%, #f59e0b 100%);
-      color: var(--blanc);
-      border-radius: 14px;
-      padding: 12px 14px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      line-height: 1.35;
-      text-transform: uppercase;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
-    }
-
-    .main-section {
-      padding: 6px 14px 20px;
-    }
-
-    .auth-card {
-      background-color: var(--blanc);
-      border-radius: 22px;
-      padding: 24px 18px 20px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
-      border: 1px solid #e5e7eb;
-      text-align: center;
-    }
-
-    .auth-heading {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--texte-sombre);
-      line-height: 1.2;
-      margin-bottom: 18px;
-    }
-
-    .who-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: #1f2937;
-      margin-bottom: 6px;
-    }
-
-    .who-instruction {
-      font-size: 16px;
-      color: #4b5563;
-      line-height: 1.4;
-      margin-bottom: 20px;
-    }
-
-    .role-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .role-btn {
-      border-radius: 14px;
-      padding: 16px 10px;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.12s ease, box-shadow 0.15s ease;
-      min-height: 82px;
-    }
-
-    .role-btn:active {
-      transform: scale(0.98);
-    }
-
-    .role-btn-conseiller {
-      background: linear-gradient(135deg, #0b3b91 0%, #1d5fd6 100%);
-      color: var(--blanc);
-      border: 2px solid #0b3b91;
-      box-shadow: 0 4px 12px rgba(11, 59, 145, 0.25);
-    }
-
-    .role-btn-surveillant {
-      background-color: #f9fafb;
-      color: var(--texte-sombre);
-      border: 1.5px solid #d1d5db;
-    }
-
-    .role-btn-surveillant.active-role {
-      border-color: var(--bleu-royal);
-      background-color: #eff6ff;
-    }
-
-    .role-code {
-      font-size: 20px;
-      font-weight: 900;
-    }
-
-    .role-label {
-      font-size: 12px;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    .pin-panel {
-      display: none;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px dashed #cbd5e1;
-      text-align: left;
-    }
-
-    .pin-panel.open {
-      display: block;
-    }
-
-    .pin-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--texte-sombre);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .pin-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .pin-input {
-      flex: 1;
-      height: 44px;
-      border-radius: 10px;
-      border: 1.5px solid #cbd5e1;
-      padding: 0 12px;
-      font-size: 15px;
-      outline: none;
-    }
-
-    .pin-input:focus {
-      border-color: var(--bleu-royal);
-    }
-
-    .btn-login {
-      height: 44px;
-      padding: 0 16px;
-      border-radius: 10px;
-      border: none;
-      background-color: var(--bleu-royal);
-      color: var(--blanc);
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .pin-error {
-      color: #dc2626;
-      font-size: 12px;
-      font-weight: 600;
-      margin-top: 6px;
-      min-height: 16px;
-    }
-
-    .workspace-panel {
-      display: none;
-      margin-top: 18px;
-      background-color: #f8fafc;
-      border: 1.5px solid #93c5fd;
-      border-radius: 16px;
-      padding: 16px;
-      text-align: left;
-    }
-
-    .workspace-panel.active {
-      display: block;
-    }
-
-    .workspace-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .workspace-badge {
-      background-color: #dcfce7;
-      color: var(--vert-ok);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .btn-logout {
-      background: transparent;
-      border: 1px solid #cbd5e1;
-      color: #374151;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .workspace-meta {
-      font-size: 13px;
-      color: #334155;
-      margin-bottom: 12px;
-      line-height: 1.45;
-    }
-
-    .quick-absence-form {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .quick-absence-form input,
-    .quick-absence-form select {
-      height: 40px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      padding: 0 10px;
-      font-size: 14px;
-      background-color: var(--blanc);
-    }
-
-    .btn-save-absence {
-      height: 42px;
-      border-radius: 10px;
-      border: none;
-      background-color: var(--bleu-royal);
-      color: var(--blanc);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .absence-list {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 180px;
-      overflow-y: auto;
-    }
-
-    .absence-item {
-      background-color: var(--blanc);
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 12.5px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .absence-item-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .btn-delete-absence {
-      background: transparent;
-      border: 1px solid #fecaca;
-      color: #dc2626;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .bottom-ribbon {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 440px;
-      background: linear-gradient(90deg, #ffe033 0%, #ffd000 50%, #ffbe00 100%);
-      color: var(--texte-sombre);
-      text-align: center;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      border-top: 1px solid rgba(0, 0, 0, 0.08);
-      z-index: 20;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="author" content="LYCEE REGIONAL DE HOUNDE">
+<meta name="description" content="Outil interne LYCÉE RÉGIONAL DE HOUNDÉ - Accès réservé">
+<title>LYCÉE RÉGIONAL DE HOUNDÉ • PRO+ ✨</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif} body{margin:0;background:linear-gradient(180deg,#0b2a5b 0%,#eef2ff 15%,#fefce8 100%);color:#111;padding-bottom:20px;-webkit-user-select:none;user-select:none}
+header{background:linear-gradient(135deg,#050f2a 0%,#0b2a5b 35%,#1e40af 65%,#0b2a5b 100%);color:#fff;padding:20px 14px 16px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.45);border-bottom:5px solid gold;position:relative;overflow:hidden}
+header::after{content:"PRO+ • OFFICIEL • HOUNDÉ";position:absolute;top:8px;right:10px;font-size:9px;background:gold;color:#0b2a5b;padding:3px 8px;border-radius:20px;font-weight:900;letter-spacing:.5px}
+header img{width:82px;height:82px;border-radius:50%;object-fit:cover;background:#fff;border:4px solid gold;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+header h1{margin:8px 0 0;font-size:23px;letter-spacing:1px;text-shadow:0 2px 6px rgba(0,0,0,.4)} header p{margin:4px;font-size:13px;opacity:.95}
+.watermark{position:fixed;bottom:8px;right:8px;font-size:10px;opacity:.75;z-index:999;background:#fff;padding:5px 10px;border-radius:20px;border:1px solid gold;box-shadow:0 2px 8px rgba(0,0,0,.15);font-weight:700}
+.card{background:#fff;margin:12px;border-radius:20px;padding:15px;box-shadow:0 6px 22px rgba(11,42,91,.13);border:1px solid #e0e7ff}
+.card h3{color:#0b2a5b;font-size:17px;margin-top:0}
+.btn{border:0;padding:12px 15px;border-radius:13px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.14)}
+.btn:active{transform:scale(.97)}
+.btn-blue{background:linear-gradient(135deg,#0b2a5b,#2563eb);color:#fff}.btn-gold{background:linear-gradient(135deg,#facc15,#f59e0b);color:#111}.btn-red{background:linear-gradient(135deg,#e11d48,#be123c);color:#fff}.btn-green{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff}.btn-gray{background:#eef2ff;color:#0b2a5b}.btn-orange{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff}
+input,select,textarea{width:100%;padding:11px;margin:5px 0;border:2px solid #e2e8f0;border-radius:12px;background:#f8fafc;font-size:15px} input:focus,select:focus{border-color:#2563eb;outline:none;background:#fff}
+.flex{display:flex;gap:8px;flex-wrap:wrap}.avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#ddd;border:3px solid gold;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.student{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#ffffff,#eff6ff);padding:11px;border-radius:15px;margin:7px 0;border:1px solid #dbeafe;cursor:pointer;box-shadow:0 2px 6px rgba(11,42,91,.06)}
+.student.absent{background:linear-gradient(90deg,#fff1f2,#ffe4e6);border:2px solid #e11d48}
+.numero{background:linear-gradient(135deg,#0b2a5b,#2563eb);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;box-shadow:0 2px 6px rgba(11,42,91,.3)}
+.numero.absent{background:#e11d48}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #e2e8f0;padding:7px;text-align:left} th{background:#0b2a5b;color:#fff}
+.hidden{display:none} .alert{border:2px solid #e11d48;background:#fff1f2;animation:blink 1s infinite;border-radius:12px} @keyframes blink{50%{background:#ffe4e6}}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;background:#fff;border-radius:14px;margin:10px;box-shadow:0 3px 12px rgba(0,0,0,.09);border:1px solid #e0e7ff}
+.moncompte{background:linear-gradient(135deg,#fffbeb,#fef9c3);border:2px solid gold}
+.abandon-card{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:2px solid #fb923c}
+.expulse-card{background:linear-gradient(135deg,#fff1f2,#ffe4e6);border:2px solid #fda4af}
+.appel-card{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:2px solid #2563eb}
+.pro-badge{background:linear-gradient(135deg,#0b2a5b,#f59e0b);color:#fff;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:.5px}
+.badge-az{background:#0b2a5b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.badge-vert{background:#dcfce7;color:#166534;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.badge-rouge{background:#ffe4e6;color:#991b1b;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.absent-jour{background:#fff1f2;border:2px solid #e11d48;border-radius:14px;padding:10px;margin-top:10px}
+.recherche{border:2px solid #2563eb!important;background:#fff!important;font-size:16px}
+.choix-role{flex:1;padding:16px;font-size:18px}
+.pro-header{background:linear-gradient(90deg,#0b2a5b,#2563eb,#f59e0b);color:#fff;padding:8px 12px;border-radius:12px;font-size:12px;font-weight:800;text-align:center;margin:0 12px}
+</style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="hero-header">
-      <div class="top-badge-row">
-        <span class="badge-pro">PRO+ • OFFICIEL • HOUNDÉ</span>
-      </div>
-
-      <button type="button" class="logo-trigger" id="btnPickLogo" title="Changer le logo de l'établissement">
-        <span class="camera-icon" aria-hidden="true"></span>
-        <span>Logo</span>
-      </button>
-      <input type="file" id="logoInput" accept="image/*" hidden />
-
-      <div class="logo-circle-wrap">
-        <div class="logo-circle" id="logoCircle" title="Cliquer pour importer un logo">
-          <span id="logoPlaceholder">LRH</span>
-          <img id="logoPreview" alt="Logo Lycée Régional de Houndé" />
-        </div>
-      </div>
-
-      <h1 class="school-title">LYCÉE RÉGIONAL DE HOUNDÉ</h1>
-      <p class="school-subtitle" id="subtitleInfo">
-        Studio Absences • Conseiller &amp; Surveillants • Année <span id="activeYearLabel">2026-2027</span>
-      </p>
-
-      <div class="year-controls">
-        <select id="yearSelect" class="year-select" aria-label="Choisir l'année scolaire"></select>
-
-        <div class="custom-year-row">
-          <input
-            type="text"
-            id="customYearInput"
-            class="custom-year-input"
-            placeholder="Ex: 2035-2036"
-            maxlength="9"
-          />
-          <button type="button" id="btnAddYear" class="btn-add-year">
-            +<br />ANNÉE<br />INFINIE
-          </button>
-        </div>
-
-        <div class="feedback-msg" id="yearFeedback"></div>
-        <p class="infinite-note">
-          Années infinies : de 2020 jusqu'à 2100 + tu peux ajouter la tienne
-        </p>
-      </div>
-    </header>
-
-    <div class="security-banner-wrap">
-      <div class="security-banner">
-        VERSION PRO+ • SÉCURISÉE • RÉSERVÉE À L'ÉQUIPE DE SURVEILLANCE • NE PAS PARTAGER
-      </div>
-    </div>
-
-    <main class="main-section">
-      <section class="auth-card" aria-label="Connexion sécurisée">
-        <h2 class="auth-heading">Connexion Sécurisée PRO+</h2>
-        <p class="who-title">Qui es-tu ?</p>
-        <p class="who-instruction">
-          Tape <strong>C</strong> pour Conseiller, <strong>1</strong> pour Surveillant 1, <strong>2</strong> pour Surveillant 2
-        </p>
-
-        <div class="role-grid">
-          <button type="button" class="role-btn role-btn-conseiller" data-role="C">
-            <span class="role-code">C</span>
-            <span class="role-label">CONSEILLER</span>
-          </button>
-
-          <button type="button" class="role-btn role-btn-surveillant" data-role="1">
-            <span class="role-code">1</span>
-            <span class="role-label">SURVEILLANT 1</span>
-          </button>
-
-          <button type="button" class="role-btn role-btn-surveillant" data-role="2">
-            <span class="role-code">2</span>
-            <span class="role-label">SURVEILLANT 2</span>
-          </button>
-        </div>
-
-        <div class="pin-panel" id="pinPanel">
-          <label for="pinInput" class="pin-label" id="pinLabel">
-            Code d'accès — Conseiller (C)
-          </label>
-          <div class="pin-row">
-            <input
-              type="password"
-              id="pinInput"
-              class="pin-input"
-              placeholder="Entrer le code d'accès..."
-              autocomplete="off"
-            />
-            <button type="button" id="btnLogin" class="btn-login">Valider</button>
-          </div>
-          <div class="pin-error" id="pinError"></div>
-        </div>
-
-        <div class="workspace-panel" id="workspacePanel">
-          <div class="workspace-header">
-            <span class="workspace-badge" id="sessionRoleBadge">Connecté</span>
-            <button type="button" id="btnLogout" class="btn-logout">Déconnexion</button>
-          </div>
-          <p class="workspace-meta" id="sessionMeta"></p>
-
-          <form class="quick-absence-form" id="absenceForm">
-            <input type="text" id="studentName" placeholder="Nom et prénom de l'élève" required />
-            <input type="text" id="studentClass" placeholder="Classe (ex: 3e A, Tle D)" required />
-            <select id="absenceType">
-              <option value="Absence non justifiée">Absence non justifiée</option>
-              <option value="Absence justifiée">Absence justifiée</option>
-              <option value="Retard">Retard</option>
-            </select>
-            <button type="submit" class="btn-save-absence">Enregistrer dans l'année active</button>
-          </form>
-
-          <div class="absence-list" id="absenceList"></div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="bottom-ribbon">
-      LYCÉE RÉGIONAL DE HOUNDÉ PRO+ • Protégé • Officiel
-    </footer>
-  </div>
-
-  <script>
-    (function () {
-      const STORAGE_KEYS = {
-        customYears: "lrh_custom_years_v1",
-        selectedYear: "lrh_selected_year_v1",
-        logoData: "lrh_logo_data_v1",
-        absences: "lrh_absences_v1"
-      };
-
-      const ACCESS_CODES = {
-        "C": { name: "Conseiller", code: "1234" },
-        "1": { name: "Surveillant 1", code: "1111" },
-        "2": { name: "Surveillant 2", code: "2222" }
-      };
-
-      let currentRole = null;
-      let authenticatedRole = null;
-
-      const yearSelect = document.getElementById("yearSelect");
-      const customYearInput = document.getElementById("customYearInput");
-      const btnAddYear = document.getElementById("btnAddYear");
-      const yearFeedback = document.getElementById("yearFeedback");
-      const activeYearLabel = document.getElementById("activeYearLabel");
-
-      const btnPickLogo = document.getElementById("btnPickLogo");
-      const logoCircle = document.getElementById("logoCircle");
-      const logoInput = document.getElementById("logoInput");
-      const logoPreview = document.getElementById("logoPreview");
-      const logoPlaceholder = document.getElementById("logoPlaceholder");
-
-      const roleButtons = document.querySelectorAll(".role-btn");
-      const pinPanel = document.getElementById("pinPanel");
-      const pinLabel = document.getElementById("pinLabel");
-      const pinInput = document.getElementById("pinInput");
-      const btnLogin = document.getElementById("btnLogin");
-      const pinError = document.getElementById("pinError");
-
-      const workspacePanel = document.getElementById("workspacePanel");
-      const sessionRoleBadge = document.getElementById("sessionRoleBadge");
-      const sessionMeta = document.getElementById("sessionMeta");
-      const btnLogout = document.getElementById("btnLogout");
-      const absenceForm = document.getElementById("absenceForm");
-      const absenceList = document.getElementById("absenceList");
-
-      function escapeHtml(value) {
-        return String(value)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
-
-      function getCustomYears() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEYS.customYears);
-          const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (e) {
-          return [];
-        }
-      }
-
-      function saveCustomYears(years) {
-        localStorage.setItem(STORAGE_KEYS.customYears, JSON.stringify(years));
-      }
-
-      function buildYearsList(preferredYear) {
-        const yearsSet = new Set();
-        for (let start = 2020; start < 2100; start++) {
-          yearsSet.add(`${start}-${start + 1}`);
-        }
-        getCustomYears().forEach((y) => yearsSet.add(y));
-
-        const sortedYears = Array.from(yearsSet).sort((a, b) => {
-          const yearA = parseInt(a.split("-")[0], 10);
-          const yearB = parseInt(b.split("-")[0], 10);
-          return yearA - yearB;
-        });
-
-        yearSelect.innerHTML = "";
-        sortedYears.forEach((yr) => {
-          const opt = document.createElement("option");
-          opt.value = yr;
-          opt.textContent = yr;
-          yearSelect.appendChild(opt);
-        });
-
-        const savedYear = preferredYear || localStorage.getItem(STORAGE_KEYS.selectedYear) || "2026-2027";
-        if (sortedYears.includes(savedYear)) {
-          yearSelect.value = savedYear;
-        } else {
-          yearSelect.value = "2026-2027";
-        }
-        updateActiveYearUI();
-      }
-
-      function updateActiveYearUI() {
-        const val = yearSelect.value;
-        activeYearLabel.textContent = val;
-        localStorage.setItem(STORAGE_KEYS.selectedYear, val);
-        if (authenticatedRole) {
-          updateSessionMeta();
-          renderAbsences();
-        }
-      }
-
-      function isValidSchoolYearFormat(str) {
-        const match = /^(\d{4})-(\d{4})$/.exec(str.trim());
-        if (!match) return false;
-        const y1 = parseInt(match[1], 10);
-        const y2 = parseInt(match[2], 10);
-        return y2 === y1 + 1 && y1 >= 2000 && y2 <= 2199;
-      }
-
-      function handleAddCustomYear() {
-        const raw = customYearInput.value.trim();
-        if (!isValidSchoolYearFormat(raw)) {
-          yearFeedback.textContent = "Format attendu : AAAA-AAAA (ex: 2035-2036)";
-          return;
-        }
-
-        const customYears = getCustomYears();
-        if (!customYears.includes(raw)) {
-          customYears.push(raw);
-          saveCustomYears(customYears);
-        }
-
-        customYearInput.value = "";
-        yearFeedback.textContent = `Année ${raw} ajoutée et sélectionnée.`;
-        buildYearsList(raw);
-      }
-
-      function loadSavedLogo() {
-        const savedLogo = localStorage.getItem(STORAGE_KEYS.logoData);
-        if (savedLogo) {
-          logoPreview.src = savedLogo;
-          logoPreview.style.display = "block";
-          logoPlaceholder.style.display = "none";
-        }
-      }
-
-      btnPickLogo.addEventListener("click", () => logoInput.click());
-      logoCircle.addEventListener("click", () => logoInput.click());
-
-      logoInput.addEventListener("change", (event) => {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const dataUrl = reader.result;
-          localStorage.setItem(STORAGE_KEYS.logoData, dataUrl);
-          logoPreview.src = dataUrl;
-          logoPreview.style.display = "block";
-          logoPlaceholder.style.display = "none";
-        };
-        reader.readAsDataURL(file);
-      });
-
-      function selectRole(roleKey) {
-        if (!ACCESS_CODES[roleKey]) return;
-        currentRole = roleKey;
-        pinError.textContent = "";
-        pinInput.value = "";
-
-        roleButtons.forEach((btn) => {
-          btn.classList.toggle("active-role", btn.dataset.role === roleKey);
-        });
-
-        pinLabel.textContent = `Code d'accès — ${ACCESS_CODES[roleKey].name} (${roleKey})`;
-        pinPanel.classList.add("open");
-        pinInput.focus();
-      }
-
-      roleButtons.forEach((btn) => {
-        btn.addEventListener("click", () => selectRole(btn.dataset.role));
-      });
-
-      document.addEventListener("keydown", (event) => {
-        const tag = document.activeElement && document.activeElement.tagName;
-        if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
-
-        const key = event.key.toUpperCase();
-        if (key === "C" || key === "1" || key === "2") {
-          selectRole(key);
-        }
-      });
-
-      function updateSessionMeta() {
-        if (!authenticatedRole) return;
-        sessionRoleBadge.textContent = `Connecté : ${ACCESS_CODES[authenticatedRole].name}`;
-        sessionMeta.textContent = `Établissement : Lycée Régional de Houndé • Année scolaire : ${yearSelect.value}`;
-      }
-
-      function handleLogin() {
-        if (!currentRole) return;
-        const enteredCode = pinInput.value.trim();
-        if (enteredCode === ACCESS_CODES[currentRole].code) {
-          authenticatedRole = currentRole;
-          pinError.textContent = "";
-          pinPanel.classList.remove("open");
-          workspacePanel.classList.add("active");
-          updateSessionMeta();
-          renderAbsences();
-        } else {
-          pinError.textContent = "Code incorrect. Réessaie.";
-        }
-      }
-
-      btnLogin.addEventListener("click", handleLogin);
-      pinInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          handleLogin();
-        }
-      });
-
-      btnLogout.addEventListener("click", () => {
-        authenticatedRole = null;
-        currentRole = null;
-        workspacePanel.classList.remove("active");
-        roleButtons.forEach((btn) => btn.classList.remove("active-role"));
-      });
-
-      function getAllAbsences() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEYS.absences);
-          return raw ? JSON.parse(raw) : {};
-        } catch (e) {
-          return {};
-        }
-      }
-
-      function deleteAbsence(yearKey, index) {
-        const all = getAllAbsences();
-        if (!Array.isArray(all[yearKey])) return;
-        all[yearKey].splice(index, 1);
-        localStorage.setItem(STORAGE_KEYS.absences, JSON.stringify(all));
-        renderAbsences();
-      }
-
-      function renderAbsences() {
-        const all = getAllAbsences();
-        const yearKey = yearSelect.value;
-        const items = all[yearKey] || [];
-        absenceList.innerHTML = "";
-
-        if (items.length === 0) {
-          const empty = document.createElement("div");
-          empty.className = "absence-item";
-          empty.textContent = `Aucun enregistrement pour ${yearKey}.`;
-          absenceList.appendChild(empty);
-          return;
-        }
-
-        items.forEach((entry, idx) => {
-          const row = document.createElement("div");
-          row.className = "absence-item";
-
-          const textSpan = document.createElement("span");
-          textSpan.innerHTML = `<strong>${escapeHtml(entry.student)}</strong> (${escapeHtml(entry.classe)}) — ${escapeHtml(entry.type)}`;
-
-          const metaDiv = document.createElement("div");
-          metaDiv.className = "absence-item-meta";
-
-          const bySpan = document.createElement("span");
-          bySpan.textContent = entry.by;
-
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn-delete-absence";
-          delBtn.textContent = "Suppr.";
-          delBtn.title = "Supprimer cet enregistrement";
-          delBtn.addEventListener("click", () => deleteAbsence(yearKey, idx));
-
-          metaDiv.appendChild(bySpan);
-          metaDiv.appendChild(delBtn);
-
-          row.appendChild(textSpan);
-          row.appendChild(metaDiv);
-          absenceList.appendChild(row);
-        });
-      }
-
-      absenceForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (!authenticatedRole) return;
-
-        const student = document.getElementById("studentName").value.trim();
-        const classe = document.getElementById("studentClass").value.trim();
-        const type = document.getElementById("absenceType").value;
-        if (!student || !classe) return;
-
-        const all = getAllAbsences();
-        const yearKey = yearSelect.value;
-        if (!all[yearKey]) all[yearKey] = [];
-
-        all[yearKey].unshift({
-          student,
-          classe,
-          type,
-          by: ACCESS_CODES[authenticatedRole].name
-        });
-
-        localStorage.setItem(STORAGE_KEYS.absences, JSON.stringify(all));
-        absenceForm.reset();
-        renderAbsences();
-      });
-
-      yearSelect.addEventListener("change", updateActiveYearUI);
-      btnAddYear.addEventListener("click", handleAddCustomYear);
-      customYearInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          handleAddCustomYear();
-        }
-      });
-
-      buildYearsList();
-      loadSavedLogo();
-    })();
-  </script>
-</body>
-</html>
+<div class="watermark">✨ LYCÉE RÉGIONAL DE HOUNDÉ • PRO+ • Protégé • Officiel</div>
+<header>
+<label style="cursor:pointer">📸 Logo<br>
+<img id="logoImg" src="https://via.placeholder.com/70?text=LRH" onclick="document.getElementById('logoInput').click()">
+<input type="file" id="logoInput" accept="image/*" hidden onchange="loadImg(this,'logoImg','logo')">
+</label>
+<h1>LYCÉE RÉGIONAL DE HOUNDÉ</h1>
+<p>✨ Studio Absences • Conseiller & Surveillants • Année <span id="anneeLabel">2026-2027</span> ✨</p>
+<select id="anneeSelect" onchange="changerAnnee(this.value)"></select>
+<div style="display:flex;gap:6px;margin-top:6px">
+<input id="nouvelleAnneeInput" placeholder="Ex: 2035-2036" style="background:#fff;margin:0;padding:9px;font-size:14px">
+<button onclick="ajouterAnnee()" style="width:auto;padding:9px 12px;border-radius:10px;border:0;background:gold;font-weight:800;cursor:pointer">+ ANNÉE ∞</button>
+</div>
+<p style="font-size:11px;opacity:.8;margin:4px 0 0">♾️ Années infinies : de 2020 jusqu'à 2100 + tu peux ajouter la tienne</p>
+</header>
+<div class="pro-header">🏆 VERSION PRO+ • SÉCURISÉE • RÉSERVÉE À L'ÉQUIPE DE SURVEILLANCE • NE PAS PARTAGER 🏆</div>
+
+<div id="login" class="card" style="text-align:center;border:2px solid #0b2a5b">
+<h2 style="color:#0b2a5b">🔐 Connexion Sécurisée PRO+</h2>
+<div id="etape1">
+<p><b>Qui es-tu ?</b><br>Tape <b>C</b> pour Conseiller, <b>1</b> pour Surveillant 1, <b>2</b> pour Surveillant 2</p>
+<div class="flex">
+<button class="btn btn-blue choix-role" onclick="choisirRole('conseiller')">👑 C<br><small>CONSEILLER</small></button>
+<button class="btn btn-gray choix-role" onclick="choisirRole('s1')">1<br><small>SURVEILLANT 1</small></button>
+<button class="btn btn-gray choix-role" onclick="choisirRole('s2')">2<br><small>SURVEILLANT 2</small></button>
+</div>
+<p style="font-size:12px;color:#666">Ou tape au clavier :</p>
+<input id="choixClavier" placeholder="Tape C, 1 ou 2 puis CONTINUER" maxlength="1">
+<button class="btn btn-blue" onclick="choisirParClavier()">CONTINUER ➜</button>
+</div>
+<div id="etape2" class="hidden">
+<p id="texteEtape2" style="font-weight:800;color:#0b2a5b;font-size:17px"></p>
+<p style="font-size:13px;color:#666">Entre TON code secret. Personne d'autre ne le voit.</p>
+<input id="codeLogin" type="password" placeholder="Ton code secret">
+<button class="btn btn-blue" onclick="validerCode()">ENTRER ➜ ✨</button>
+<button class="btn btn-gray" onclick="retourEtape1()">← Retour</button>
+<p id="loginMsg" style="color:red"></p>
+</div>
+</div>
+
+<div id="app" class="hidden">
+<div class="topbar"><b id="qui" style="color:#0b2a5b">👑 Conseiller</b><span class="pro-badge">PRO+ ✅</span><button class="btn btn-gray" onclick="logout()">Déconnexion</button></div>
+
+<div class="card">
+<h3>🏫 ÉQUIPE DE SURVEILLANCE 💙💛 <span class="pro-badge">PRO+</span></h3>
+<div class="flex">
+<div style="flex:1;text-align:center;background:#fffbeb;padding:10px;border-radius:14px;border:1px solid #fde68a"><img id="imgConseiller" class="avatar" src="https://via.placeholder.com/54?text=C"><br><b>👑 CONSEILLER</b><br><span id="nomConseiller" style="font-weight:800;color:#0b2a5b">M. Kaboré</span><br><input type="file" accept="image/*" onchange="loadImg(this,'imgConseiller','conseiller')"></div>
+<div style="flex:1;text-align:center;background:#eff6ff;padding:10px;border-radius:14px;border:1px solid #bfdbfe"><img id="imgS1" class="avatar" src="https://via.placeholder.com/54?text=S1"><br><b>SURVEILLANT 1</b><br><span id="nomS1" style="font-weight:800;color:#0b2a5b">M. Ouédraogo</span><br><input type="file" accept="image/*" onchange="loadImg(this,'imgS1','s1')"></div>
+<div style="flex:1;text-align:center;background:#f0fdf4;padding:10px;border-radius:14px;border:1px solid #bbf7d0"><img id="imgS2" class="avatar" src="https://via.placeholder.com/54?text=S2"><br><b>SURVEILLANT 2</b><br><span id="nomS2" style="font-weight:800;color:#0b2a5b">Mme Sawadogo</span><br><input type="file" accept="image/*" onchange="loadImg(this,'imgS2','s2')"></div>
+</div>
+<p style="font-size:12px;color:#666;text-align:center">Chacun change SON nom dans MON COMPTE ci-dessous.</p>
+</div>
+
+<div class="card moncompte">
+<h3>⚙️ MON COMPTE - Changer MON nom + MON code ✨</h3>
+<p style="font-size:13px">Tu es : <b id="monRoleAffiche" style="color:#0b2a5b">Conseiller</b></p>
+<label>✏️ Mon nouveau nom :</label>
+<input id="nouveauNom" placeholder="Écris ton nouveau nom">
+<input id="ancienCode" type="password" placeholder="Ancien code">
+<input id="nouveauCode" type="password" placeholder="Nouveau code">
+<button class="btn btn-gold" onclick="changerMonCompte()">✅ CHANGER MON NOM + MON CODE</button>
+<p id="msgCompte"></p>
+</div>
+
+<div class="card" style="border:2px solid #e11d48">
+<h3>🔐 VERROUILLAGE ANNÉE + EMPREINTE CONSEILLER SEUL 🛡️</h3>
+<p>Code Secret : <b id="codeSecretLabel">••••</b> <button class="btn btn-gray" onclick="changerCodeSecret()">Changer</button></p>
+<input id="codeVerrou" type="password" placeholder="Entre Code Secret pour verrouiller">
+<button class="btn btn-red" onclick="verrouillerAnnee()">🔒 VERROUILLER L'ANNÉE</button>
+<button class="btn btn-green" onclick="deverrouillerEmpreinte()">👆 DÉVERROUILLER AVEC EMPREINTE + CODE</button>
+<p id="etatVerrou">État : 🟢 ANNÉE OUVERTE - On peut modifier</p>
+</div>
+
+<div class="card">
+<h3>📚 CLASSES - LYCÉE RÉGIONAL DE HOUNDÉ</h3>
+<div class="flex"><input id="nouvelleClasse" placeholder="Ex: 2nde A" style="flex:1"><button class="btn btn-blue" onclick="ajouterClasse()">+ CLASSE</button></div>
+<div id="listeClasses" class="flex"></div>
+</div>
+
+<div class="card appel-card">
+<h3>📋 FAIRE L'APPEL RAPIDE - CONSEILLER 👑</h3>
+<p style="font-size:13px;background:#fff;padding:8px;border-radius:10px">👆 <b>Choisis la classe, la matière, l'heure, puis clique sur les absents.</b> Ça écrit ABSENT tout seul !</p>
+<label>Classe pour l'appel :</label>
+<select id="classeAppel"><option>2nde A</option><option>2nde B</option><option>1ère A</option><option>Tle A</option></select>
+<div class="flex">
+<div style="flex:1"><label>Jour :</label><select id="jourAppel"><option>Lundi</option><option>Mardi</option><option>Mercredi</option><option>Jeudi</option><option>Vendredi</option><option>Samedi</option></select></div>
+<div style="flex:1"><label>Matière :</label><select id="matiereAppel"><option>Maths</option><option>Français</option><option>Anglais</option><option>Physique-Chimie</option><option>SVT</option><option>Histoire-Géo</option><option>Philosophie</option><option>EPS</option><option>Allemand</option><option>Espagnol</option><option>Informatique</option><option>Autre</option></select></div>
+</div>
+<label>🕐 Horaire :</label>
+<select id="horaireAppel"><option>7h - 8h</option><option>8h - 9h</option><option>9h - 10h</option><option>10h - 11h</option><option>11h - 12h</option><option>12h - 13h</option><option>13h - 14h</option><option>14h - 15h</option><option>15h - 16h</option><option>16h - 17h</option><option>17h - 18h</option></select>
+<button class="btn btn-blue" onclick="ouvrirAppel()">📋 OUVRIR LA LISTE D'APPEL DE CETTE CLASSE</button>
+<div id="zoneAppel" class="hidden">
+<p style="font-weight:800;color:#0b2a5b">👆 CLIQUE SUR L'ÉLÈVE ABSENT !</p>
+<input id="rechercheAppel" class="recherche" placeholder="🔍 Rechercher un élève dans l'appel... Ex: Gn Juste" oninput="filtrerAppel=this.value;afficherAppel()">
+<div id="listeAppel"></div>
+<div class="absent-jour">
+<h3 style="margin:0;color:#991b1b">📕 LISTE DES ABSENTS DU JOUR - <span id="titreAbsJour"></span> <span id="compteurAbsJour" style="background:#e11d48;color:#fff;padding:2px 10px;border-radius:20px">0</span></h3>
+<div id="listeAbsJour"></div>
+<button class="btn btn-green" onclick="validerAppel()">✅ VALIDER L'APPEL DU JOUR</button>
+<button class="btn btn-gray" onclick="reinitialiserAppel()">🔄 REMETTRE TOUT LE MONDE PRÉSENT</button>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>➕ AJOUTER UN ÉLÈVE - <span id="classeActive">2nde A</span></h3>
+<input id="nomEleve" placeholder="Nom">
+<input id="prenomEleve" placeholder="Prénom">
+<input id="parentEleve" placeholder="Nom du parent">
+<input id="telParent" placeholder="Téléphone du parent">
+<label>📸 Photo élève <input type="file" id="photoEleve" accept="image/*"></label>
+<label><input type="checkbox" id="estChef"> ⭐ Chef de classe (max 2)</label>
+<button class="btn btn-green" onclick="ajouterEleve()">✅ AJOUTER ÉLÈVE</button>
+</div>
+
+<div class="card">
+<h3>👨‍🎓 LISTE DE CLASSE - ÉLÈVES - <span id="classeActive2">2nde A</span> <span id="totalClasse"></span> <span class="badge-az">A → Z AUTOMATIQUE</span></h3>
+<label>🔍 BARRE DE RECHERCHE - Pour trouver vite un élève dans cette classe :</label>
+<input id="rechercheEleve" class="recherche" placeholder="🔍 Tape le nom... Ex: Gn Juste, Diallo, Zongo..." oninput="filtrerListe=this.value;renderAll()">
+<p style="font-size:12px;color:#0b2a5b;background:#eff6ff;padding:8px;border-radius:10px">📋 <b>Classement A → Z</b> avec N° 1, 2, 3... • Tape 2-3 lettres et l'élève apparaît tout seul.</p>
+<div id="listeEleves"></div>
+</div>
+
+<div class="card expulse-card">
+<h3>🚫 ÉLÈVES EXPULSÉS</h3>
+<div id="listeExpulses"><i>Aucun expulsé</i></div>
+</div>
+
+<div class="card abandon-card">
+<h3>🏃 ÉLÈVES EN ABANDON 🧡</h3>
+<p style="font-size:12px;color:#9a3412">Les élèves qui ont quitté le lycée. On garde leur fiche, on ne les efface pas.</p>
+<div id="listeAbandons"><i>Aucun abandon</i></div>
+</div>
+
+<div class="card">
+<h3>📉 BILAN TRIMESTRE - POINTS À RETIRER</h3>
+<p>Règle : 1 absence Non Justifiée = <input id="reglePoints" type="number" value="2" style="width:60px"> points <button class="btn btn-gray" onclick="calculerBilan()">Calculer</button></p>
+<div id="bilan"></div>
+<button class="btn btn-blue" onclick="window.print()">🖨️ IMPRIMER BILAN + LOGO HOUNDÉ</button>
+</div>
+
+<div class="card">
+<h3>🚨 ALERTE INTELLIGENTE DU CONSEILLER</h3>
+<p>Si <input id="seuilAbs" type="number" value="3" style="width:60px"> absences Non Justifiées en <input id="seuilJours" type="number" value="7" style="width:60px"> jours → ALERTE</p>
+<div id="alertes"></div>
+</div>
+</div>
+
+<div id="fiche" class="card hidden" style="border:2px solid #0b2a5b">
+<h3 id="ficheTitre">FICHE ÉLÈVE</h3>
+<div id="ficheContenu"></div>
+<h4>➕ Ajouter une absence</h4>
+<label>Jour :</label><select id="jourAbs"><option>Lundi</option><option>Mardi</option><option>Mercredi</option><option>Jeudi</option><option>Vendredi</option><option>Samedi</option></select>
+<label>📚 Matière où l'élève est absent :</label><select id="matiereAbs"><option>Maths</option><option>Français</option><option>Anglais</option><option>Physique-Chimie</option><option>SVT</option><option>Histoire-Géo</option><option>Philosophie</option><option>EPS</option><option>Allemand</option><option>Espagnol</option><option>Informatique</option><option>Autre</option></select>
+<label>🕐 Horaire :</label><select id="horaireAbs"><option>7h - 8h</option><option>8h - 9h</option><option>9h - 10h</option><option>10h - 11h</option><option>11h - 12h</option><option>12h - 13h</option><option>13h - 14h</option><option>14h - 15h</option><option>15h - 16h</option><option>16h - 17h</option><option>17h - 18h</option></select>
+<label>Motif :</label><select id="motifAbs"><option>Maladie</option><option>Retard</option><option>Famille</option><option>Sans motif</option><option>Autre</option></select>
+<label>Observation :</label><select id="obsAbs"><option>Justifiée</option><option>Non Justifiée</option></select>
+<button class="btn btn-blue" onclick="ajouterAbsence()">ENREGISTRER ABSENCE</button>
+<button class="btn btn-red" onclick="expulserEleve()">🚫 EXPULSER</button>
+<button class="btn btn-orange" onclick="abandonnerEleve()">🏃 ABANDON</button>
+<button class="btn btn-green" onclick="genererConvocation()">📄 CONVOCATION PARENTS + WhatsApp</button>
+<div id="convocationZone"></div>
+<br><button class="btn btn-gray" onclick="fermerFiche()">Fermer</button>
+</div>
+
+<script>
+(function(){
+console.clear();
+console.log("%c⛔ LYCÉE RÉGIONAL DE HOUNDÉ - PRO+ %c ACCÈS RÉSERVÉ - Outil interne, ne pas copier.","background:#0b2a5b;color:#fff;padding:8px;font-weight:bold","background:gold;color:#111;padding:8px;font-weight:bold");
+})();
+let protectionActive=true;
+setInterval(function(){
+let w=window.outerWidth-window.innerWidth, h=window.outerHeight-window.innerHeight;
+if((w>160||h>160) && protectionActive){document.body.style.filter="blur(15px)";setTimeout(()=>{if(window.outerWidth-window.innerWidth>160){alert("⛔ Protection PRO+ : Outils de développeur détectés - LYCÉE RÉGIONAL DE HOUNDÉ");document.body.style.filter="none";}},800);}
+},1500);
+document.addEventListener("keydown",function(e){
+if(e.key==="F12"||(e.ctrlKey&&e.shiftKey&&(e.key==="I"||e.key==="J"||e.key==="C"))||(e.ctrlKey&&e.key==="u")||(e.ctrlKey&&e.key==="s")||(e.ctrlKey&&e.key==="c")&&window.getSelection().toString().length>30){e.preventDefault();alert("⛔ Action bloquée - Protection PRO+ LYCÉE RÉGIONAL DE HOUNDÉ");return false;}
+});
+document.addEventListener("contextmenu",e=>{e.preventDefault();alert("⛔ Copie / Inspection bloquée - Protection PRO+ LYCÉE RÉGIONAL DE HOUNDÉ");});
+document.addEventListener("copy",e=>{e.preventDefault();alert("⛔ Copie bloquée - PRO+");});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){document.body.style.filter="blur(12px)";}else{document.body.style.filter="none";}});
+document.addEventListener("keyup",e=>{if(e.key==="PrintScreen"){document.body.style.filter="blur(12px)";setTimeout(()=>document.body.style.filter="none",1500);alert("⛔ Capture bloquée - PRO+");}});
+
+let anneesPerso=JSON.parse(localStorage.getItem("hounde_annees_perso")||"[]");
+let anneeCourante="2026-2027";
+function genererAnnees(){let sel=document.getElementById("anneeSelect");let liste=[];for(let a=2020;a<=2100;a++){liste.push(a+"-"+(a+1));}anneesPerso.forEach(a=>{if(!liste.includes(a)) liste.push(a);});liste.sort();let auj=new Date();let anneeAuto=auj.getMonth()>=8 ? auj.getFullYear()+"-"+(auj.getFullYear()+1) : (auj.getFullYear()-1)+"-"+auj.getFullYear();if(!anneeCourante) anneeCourante=anneeAuto;sel.innerHTML=liste.map(a=>`<option ${a===anneeCourante?'selected':''}>${a}</option>`).join('');document.getElementById("anneeLabel").innerText=anneeCourante;}
+function ajouterAnnee(){let v=document.getElementById("nouvelleAnneeInput").value.trim();if(!v) return alert("Écris une année Ex: 2035-2036");if(!/^\d{4}-\d{4}$/.test(v)) return alert("Écris comme ça : 2035-2036");if(!anneesPerso.includes(v)){anneesPerso.push(v);localStorage.setItem("hounde_annees_perso",JSON.stringify(anneesPerso));}anneeCourante=v;genererAnnees();changerAnnee(v);document.getElementById("nouvelleAnneeInput").value="";alert("✅ Année "+v+" ajoutée pour l'infini !");}
+function changerAnnee(v){anneeCourante=v;document.getElementById("anneeLabel").innerText=v;localStorage.setItem("hounde_annee_courante",JSON.stringify(v));alert("Année "+v+" affichée. 
