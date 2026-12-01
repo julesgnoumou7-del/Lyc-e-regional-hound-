@@ -28,12 +28,7 @@ input:focus,select:focus{border-color:#2563eb;outline:none;box-shadow:0 0 0 3px 
 .pro-bar{background:linear-gradient(90deg,#020617,#1e40af,#f59e0b);color:#fff;padding:12px;border-radius:14px;font-size:13px;font-weight:800;text-align:center;margin:12px;box-shadow:0 4px 15px rgba(0,0,0,.15)}
 .profil{border:1px solid #e2e8f0;border-radius:16px;padding:10px;text-align:center;background:#f8fafc}
 .profil img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid gold;background:#ddd}
-.avatar{width:110px;height:110px;border-radius:18px;object-fit:cover;border:4px solid gold;background:#ddd;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#0b2a5b}
 .avatar-petit{width:44px;height:44px;border-radius:10px;object-fit:cover;border:2px solid gold;background:#ddd;display:flex;align-items:center;justify-content:center;font-weight:900;color:#0b2a5b}
-.eleve{display:flex;gap:10px;background:#eff6ff;padding:12px;border-radius:16px;margin:8px 0;border:1px solid #dbeafe;align-items:flex-start}
-.num{width:38px;height:38px;border-radius:50%;background:#0b2a5b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;margin-top:6px}
-.tagJ{background:#dcfce7;color:#166534;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:800}
-.tagN{background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:800}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
 th{background:#0b2a5b;color:#fff;padding:8px} td{padding:6px;border-bottom:1px solid #e5e7eb;text-align:center}
 td[contenteditable="true"]{background:#fffbeb;border:1px dashed #f59e0b;border-radius:8px;min-width:70px}
@@ -70,128 +65,33 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #2563eb}
 <p id="msgErreur" style="color:red;text-align:center;font-weight:bold;display:none">Choisissez d'abord C, 1 ou 2 et tapez votre code !</p>
 </div>
 <div id="pageApp" class="hidden">
-<div class="card">
-<h3>Équipe Éducative</h3>
-<div class="flex">
+<div class="card"><h3>Équipe Éducative</h3><div class="flex">
 <div class="profil"><img id="photoC" src="https://via.placeholder.com/64?text=C"><br><b>CONSEILLER</b><br><span id="nomC">M. Kaboré</span><br><label style="font-size:13px">Choisir un fichier<input type="file" id="fileC" accept="image/*" hidden></label></div>
 <div class="profil"><img id="photo1" src="https://via.placeholder.com/64?text=E1"><br><b>ÉDUCATEUR 1</b><br><span id="nom1">M. Ouédraogo</span><br><label style="font-size:13px">Choisir un fichier<input type="file" id="file1" accept="image/*" hidden></label></div>
 <div class="profil"><img id="photo2" src="https://via.placeholder.com/64?text=E2"><br><b>ÉDUCATEUR 2</b><br><span id="nom2">Mme Sawadogo</span><br><label style="font-size:13px">Choisir un fichier<input type="file" id="file2" accept="image/*" hidden></label></div>
+</div></div>
+<div class="card card-jaune"><h3>MON COMPTE - Changer MON nom + MON code quand je veux</h3><p>Vous êtes connecté en tant que : <b id="quiConnecte">M. Kaboré (conseiller)</b></p><label>Mon nouveau nom :</label><input type="text" id="nouveauNom" placeholder="M. PALINFO"><input type="text" id="ancienCode" placeholder="Ancien code"><input type="text" id="nouveauCode" placeholder="Nouveau code"><button type="button" class="btn btn-gold" id="btnChangerMoi">CHANGER MON NOM + MON CODE</button></div>
+<div class="card card-jaune"><h3>PROFESSEURS PAR MATIÈRE - À remplir une fois par le Conseiller</h3><p style="font-size:13px">Ex : Maths = M. Kaboré. Après, quand vous choisissez la matière dans la fiche, le nom du professeur s'affiche tout seul dans la même case.</p><div class="flex"><input type="text" id="profMatiere" placeholder="Matière : Ex : Maths"><input type="text" id="profNom" placeholder="Professeur : Ex : M. Kaboré"><button type="button" class="btn btn-blue" id="btnAjoutProf" style="max-width:120px">+ PROF</button></div><div id="listeProfs" style="font-size:13px"></div></div>
+<div class="card"><h3>RÉGLAGES CONVOCATION + AVERTISSEMENT - Décidé par le Conseiller et son équipe</h3><label>Avertissement Élève si absences même Justifiées atteignent :</label><input type="number" id="seuilAvertissement" value="5"><label>Convocation Parent si absences Totales (Justifiées + Non Justifiées) atteignent :</label><input type="number" id="seuilConvocationTotale" value="10"><button type="button" class="btn btn-gold" id="btnSauverSeuils">ENREGISTRER LES SEUILS</button><p style="font-size:12px">Exemple : À 5 Justifiées = on avertit l'élève. À 10 au total = on convoque le parent immédiatement.</p></div>
+<div class="card"><h3>VERROUILLAGE ANNÉE + Recherche</h3><p>Année active : <b id="anneeActive">2026-2027</b> - Vu par <span id="vuPar">M. Kaboré</span> - <span id="dateJour"></span></p><input type="text" id="recherche" placeholder="Tapez 2-3 lettres et l'élève apparaît tout seul..."><select id="filtreClasse"><option value="Toutes">Toutes les classes</option><option>2nde A</option><option>2nde B</option><option>1ère A</option><option>Tle A</option><option>3ème A</option><option>4ème A</option><option>6ème A</option><option>5ème A</option></select></div><div class="card"><h3>AJOUTER ÉLÈVE</h3><div class="flex"><input type="text" id="nouvelleClasse" placeholder="Nouvelle classe : Ex : 2nde C"><button type="button" class="btn btn-gray" id="btnNouvelleClasse" style="max-width:130px">+ CLASSE</button></div><input type="text" id="eNom" placeholder="Nom et prénom - Ex : TRAORÉ Mariam"><div class="flex"><input type="text" id="eMatricule" placeholder="N° Matricule : Ex : 2026-001"><select id="eSexe"><option value="M">Garçon - M</option><option value="F">Fille - F</option></select></div><input type="text" id="eParent" placeholder="Nom du Parent : Ex : TRAORÉ"><input type="text" id="eTel" placeholder="Numéro du Parent : Ex : 75756672"><select id="eClasse"><option>2nde A</option><option>2nde B</option><option>1ère A</option><option>Tle A</option><option>3ème A</option><option>4ème A</option><option>6ème A</option><option>5ème A</option></select><label><input type="checkbox" id="eChef" style="width:auto"> Chef de classe (max 2)</label><br><label>Photo élève - Grande photo visage clair <input type="file" id="ePhoto" accept="image/*"></label><button type="button" class="btn btn-green" id="btnAjoutEleve">AJOUTER ÉLÈVE</button></div>
+<div class="card card-jaune"><h3>ENREGISTRER TOUTE LA LISTE D'UNE CLASSE - SUPER RAPIDE - EXCEL / WPS</h3><p style="font-size:13px">Copiez depuis Excel / WPS et collez ici. Même 140 élèves, ça se range tout seul en 1 seconde.<br><b>3 façons :</b><br>1) Juste les noms : <i>DIALLO Moussa</i><br>2) Excel : <i>1 &nbsp; 2026-001 &nbsp; DIALLO Moussa &nbsp; M</i><br>3) Avec | : <i>DIALLO Moussa | 2026-001 | M | DIALLO | 70123456</i></p><label>Classe de cette liste :</label><select id="classeListeComplete"><option>2nde A</option><option>2nde B</option><option>1ère A</option><option>Tle A</option><option>3ème A</option><option>4ème A</option><option>6ème A</option><option>5ème A</option></select><label>Collez ici toute la liste - Tableau Excel :</label><textarea id="texteListeComplete" rows="8" placeholder="DIALLO Moussa&#10;TRAORÉ Mariam&#10;OUÉDRAOGO Ibrahim"></textarea><p style="font-size:12px">Aperçu automatique : <b id="compteurColle">0 élève détecté</b></p><div style="overflow:auto;max-height:260px"><table><thead><tr><th>N° Ordre</th><th>Matricule</th><th>Nom et Prénom</th><th>Sexe</th></tr></thead><tbody id="apercuColle"><tr><td colspan="4"><i>Collez, l'aperçu apparaît ici tout seul</i></td></tr></tbody></table></div><div class="flex"><button type="button" class="btn btn-green" id="btnEnregistrerListeComplete">ENREGISTRER TOUTE LA LISTE - 1 CLIC</button><button type="button" class="btn btn-gray" id="btnEffacerColle">EFFACER</button></div><p id="resultatListeComplete" style="font-size:13px;font-weight:bold"></p></div>
+<div class="card"><h3>LISTE DE CLASSE - ÉLÈVES - <span id="titreClasse">2nde A</span> (<span id="nbEleves">0 élève</span>) <span style="background:#0b2a5b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px">A - Z AUTOMATIQUE</span></h3><p style="font-size:13px;background:#eff6ff;padding:10px;border-radius:12px">Comme Excel / WPS : Cliquez dans une case et tapez directement. Ça s'enregistre tout seul. Cliquez sur le NOM de l'élève s'il est absent, sa fiche s'ouvre à l'instant.</p><div style="overflow:auto"><table><thead><tr><th>N° Ordre</th><th>Photo</th><th>Nom et Prénom</th><th>Matricule</th><th>Sexe</th><th>Parent</th><th>Numéro Parent</th><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Heures Absentées</th><th>Action</th></tr></thead><tbody id="tbodyListeExcel"></tbody></table></div></div>
+<div class="card card-rose"><h3>ÉLÈVES EXPULSÉS</h3><div id="listeExpulses"><i>Aucun expulsé</i></div></div>
+<div class="card card-orange"><h3>ÉLÈVES EN ABANDON</h3><p style="font-size:13px;color:#9a3412">Les élèves qui ont quitté le lycée. On garde leur fiche, on ne les efface pas.</p><div id="listeAbandon"><i>Aucun abandon</i></div></div>
+<div class="card"><h3>BILAN TRIMESTRIEL - POINTS À RETIRER</h3><p>Règle : 1 absence Non Justifiée = <input type="number" id="valeurPoint" value="2" style="width:80px;display:inline-block"> points <button type="button" class="btn btn-gray" id="btnCalculer" style="width:auto;display:inline-block">Calculer</button></p><div style="overflow:auto"><table><thead><tr><th>N° Ordre</th><th>Photo</th><th>Matricule</th><th>Nom et Prénom</th><th>Sexe</th><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Heures Absentées</th><th>Motif</th><th>Professeur / Matière</th><th>Points à retirer</th><th>Décision</th></tr></thead><tbody id="tbodyBilan"></tbody></table></div><button type="button" class="btn btn-blue no-print" id="btnImprimer">IMPRIMER BILAN TRIMESTRIEL + LOGO HOUNDÉ</button></div>
+<div class="card"><h3>CONVOCATIONS À ENVOYER AUX PARENTS</h3><p style="font-size:13px">D'après les seuils que le Conseiller et son équipe ont choisis. Cliquez sur ENVOYER pour préparer le message WhatsApp / SMS au parent.</p><div id="listeConvocations"><p>Aucune convocation pour le moment.</p></div></div>
+<div class="card"><h3>ALERTE INTELLIGENTE DU CONSEILLER</h3><div id="alertes"><p>Aucune alerte pour le moment.</p></div></div>
+<div class="card"><h3>ARCHIVE ANNÉE - VERROUILLÉE - SEUL LE CONSEILLER</h3><p style="font-size:13px">L'archive est protégée par le mot de passe du Conseiller + son empreinte digitale. Si vous faites une erreur, vous pouvez DÉSARCHIVER.</p><label>Mot de passe Archive Conseiller :</label><input type="password" id="codeArchive" placeholder="Mot de passe Archive"><button type="button" class="btn btn-gold" id="btnCreerEmpreinte">ENREGISTRER MON EMPREINTE DIGITALE</button><p id="etatEmpreinte" style="font-size:12px;text-align:center">Empreinte : Non enregistrée</p><button type="button" class="btn btn-blue no-print" id="btnDeverrouiller" style="display:block;background:linear-gradient(135deg,#0b2a5b,#f59e0b);font-size:17px;padding:16px">🔓 DÉVERROUILLER L'ARCHIVE - LANCER</button><p style="font-size:12px;text-align:center">Après le code + l'empreinte, appuyez sur DÉVERROUILLER pour lancer.</p><button type="button" class="btn btn-blue no-print" id="btnArchiver" style="display:none">ARCHIVER LE TRAVAIL DE CETTE ANNÉE - VERROUILLÉ</button><p id="txtArchive" style="font-size:12px;text-align:center;display:none">Seul le Conseiller peut archiver et désarchiver.</p><div id="listeArchives"></div><button type="button" class="btn btn-red no-print" id="btnDeconnexion">Déconnexion</button></div>
 </div>
-</div>
-<div class="card card-jaune">
-<h3>MON COMPTE - Changer MON nom + MON code quand je veux</h3>
-<p>Vous êtes connecté en tant que : <b id="quiConnecte">M. Kaboré (conseiller)</b></p>
-<label>Mon nouveau nom :</label>
-<input type="text" id="nouveauNom" placeholder="M. PALINFO">
-<input type="text" id="ancienCode" placeholder="Ancien code">
-<input type="text" id="nouveauCode" placeholder="Nouveau code">
-<button type="button" class="btn btn-gold" id="btnChangerMoi">CHANGER MON NOM + MON CODE</button>
-</div>
-<div class="card card-jaune">
-<h3>PROFESSEURS PAR MATIÈRE - À remplir une fois par le Conseiller</h3>
-<p style="font-size:13px">Ex : Maths = M. Kaboré. Après, quand vous choisissez la matière dans la fiche, le nom du professeur s'affiche tout seul dans la même case.</p>
-<div class="flex"><input type="text" id="profMatiere" placeholder="Matière : Ex : Maths"><input type="text" id="profNom" placeholder="Professeur : Ex : M. Kaboré"><button type="button" class="btn btn-blue" id="btnAjoutProf" style="max-width:120px">+ PROF</button></div>
-<div id="listeProfs" style="font-size:13px"></div>
-</div>
-<div class="card">
-<h3>RÉGLAGES CONVOCATION + AVERTISSEMENT - Décidé par le Conseiller et son équipe</h3>
-<label>Avertissement Élève si absences même Justifiées atteignent :</label>
-<input type="number" id="seuilAvertissement" value="5">
-<label>Convocation Parent si absences Totales (Justifiées + Non Justifiées) atteignent :</label>
-<input type="number" id="seuilConvocationTotale" value="10">
-<button type="button" class="btn btn-gold" id="btnSauverSeuils">ENREGISTRER LES SEUILS</button>
-<p style="font-size:12px">Exemple : À 5 Justifiées = on avertit l'élève. À 10 au total = on convoque le parent immédiatement. La répétition est supprimée.</p>
-</div>
-<div class="card">
-<h3>VERROUILLAGE ANNÉE + Recherche</h3>
-<p>Année active : <b id="anneeActive">2026-2027</b> - Vu par <span id="vuPar">M. Kaboré</span> - <span id="dateJour"></span></p>
-<input type="text" id="recherche" placeholder="Tapez 2-3 lettres et l'élève apparaît tout seul...">
-<select id="filtreClasse"><option value="Toutes">Toutes les classes</option><option>2nde A</option><option>2nde B</option><option>1ère A</option><option>Tle A</option><option>3ème A</option><option>4ème A</option><option>6ème A</option><option>5ème A</option></select>
-</div>
-<div class="card">
-<h3>AJOUTER ÉLÈVE</h3>
-<div class="flex"><input type="text" id="nouvelleClasse" placeholder="Nouvelle classe : Ex : 2nde C"><button type="button" class="btn btn-gray" id="btnNouvelleClasse" style="max-width:130px">+ CLASSE</button></div>
-<input type="text" id="eNom" placeholder="Nom et prénom - Ex : GNOUMOU Jules">
-<div class="flex"><input type="text" id="eMatricule" placeholder="N° Matricule : Ex : 2026-001"><select id="eSexe"><option value="M">Garçon - M</option><option value="F">Fille - F</option></select></div>
-<input type="text" id="eParent" placeholder="Nom du Parent : Ex : GNOUMOU">
-<input type="text" id="eTel" placeholder="Numéro du Parent : Ex : 75756672">
-<select id="eClasse"><option>2nde A</option><option>2nde B</option><option>1ère A</option><option>Tle A</option><option>3ème A</option><option>4ème A</option><option>6ème A</option><option>5ème A</option></select>
-<label><input type="checkbox" id="eChef" style="width:auto"> Chef de classe (max 2)</label><br>
-<label>Photo élève - Grande photo visage clair <input type="file" id="ePhoto" accept="image/*"></label>
-<button type="button" class="btn btn-green" id="btnAjoutEleve">AJOUTER ÉLÈVE</button>
-</div>
-<div class="card card-jaune">
-<h3>ENREGISTRER TOUTE LA LISTE D'UNE CLASSE</h3>
-<p style="font-size:13px">Collez toute la liste, 1 élève par ligne. Format : Nom Prénom | Matricule | Sexe | Parent | Numéro<br>Exemple : GNOUMOU Jules | 2026-001 | M | GNOUMOU | 75756672</p>
-<label>Classe de cette liste :</label>
-<select id="classeListeComplete"><option>2nde A</option><option>2nde B</option><option>1ère A</option><option>Tle A</option><option>3ème A</option><option>4ème A</option><option>6ème A</option><option>5ème A</option></select>
-<label>Collez ici toute la liste :</label>
-<textarea id="texteListeComplete" rows="8" placeholder="GNOUMOU Jules | 2026-001 | M | GNOUMOU | 75756672"></textarea>
-<button type="button" class="btn btn-green" id="btnEnregistrerListeComplete">ENREGISTRER TOUTE LA LISTE</button>
-<p id="resultatListeComplete" style="font-size:13px;font-weight:bold"></p>
-                           </div><div class="card">
-<h3>LISTE DE CLASSE - ÉLÈVES - <span id="titreClasse">2nde A</span> (<span id="nbEleves">0 élève</span>) <span style="background:#0b2a5b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px">A - Z AUTOMATIQUE</span></h3>
-<p style="font-size:13px;background:#eff6ff;padding:10px;border-radius:12px">Comme Excel / WPS : Cliquez dans une case et tapez directement. Nom, Parent, Numéro, Matricule, Sexe. Ça s'enregistre tout seul. Cliquez sur le NOM de l'élève s'il est absent, sa fiche s'ouvre à l'instant.</p>
-<div style="overflow:auto">
-<table>
-<thead><tr><th>N° Ordre</th><th>Photo</th><th>Nom et Prénom</th><th>Matricule</th><th>Sexe</th><th>Parent</th><th>Numéro Parent</th><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Action</th></tr></thead>
-<tbody id="tbodyListeExcel"></tbody>
-</table>
-</div>
-<div id="listeEleves" style="display:none"></div>
-<p style="font-size:12px;text-align:center;color:#64748b">Astuce Excel : Cliquez dans la case jaune, tapez, puis cliquez ailleurs, c'est enregistré.</p>
-</div>
-<div class="card card-rose">
-<h3>ÉLÈVES EXPULSÉS</h3>
-<div id="listeExpulses"><i>Aucun expulsé</i></div>
-</div>
-<div class="card card-orange">
-<h3>ÉLÈVES EN ABANDON</h3>
-<p style="font-size:13px;color:#9a3412">Les élèves qui ont quitté le lycée. On garde leur fiche, on ne les efface pas.</p>
-<div id="listeAbandon"><i>Aucun abandon</i></div>
-</div>
-<div class="card">
-<h3>BILAN TRIMESTRIEL - POINTS À RETIRER</h3>
-<p>Règle : 1 absence Non Justifiée = <input type="number" id="valeurPoint" value="2" style="width:80px;display:inline-block"> points <button type="button" class="btn btn-gray" id="btnCalculer" style="width:auto;display:inline-block">Calculer</button></p>
-<div style="overflow:auto"><table><thead><tr><th>N° Ordre</th><th>Photo</th><th>Matricule</th><th>Nom et Prénom</th><th>Sexe</th><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Motif</th><th>Professeur / Matière</th><th>Points à retirer</th><th>Décision</th></tr></thead><tbody id="tbodyBilan"></tbody></table></div>
-<button type="button" class="btn btn-blue no-print" id="btnImprimer">IMPRIMER BILAN TRIMESTRIEL + LOGO HOUNDÉ</button>
-</div>
-<div class="card">
-<h3>CONVOCATIONS À ENVOYER AUX PARENTS</h3>
-<p style="font-size:13px">D'après les seuils que le Conseiller et son équipe ont choisis. Cliquez sur ENVOYER pour préparer le message WhatsApp / SMS au parent.</p>
-<div id="listeConvocations"><p>Aucune convocation pour le moment.</p></div>
-</div>
-<div class="card">
-<h3>ALERTE INTELLIGENTE DU CONSEILLER</h3>
-<div id="alertes"><p>Aucune alerte pour le moment.</p></div>
-</div>
-<div class="card">
-<h3>ARCHIVE ANNÉE - VERROUILLÉE - SEUL LE CONSEILLER</h3>
-<p style="font-size:13px">L'archive est protégée par le mot de passe du Conseiller + son empreinte digitale. Si vous faites une erreur, vous pouvez DÉSARCHIVER.</p>
-<label>Mot de passe Archive Conseiller :</label>
-<input type="password" id="codeArchive" placeholder="Mot de passe Archive - Ex : ARCHIVE2026">
-<button type="button" class="btn btn-gold" id="btnCreerEmpreinte">ENREGISTRER MON EMPREINTE DIGITALE</button>
-<p id="etatEmpreinte" style="font-size:12px;text-align:center">Empreinte : Non enregistrée</p>
-<button type="button" class="btn btn-blue no-print" id="btnDeverrouiller" style="display:block;background:linear-gradient(135deg,#0b2a5b,#f59e0b);font-size:17px;padding:16px">🔓 DÉVERROUILLER L'ARCHIVE - LANCER</button>
-<p style="font-size:12px;text-align:center">Après le code + l'empreinte, appuyez sur DÉVERROUILLER pour lancer.</p>
-<button type="button" class="btn btn-blue no-print" id="btnArchiver" style="display:none">ARCHIVER LE TRAVAIL DE CETTE ANNÉE - VERROUILLÉ</button>
-<p id="txtArchive" style="font-size:12px;text-align:center;display:none">Seul le Conseiller peut archiver et désarchiver.</p>
-<div id="listeArchives"></div>
-<button type="button" class="btn btn-red no-print" id="btnDeconnexion">Déconnexion</button>
-</div>
-</div>
-<div id="modalFiche" class="modal hidden">
-<div>
+<div id="modalFiche" class="modal hidden"><div>
 <h3 id="ficheTitre">FICHE ÉLÈVE</h3>
-<div style="text-align:center"><img id="fichePhoto" src="" style="width:170px;height:170px;border-radius:20px;object-fit:cover;border:5px solid gold;background:#ddd"><br><b id="ficheNom"></b><br><span id="ficheInfos"></span><br><span id="ficheMatriculeSexe" style="font-size:13px;font-weight:bold"></span></div>
-<hr>
+<div style="text-align:center"><img id="fichePhoto" src="" style="width:170px;height:170px;border-radius:20px;object-fit:cover;border:5px solid gold;background:#ddd"><br><b id="ficheNom"></b><br><span id="ficheInfos"></span><br><span id="ficheMatriculeSexe" style="font-size:13px;font-weight:bold"></span></div><hr>
 <label>Date de l'absence</label><input type="date" id="ficheDate">
 <label>Matière + Enseignant - Choisissez, le Professeur s'affiche dans la même case</label>
 <select id="ficheMatiereSelect"><option value="">-- Choisir la Matière --</option><option>Maths</option><option>Français</option><option>Anglais</option><option>Physique-Chimie</option><option>SVT</option><option>Histoire-Géo</option><option>EPS</option><option>Philosophie</option><option>Autre</option></select>
 <div style="background:#eff6ff;padding:10px;border-radius:12px;border:2px solid #2563eb;text-align:center;font-weight:800">Matière : <span id="ficheMatiereAffiche">-</span><br>Enseignant de cette matière : <span id="ficheProfAffiche" style="color:#0b2a5b">-</span></div>
 <input type="hidden" id="ficheMatiere">
-<label>Raison : Absent ou Mis dehors par le Professeur pour indiscipline ?</label>
-<select id="ficheRaison"><option value="Absent">Absent</option><option value="Mis dehors par le Professeur - Indiscipline">Mis dehors par le Professeur - Indiscipline</option></select>
+<label>Raison : Absent ou Mis dehors par le Professeur pour indiscipline ?</label><select id="ficheRaison"><option value="Absent">Absent</option><option value="Mis dehors par le Professeur - Indiscipline">Mis dehors par le Professeur - Indiscipline</option></select>
 <label>Horaire - Cochez 1 case = 1h, 2 cases = 2h d'absence</label>
 <div id="ficheHoraires" style="display:flex;flex-wrap:wrap;gap:6px">
 <label style="width:auto;background:#eef2ff;padding:8px;border-radius:10px"><input type="checkbox" value="7h-8h" style="width:auto"> 7h-8h</label>
@@ -210,16 +110,11 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #2563eb}
 <label>Motif de l'absence</label><select id="ficheMotif"><option value="Sans motif">Sans motif</option><option value="Maladie">Maladie</option><option value="Rendez-vous médical">Rendez-vous médical</option><option value="Retard">Retard</option><option value="Problème familial">Problème familial</option><option value="Voyage">Voyage</option><option value="Discipline / Exclusion">Discipline / Exclusion</option><option value="Autre">Autre</option></select>
 <label>Type d'absence</label><select id="ficheType"><option value="just">Justifiée</option><option value="nonjust">Non Justifiée</option></select>
 <button type="button" class="btn btn-green" id="btnAjoutAbsence">+ Ajouter cette absence</button>
-<div id="ficheAbsences"></div>
-<hr>
-<div class="flex">
-<button type="button" class="btn btn-red" id="btnExpulser">EXPULSER</button>
-<button type="button" class="btn btn-orange" id="btnAbandon">ABANDON</button>
-</div>
+<div id="ficheAbsences"></div><hr>
+<div class="flex"><button type="button" class="btn btn-red" id="btnExpulser">EXPULSER</button><button type="button" class="btn btn-orange" id="btnAbandon">ABANDON</button></div>
 <button type="button" class="btn btn-red" id="btnSupprimerEleve">Supprimer la fiche</button>
 <button type="button" class="btn btn-gray" id="btnFermerFiche">Fermer</button>
-</div>
-</div><script>
+</div></div><script>
 document.addEventListener('DOMContentLoaded', function(){
 document.addEventListener('contextmenu',function(e){e.preventDefault();return false;});
 document.addEventListener('keydown',function(e){if((e.ctrlKey&&['c','x','u','s','p'].includes(e.key.toLowerCase()))||e.key==='PrintScreen'||(e.ctrlKey&&e.shiftKey)){e.preventDefault();alert('Capture interdite - Outil protégé Houndé');}});
@@ -265,11 +160,12 @@ document.getElementById('seuilAvertissement').value=seuils.avert;document.getEle
 document.getElementById('btnSauverSeuils').addEventListener('click',function(){seuils={avert:parseInt(document.getElementById('seuilAvertissement').value||5),tot:parseInt(document.getElementById('seuilConvocationTotale').value||10)};localStorage.setItem('hounde_seuils',JSON.stringify(seuils));afficher();alert('Seuils enregistrés !');});
 var eleves=JSON.parse(localStorage.getItem('hounde_eleves_final')||'null');
 if(!eleves){eleves=[
-{nom:'GNOUMOU Jules',parent:'GNOUMOU',tel:'75756672',matricule:'2026-001',sexe:'M',classe:'2nde A',chef:false,just:0,nonjust:2,statut:'actif',photo:'',absences:[{date:'2026-12-01',matiere:'Maths',prof:'M. Kaboré',heure:'7h-8h',motif:'Sans motif',raison:'Absent',type:'nonjust'}],coche:'M. Kaboré'},
-{nom:'SANOU Awa',parent:'SANOU',tel:'70123456',matricule:'2026-002',sexe:'F',classe:'2nde A',chef:false,just:1,nonjust:0,statut:'actif',photo:'',absences:[],coche:'M. Kaboré'}
+{nom:'TRAORÉ Mariam',parent:'TRAORÉ',tel:'75756672',matricule:'2026-001',sexe:'F',classe:'2nde A',chef:false,just:0,nonjust:2,statut:'actif',photo:'',absences:[{date:'2026-12-01',matiere:'Maths',prof:'M. Kaboré',heure:'7h-8h',motif:'Sans motif',raison:'Absent',type:'nonjust'}],coche:'M. Kaboré'},
+{nom:'DIALLO Moussa',parent:'DIALLO',tel:'70123456',matricule:'2026-002',sexe:'M',classe:'2nde A',chef:false,just:1,nonjust:0,statut:'actif',photo:'',absences:[],coche:'M. Kaboré'}
 ];}
 function save(){localStorage.setItem('hounde_eleves_final',JSON.stringify(eleves));}
-var ficheIndex=-1;var photoTemp='';
+function calculerHeures(e){var h=0;if(!e.absences)return 0;e.absences.forEach(function(a){if(!a.heure)return;var txt=a.heure+'';if(txt.indexOf('+')!==-1){h+=txt.split('+').length;}else if(txt.indexOf('h-')!==-1||txt.indexOf(':')!==-1){h+=1;}});return h;}
+function parserListe(texte){var lignes=texte.split('\n');var res=[];lignes.forEach(function(ligne){ligne=ligne.trim();if(!ligne)return;if(ligne.toLowerCase().indexOf('nom')!==-1&&ligne.toLowerCase().indexOf('matricule')!==-1)return;var parts=ligne.split(/\t|\||;|,|\s{2,}/).map(function(p){return p.trim();}).filter(function(p){return p!=='';});var nom='',mat='-',sexe='M',parent='-',tel='-';if(parts.length===1){nom=parts[0];}else if(parts.length===2){if(/^\d+$/.test(parts[0])){nom=parts[1];}else if(parts[1]==='M'||parts[1]==='F'||parts[1]==='m'||parts[1]==='f'){nom=parts[0];sexe=parts[1].toUpperCase();}else{nom=parts[0];mat=parts[1];}}else if(parts.length===3){if(/^\d+$/.test(parts[0])){mat=parts[1];nom=parts[2];}else{nom=parts[0];mat=parts[1];sexe=(parts[2]==='F'||parts[2]==='f')?'F':'M';}}else if(parts.length>=4){if(/^\d+$/.test(parts[0])&&parts[0].length<=3){mat=parts[1];nom=parts[2];sexe=(parts[3]==='F'||parts[3]==='f')?'F':'M';if(parts[4])parent=parts[4];if(parts[5])tel=parts[5];}else{nom=parts[0];mat=parts[1];sexe=(parts[2]==='F'||parts[2]==='f')?'F':'M';parent=parts[3]||'-';tel=parts[4]||'-';}}nom=nom.replace(/^\d+\s*[.)]\s*/,'');if(nom)res.push({nom:nom,matricule:mat,sexe:sexe,parent:parent,tel:tel});});return res;}qvar ficheIndex=-1;var photoTemp='';
 document.getElementById('ePhoto').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){photoTemp=ev.target.result;};r.readAsDataURL(f);});
 document.getElementById('btnNouvelleClasse').addEventListener('click',function(){var nc=document.getElementById('nouvelleClasse').value.trim();if(!nc){alert('Écrivez la classe !');return;}['eClasse','filtreClasse','classeListeComplete'].forEach(function(id){var s=document.getElementById(id);var o=document.createElement('option');o.value=nc;o.textContent=nc;s.appendChild(o);});document.getElementById('nouvelleClasse').value='';alert('Classe '+nc+' ajoutée !');});
 document.getElementById('btnAjoutEleve').addEventListener('click',function(){
@@ -277,40 +173,30 @@ var nom=document.getElementById('eNom').value.trim();if(!nom){alert('Écrivez le
 eleves.push({nom:nom,parent:document.getElementById('eParent').value.trim()||'-',tel:document.getElementById('eTel').value.trim()||'-',matricule:document.getElementById('eMatricule').value.trim()||'-',sexe:document.getElementById('eSexe').value,classe:document.getElementById('eClasse').value,chef:document.getElementById('eChef').checked,just:0,nonjust:0,statut:'actif',photo:photoTemp,absences:[],coche:noms[role]||'M. Kaboré'});
 document.getElementById('eNom').value='';document.getElementById('eParent').value='';document.getElementById('eTel').value='';document.getElementById('eMatricule').value='';photoTemp='';save();afficher();alert('Élève ajouté : '+nom);
 });
+document.getElementById('texteListeComplete').addEventListener('input',function(){
+var liste=parserListe(this.value);
+document.getElementById('compteurColle').textContent=liste.length+' élève(s) détecté(s) - Prêt à enregistrer';
+document.getElementById('apercuColle').innerHTML=liste.length?liste.map(function(e,i){return '<tr><td>'+(i+1)+'</td><td>'+e.matricule+'</td><td style="text-align:left">'+e.nom+'</td><td>'+e.sexe+'</td></tr>';}).join(''):'<tr><td colspan="4"><i>Collez, l\'aperçu apparaît ici</i></td></tr>';
+});
+document.getElementById('btnEffacerColle').addEventListener('click',function(){document.getElementById('texteListeComplete').value='';document.getElementById('apercuColle').innerHTML='<tr><td colspan="4"><i>Collez, l\'aperçu apparaît ici</i></td></tr>';document.getElementById('compteurColle').textContent='0 élève détecté';});
 document.getElementById('btnEnregistrerListeComplete').addEventListener('click',function(){
 var texte=document.getElementById('texteListeComplete').value.trim();if(!texte){alert('Collez d\'abord la liste !');return;}
-var classeChoisie=document.getElementById('classeListeComplete').value;var ajoutes=0;
-texte.split('\n').forEach(function(ligne){
-var parts=ligne.split('|').map(function(p){return p.trim();});var nom=parts[0];if(!nom)return;
-if(eleves.some(function(e){return e.nom.toLowerCase()===nom.toLowerCase()&&e.classe===classeChoisie;}))return;
-eleves.push({nom:nom,matricule:parts[1]||'-',sexe:parts[2]||'M',parent:parts[3]||'-',tel:parts[4]||'-',classe:classeChoisie,chef:false,just:0,nonjust:0,statut:'actif',photo:'',absences:[],coche:noms[role]||'M. Kaboré'});ajoutes++;
+var classeChoisie=document.getElementById('classeListeComplete').value;var liste=parserListe(texte);var ajoutes=0;
+liste.forEach(function(item){
+if(eleves.some(function(e){return e.nom.toLowerCase()===item.nom.toLowerCase()&&e.classe===classeChoisie;}))return;
+eleves.push({nom:item.nom,matricule:item.matricule,sexe:item.sexe,parent:item.parent,tel:item.tel,classe:classeChoisie,chef:false,just:0,nonjust:0,statut:'actif',photo:'',absences:[],coche:noms[role]||'M. Kaboré'});ajoutes++;
 });
-save();afficher();document.getElementById('texteListeComplete').value='';alert(ajoutes+' élèves enregistrés dans '+classeChoisie+' !');
-});function majBoutonArchive(){var estC=(role==='C');document.getElementById('btnArchiver').style.display=estC?'block':'none';document.getElementById('txtArchive').style.display=estC?'block':'none';document.getElementById('btnDeverrouiller').style.display='block';}
+save();afficher();document.getElementById('texteListeComplete').value='';document.getElementById('apercuColle').innerHTML='<tr><td colspan="4"><i>Liste enregistrée !</i></td></tr>';document.getElementById('compteurColle').textContent='0 élève détecté';alert(ajoutes+' élèves enregistrés dans '+classeChoisie+' !');
+});
+function majBoutonArchive(){var estC=(role==='C');document.getElementById('btnArchiver').style.display=estC?'block':'none';document.getElementById('txtArchive').style.display=estC?'block':'none';document.getElementById('btnDeverrouiller').style.display='block';}
 function verifierArchive(){if(role!=='C'){alert('Seul le Conseiller !');return false;}var codeTape=document.getElementById('codeArchive').value.trim();var vraiCode=localStorage.getItem('hounde_code_archive')||'ARCHIVE2026';if(codeTape!==vraiCode){alert('Mot de passe Archive faux ! Demandez au Conseiller.');return false;}return true;}
-document.getElementById('btnCreerEmpreinte').addEventListener('click',function(){
-if(role!=='C'){alert('Seul le Conseiller peut enregistrer son empreinte !');return;}
-localStorage.setItem('hounde_empreinte','OUI');document.getElementById('etatEmpreinte').textContent='Empreinte : Enregistrée - OK';alert('Empreinte enregistrée ! Maintenant appuyez sur DÉVERROUILLER.');
-});
-document.getElementById('btnDeverrouiller').addEventListener('click',function(){
-if(!verifierArchive())return;
-if(!localStorage.getItem('hounde_empreinte')){alert('Enregistrez d\'abord votre empreinte digitale !');return;}
-document.getElementById('btnArchiver').style.display='block';
-document.getElementById('btnDeverrouiller').textContent='✅ ARCHIVE DÉVERROUILLÉE - Vous pouvez maintenant ARCHIVER';
-document.getElementById('btnDeverrouiller').style.background='linear-gradient(135deg,#16a34a,#15803d)';
-alert('Archive déverrouillée ! Appuyez maintenant sur ARCHIVER LE TRAVAIL.');
-majArchives();
-});
-document.getElementById('btnArchiver').addEventListener('click',function(){
-if(!verifierArchive())return;if(!confirm('Archiver l\'année '+document.getElementById('anneeActive').textContent+' ?'))return;
-var cle='archive_'+document.getElementById('anneeActive').textContent;
-localStorage.setItem(cle,JSON.stringify({eleves:eleves,profs:profs,seuils:seuils,date:new Date().toLocaleDateString('fr-FR'),verrouille:true}));majArchives();alert('Année archivée et verrouillée !');
-});
+document.getElementById('btnCreerEmpreinte').addEventListener('click',function(){if(role!=='C'){alert('Seul le Conseiller peut enregistrer son empreinte !');return;}localStorage.setItem('hounde_empreinte','OUI');document.getElementById('etatEmpreinte').textContent='Empreinte : Enregistrée - OK';alert('Empreinte enregistrée ! Maintenant appuyez sur DÉVERROUILLER.');});
+document.getElementById('btnDeverrouiller').addEventListener('click',function(){if(!verifierArchive())return;if(!localStorage.getItem('hounde_empreinte')){alert('Enregistrez d\'abord votre empreinte digitale !');return;}document.getElementById('btnArchiver').style.display='block';document.getElementById('btnDeverrouiller').textContent='✅ ARCHIVE DÉVERROUILLÉE - Vous pouvez maintenant ARCHIVER';document.getElementById('btnDeverrouiller').style.background='linear-gradient(135deg,#16a34a,#15803d)';alert('Archive déverrouillée ! Appuyez maintenant sur ARCHIVER LE TRAVAIL.');majArchives();});
+document.getElementById('btnArchiver').addEventListener('click',function(){if(!verifierArchive())return;if(!confirm('Archiver l\'année '+document.getElementById('anneeActive').textContent+' ?'))return;var cle='archive_'+document.getElementById('anneeActive').textContent;localStorage.setItem(cle,JSON.stringify({eleves:eleves,profs:profs,seuils:seuils,date:new Date().toLocaleDateString('fr-FR'),verrouille:true}));majArchives();alert('Année archivée et verrouillée !');});
 function majArchives(){var html='';var trouve=false;for(var k in localStorage){if(k.indexOf('archive_')===0){trouve=true;html+='<p>'+k.replace('archive_','')+' - VERROUILLÉ - <button type="button" class="btn btn-gray" style="width:auto;padding:6px 10px" data-voir="'+k+'">Voir</button> <button type="button" class="btn btn-red" style="width:auto;padding:6px 10px" data-desarch="'+k+'">DÉSARCHIVER - Erreur</button></p>';}}if(!trouve)html='<p style="font-size:12px"><i>Aucune année archivée.</i></p>';document.getElementById('listeArchives').innerHTML=html;
 document.querySelectorAll('[data-voir]').forEach(function(b){b.addEventListener('click',function(){if(!verifierArchive())return;var d=JSON.parse(localStorage.getItem(b.getAttribute('data-voir')));alert('Archive : '+(d.eleves?d.eleves.length:0)+' élèves. Date : '+d.date);});});
 document.querySelectorAll('[data-desarch]').forEach(function(b){b.addEventListener('click',function(){if(!verifierArchive())return;if(!confirm('Désarchiver ? Cela remet les élèves dans la liste.'))return;var d=JSON.parse(localStorage.getItem(b.getAttribute('data-desarch')));if(d.eleves){eleves=d.eleves;save();afficher();}localStorage.removeItem(b.getAttribute('data-desarch'));majArchives();alert('Désarchivé ! Erreur corrigée.');});});
-if(localStorage.getItem('hounde_empreinte'))document.getElementById('etatEmpreinte').textContent='Empreinte : Enregistrée - OK';
-}
+if(localStorage.getItem('hounde_empreinte'))document.getElementById('etatEmpreinte').textContent='Empreinte : Enregistrée - OK';}
 function afficher(){
 var rech=document.getElementById('recherche').value.toLowerCase();var filtre=document.getElementById('filtreClasse').value;
 var liste=eleves.filter(function(e){return e.statut==='actif';}).sort(function(a,b){return a.nom.localeCompare(b.nom);});
@@ -318,10 +204,10 @@ if(filtre!=='Toutes')liste=liste.filter(function(e){return e.classe===filtre;});
 if(rech)liste=liste.filter(function(e){return e.nom.toLowerCase().indexOf(rech)!==-1;});
 document.getElementById('titreClasse').textContent=filtre==='Toutes'?'Toutes classes':filtre;document.getElementById('nbEleves').textContent=liste.length+' élèves';
 var tbExcel=document.getElementById('tbodyListeExcel');
-if(liste.length===0)tbExcel.innerHTML='<tr><td colspan="11"><i>Aucun élève</i></td></tr>';
+if(liste.length===0)tbExcel.innerHTML='<tr><td colspan="12"><i>Aucun élève</i></td></tr>';
 else{tbExcel.innerHTML='';liste.forEach(function(e,i){var idx=eleves.indexOf(e);var tr=document.createElement('tr');
 var photoHtml=e.photo?'<img src="'+e.photo+'" class="avatar-petit">':'<div class="avatar-petit">'+e.nom.charAt(0)+'</div>';
-tr.innerHTML='<td>'+(i+1)+'</td><td>'+photoHtml+'<br><label style="font-size:11px;cursor:pointer;color:#2563eb">Photo<input type="file" accept="image/*" data-photo="'+idx+'" hidden></label></td><td contenteditable="true" data-excel="nom" data-idx="'+idx+'" style="text-align:left;font-weight:700;cursor:pointer;color:#0b2a5b;text-decoration:underline">'+e.nom+'</td><td contenteditable="true" data-excel="matricule" data-idx="'+idx+'">'+(e.matricule||'-')+'</td><td contenteditable="true" data-excel="sexe" data-idx="'+idx+'">'+(e.sexe||'-')+'</td><td contenteditable="true" data-excel="parent" data-idx="'+idx+'">'+e.parent+'</td><td contenteditable="true" data-excel="tel" data-idx="'+idx+'">'+e.tel+'</td><td>'+e.classe+'</td><td>'+e.just+'</td><td>'+e.nonjust+'</td><td><button type="button" class="btn btn-blue" style="width:auto;padding:8px 10px;font-size:12px" data-fiche="'+idx+'">FICHE</button></td>';
+tr.innerHTML='<td>'+(i+1)+'</td><td>'+photoHtml+'<br><label style="font-size:11px;cursor:pointer;color:#2563eb">Photo<input type="file" accept="image/*" data-photo="'+idx+'" hidden></label></td><td contenteditable="true" data-excel="nom" data-idx="'+idx+'" style="text-align:left;font-weight:700;cursor:pointer;color:#0b2a5b;text-decoration:underline">'+e.nom+'</td><td contenteditable="true" data-excel="matricule" data-idx="'+idx+'">'+(e.matricule||'-')+'</td><td contenteditable="true" data-excel="sexe" data-idx="'+idx+'">'+(e.sexe||'-')+'</td><td contenteditable="true" data-excel="parent" data-idx="'+idx+'">'+e.parent+'</td><td contenteditable="true" data-excel="tel" data-idx="'+idx+'">'+e.tel+'</td><td>'+e.classe+'</td><td>'+e.just+'</td><td>'+e.nonjust+'</td><td><b>'+calculerHeures(e)+'h</b></td><td><button type="button" class="btn btn-blue" style="width:auto;padding:8px 10px;font-size:12px" data-fiche="'+idx+'">FICHE</button></td>';
 tbExcel.appendChild(tr);});}
 tbExcel.querySelectorAll('[data-fiche]').forEach(function(b){b.addEventListener('click',function(){ouvrirFiche(parseInt(b.getAttribute('data-fiche')));});});
 tbExcel.querySelectorAll('[data-photo]').forEach(function(inp){inp.addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){eleves[parseInt(inp.getAttribute('data-photo'))].photo=ev.target.result;save();afficher();};r.readAsDataURL(f);});});
@@ -338,13 +224,13 @@ var motifPrincipal='-';if(e.absences.length){var counts={};e.absences.forEach(fu
 var profPrincipal='-';if(e.absences.length){var last=e.absences[e.absences.length-1];profPrincipal=(last.prof||'-')+' / '+(last.matiere||'-');}
 var total=e.just+e.nonjust;var decision='OK';if(total>=seuils.tot)decision='CONVOQUER PARENT - TOTAL';else if(e.just>=seuils.avert)decision='AVERTIR ÉLÈVE';
 var photoBilan=e.photo?'<img src="'+e.photo+'" class="avatar-petit">':'<div class="avatar-petit">'+e.nom.charAt(0)+'</div>';
-var tr=document.createElement('tr');tr.innerHTML='<td>'+(i+1)+'</td><td>'+photoBilan+'</td><td>'+(e.matricule||'-')+'</td><td style="text-align:left">'+e.nom+'</td><td>'+(e.sexe||'-')+'</td><td>'+e.classe+'</td><td>'+e.just+'</td><td>'+e.nonjust+'</td><td>'+motifPrincipal+'</td><td>'+profPrincipal+'</td><td><b>-'+(e.nonjust*pts)+' points</b></td><td><b style="color:#dc2626">'+decision+'</b></td>';tb.appendChild(tr);
+var tr=document.createElement('tr');tr.innerHTML='<td>'+(i+1)+'</td><td>'+photoBilan+'</td><td>'+(e.matricule||'-')+'</td><td style="text-align:left">'+e.nom+'</td><td>'+(e.sexe||'-')+'</td><td>'+e.classe+'</td><td>'+e.just+'</td><td>'+e.nonjust+'</td><td><b>'+calculerHeures(e)+'h</b></td><td>'+motifPrincipal+'</td><td>'+profPrincipal+'</td><td><b>-'+(e.nonjust*pts)+' points</b></td><td><b style="color:#dc2626">'+decision+'</b></td>';tb.appendChild(tr);
 });
 var conv=eleves.filter(function(e){return e.statut==='actif'&&(e.just+e.nonjust)>=seuils.tot;});
 document.getElementById('listeConvocations').innerHTML=conv.length?conv.map(function(e){return '<div style="background:#fee2e2;padding:10px;border-radius:12px;margin:6px 0"><b>'+e.nom+'</b> - Parent : '+e.parent+' - Tél : '+e.tel+'<br><button type="button" class="btn btn-green" style="width:auto;padding:8px 12px" data-conv="'+eleves.indexOf(e)+'">ENVOYER CONVOCATION</button></div>';}).join(''):'<p>Aucune convocation pour le moment.</p>';
-document.querySelectorAll('[data-conv]').forEach(function(b){b.addEventListener('click',function(){var e=eleves[parseInt(b.getAttribute('data-conv'))];var msg='Bonjour '+e.parent+', votre enfant '+e.nom+' ('+e.classe+') a '+e.nonjust+' absences Non Justifiées. Veuillez vous présenter au Lycée Régional de Houndé. Merci - Conseiller.';window.open('https://wa.me/226'+e.tel.replace(/\s/g,'')+'?text='+encodeURIComponent(msg),'_blank');});});
+document.querySelectorAll('[data-conv]').forEach(function(b){b.addEventListener('click',function(){var e=eleves[parseInt(b.getAttribute('data-conv'))];var msg='Bonjour '+e.parent+', votre enfant '+e.nom+' ('+e.classe+') a '+e.nonjust+' absences Non Justifiées, soit '+calculerHeures(e)+'h. Veuillez vous présenter au Lycée Régional de Houndé. Merci - Conseiller.';window.open('https://wa.me/226'+e.tel.replace(/\s/g,'')+'?text='+encodeURIComponent(msg),'_blank');});});
 var alertes=eleves.filter(function(e){return e.statut==='actif'&&(e.just>=seuils.avert||(e.just+e.nonjust)>=seuils.tot);});
-document.getElementById('alertes').innerHTML=alertes.length?alertes.map(function(e){var total=e.just+e.nonjust;var txt='';if(total>=seuils.tot)txt='CONVOQUER PARENT : TOTAL '+total+' absences.';else if(e.just>=seuils.avert)txt='AVERTIR ÉLÈVE : '+e.just+' Justifiées.';return '<p style="background:#fee2e2;padding:10px;border-radius:12px"><b>'+e.nom+'</b> - '+txt+' Parent : '+e.tel+'</p>';}).join(''):'<p>Aucune alerte pour le moment.</p>';
+document.getElementById('alertes').innerHTML=alertes.length?alertes.map(function(e){var total=e.just+e.nonjust;var txt='';if(total>=seuils.tot)txt='CONVOQUER PARENT : TOTAL '+total+' absences, '+calculerHeures(e)+'h.';else if(e.just>=seuils.avert)txt='AVERTIR ÉLÈVE : '+e.just+' Justifiées.';return '<p style="background:#fee2e2;padding:10px;border-radius:12px"><b>'+e.nom+'</b> - '+txt+' Parent : '+e.tel+'</p>';}).join(''):'<p>Aucune alerte pour le moment.</p>';
 }
 function ouvrirFiche(idx){
 ficheIndex=idx;var e=eleves[idx];
@@ -356,7 +242,7 @@ document.getElementById('ficheInfos').innerHTML=e.classe+' - Parent : '+e.parent
 document.getElementById('ficheMatriculeSexe').textContent='Matricule : '+(e.matricule||'-')+' | Sexe : '+(e.sexe||'-');
 majAbsencesFiche();document.getElementById('modalFiche').classList.remove('hidden');
 }
-function majAbsencesFiche(){var e=eleves[ficheIndex];document.getElementById('ficheAbsences').innerHTML='<p><b>Absences :</b> '+e.just+' Justifiées / '+e.nonjust+' Non Justifiées</p>'+(e.absences.map(function(a,ai){return '<p style="background:#f8fafc;padding:8px;border-radius:10px">'+(a.date||'-')+' - '+(a.matiere||'-')+' - Prof : '+(a.prof||'-')+' - '+(a.heure||'-')+' - Raison : '+(a.raison||'Absent')+' - Motif : '+(a.motif||'Sans motif')+' - '+(a.type==='just'?'Justifiée':'Non Justifiée')+(a.type==='nonjust'?' <button type="button" class="btn btn-green" style="width:auto;padding:6px 10px" data-justifier="'+ai+'">JUSTIFIER - Il est revenu</button>':'')+'</p>';}).join('')||'<p><i>Aucune absence</i></p>');
+function majAbsencesFiche(){var e=eleves[ficheIndex];document.getElementById('ficheAbsences').innerHTML='<p><b>Absences :</b> '+e.just+' Justifiées / '+e.nonjust+' Non Justifiées / <b>'+calculerHeures(e)+'h</b></p>'+(e.absences.map(function(a,ai){return '<p style="background:#f8fafc;padding:8px;border-radius:10px">'+(a.date||'-')+' - '+(a.matiere||'-')+' - Prof : '+(a.prof||'-')+' - '+(a.heure||'-')+' - Raison : '+(a.raison||'Absent')+' - Motif : '+(a.motif||'Sans motif')+' - '+(a.type==='just'?'Justifiée':'Non Justifiée')+(a.type==='nonjust'?' <button type="button" class="btn btn-green" style="width:auto;padding:6px 10px" data-justifier="'+ai+'">JUSTIFIER - Il est revenu</button>':'')+'</p>';}).join('')||'<p><i>Aucune absence</i></p>');
 document.querySelectorAll('[data-justifier]').forEach(function(b){b.addEventListener('click',function(){var ee=eleves[ficheIndex];ee.absences[parseInt(b.getAttribute('data-justifier'))].type='just';ee.nonjust--;ee.just++;save();majAbsencesFiche();afficher();alert('Absence justifiée pour '+ee.nom);});});}
 function majProfAffiche(){var m=document.getElementById('ficheMatiereSelect').value;document.getElementById('ficheMatiere').value=m;document.getElementById('ficheMatiereAffiche').textContent=m||'-';document.getElementById('ficheProfAffiche').textContent=profs[m]||'Professeur non enregistré';}
 document.getElementById('ficheMatiereSelect').addEventListener('change',majProfAffiche);
