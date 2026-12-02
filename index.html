@@ -114,7 +114,200 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #2563eb}
 <div class="flex"><button type="button" class="btn btn-red" id="btnExpulser">EXPULSER</button><button type="button" class="btn btn-orange" id="btnAbandon">ABANDON</button></div>
 <button type="button" class="btn btn-red" id="btnSupprimerEleve">Supprimer la fiche</button>
 <button type="button" class="btn btn-gray" id="btnFermerFiche">Fermer</button>
-</div></div><script>
+</div></div>function forcerClasseSeule(
+classeChoisie
+) {
+let f =
+document
+.getElementById('filtreClasse');
+if (f) {
+f.value = classeChoisie;
+}
+let titre =
+document
+.getElementById('classeAfficheeTexte');
+if (titre) {
+titre.textContent =
+classeChoisie;
+}
+let titre2 =
+document
+.querySelector('h2');
+if (typeof afficher ===
+'function') {
+afficher();
+}
+}
+let ancienBtn =
+document
+.getElementById('btnEnregistrer');
+if (ancienBtn) {
+ancienBtn.addEventListener(
+'click',
+function() {
+setTimeout(function() {
+let c =
+document
+.getElementById('nouvelleClasse');
+if (!c) return;
+let classe =
+c.value;
+forcerClasseSeule(classe);
+let f2 =
+document
+.getElementById('filtreClasse');
+if (f2) {
+f2.value = classe;
+}
+if (typeof afficher ===
+'function') {
+afficher();
+}
+}, 300);
+}
+);
+}
+let filtre =
+document
+.getElementById('filtreClasse');
+if (filtre) {
+filtre.addEventListener(
+'change',
+function() {
+let t =
+document
+.getElementById('classeAfficheeTexte');
+if (t) {
+t.textContent =
+filtre.value;
+}
+if (typeof afficher ===
+'function') {
+afficher();
+}
+}
+);
+}function rangerLigne2(l) {
+l = l.trim();
+if (!l) return null;
+let p = [];
+if (l.includes('|')) {
+p = l.split('|');
+} else if (l.includes(';')) {
+p = l.split(';');
+} else if (l.includes('\t')) {
+p = l.split('\t');
+} else {
+p = l.split(/\s{2,}/);
+}
+p = p.map(function(x) {
+return x.trim();
+}).filter(function(x) {
+return x !== '';
+});
+let nom = '';
+let mat = '';
+let sexe = 'M';
+if (p.length === 1) {
+nom = p[0];
+}
+if (p.length === 2) {
+if (/[0-9]/.test(p[0])) {
+mat = p[0];
+nom = p[1];
+} else {
+nom = p[0];
+mat = p[1];
+}
+}
+if (p.length >= 3) {
+if (/^[0-9]+$/.test(p[0])) {
+p.shift();
+}
+nom = p[0];
+mat = p[1] || '';
+let s = (p[2] || 'M')
+.toUpperCase();
+if (s.startsWith('F')) sexe = 'F';
+else sexe = 'M';
+}
+if (nom) {
+nom = nom.toUpperCase();
+}
+return {
+nom: nom,
+mat: mat,
+sexe: sexe
+};
+}
+function remplirGrilleAuto2(txt) {
+let grille =
+document
+.getElementById('grilleColle');
+let cpt =
+document
+.getElementById('compteurColle');
+if (!grille) return;
+let lignes = txt.split(/\r?\n/);
+grille.innerHTML = '';
+let n = 0;
+lignes.forEach(function(l) {
+let r = rangerLigne2(l);
+if (!r) return;
+n++;
+let tr =
+document.createElement('tr');
+tr.innerHTML =
+'<td>' + n + '</td>' +
+'<td contenteditable="true">' +
+r.mat + '</td>' +
+'<td contenteditable="true" ' +
+'style="text-align:left">' +
+r.nom + '</td>' +
+'<td contenteditable="true">' +
+r.sexe + '</td>';
+grille.appendChild(tr);
+});
+if (n === 0) {
+grille.innerHTML =
+'<tr><td colspan="4">' +
+'Collez, l apercu ' +
+'apparait ici tout seul' +
+'</td></tr>';
+}
+if (cpt) {
+cpt.textContent =
+'Apercu automatique : ' +
+n + ' eleve detecte';
+}
+}
+let zone2 =
+document
+.getElementById('zoneColleExcel');
+if (zone2) {
+zone2.addEventListener(
+'paste',
+function(e) {
+e.preventDefault();
+let t = '';
+if (e.clipboardData) {
+t = e.clipboardData
+.getData('text');
+}
+if (t) {
+remplirGrilleAuto2(t);
+}
+}
+);
+zone2.addEventListener(
+'input',
+function() {
+remplirGrilleAuto2(
+zone2.value
+);
+}
+);
+}<script>
 document.addEventListener('DOMContentLoaded', function(){
 document.addEventListener('contextmenu',function(e){e.preventDefault();return false;});
 document.addEventListener('keydown',function(e){if((e.ctrlKey&&['c','x','u','s','p'].includes(e.key.toLowerCase()))||e.key==='PrintScreen'||(e.ctrlKey&&e.shiftKey)){e.preventDefault();alert('Capture interdite - Outil protégé Houndé');}});
