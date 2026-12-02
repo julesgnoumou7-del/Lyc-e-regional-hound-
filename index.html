@@ -33,6 +33,8 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
 th{background:#0b2a5b;color:#fff;padding:8px} td{padding:6px;border-bottom:1px solid #e5e7eb;text-align:center}
 td[contenteditable="true"]{background:#fffbeb;border:1px dashed #f59e0b;border-radius:8px;min-width:70px;-webkit-user-select:text;user-select:text}
 td[contenteditable="true"]:focus{background:#fff;outline:2px solid #2563eb}
+.excel-grille-box{background:#f8fafc;border:2px solid #cbd5e1;border-radius:14px;padding:10px;margin:8px 0}
+.excel-grille-header{display:grid;grid-template-columns:70px 120px 1fr 75px;gap:4px;background:#0b2a5b;color:#fff;padding:7px 8px;border-radius:8px;font-size:12px;font-weight:800;text-align:center}
 .watermark{position:fixed;bottom:8px;right:8px;background:#fff;padding:6px 10px;border-radius:20px;border:1px solid gold;font-size:11px;font-weight:700;z-index:999}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:1000;padding:14px}
 .modal>div{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:540px;max-height:90vh;overflow:auto}
@@ -94,7 +96,7 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #2563eb}
 
 <div class="card no-print"><h3>AJOUTER ÉLÈVE</h3><div class="flex"><input type="text" id="nouvelleClasse" placeholder="Nouvelle classe : Ex : 2nde C"><button type="button" class="btn btn-gray" id="btnNouvelleClasse" style="max-width:140px">+ CLASSE</button></div><input type="text" id="eNom" placeholder="Nom et prénom - Ex : TRAORÉ Mariam"><div class="flex"><input type="text" id="eMatricule" placeholder="N° Matricule : Ex : 2026-001"><select id="eSexe"><option value="M">Garçon - M</option><option value="F">Fille - F</option></select></div><input type="text" id="eParent" placeholder="Nom du Parent : Ex : TRAORÉ"><input type="text" id="eTel" placeholder="Numéro du Parent : Ex : 75756672"><select id="eClasse"></select><label><input type="checkbox" id="eChef" style="width:auto"> Chef de classe (max 2)</label><br><label>Photo élève - Visage clair (compressée automatiquement) <input type="file" id="ePhoto" accept="image/*"></label><button type="button" class="btn btn-green" id="btnAjoutEleve">AJOUTER ÉLÈVE</button></div>
 
-<div class="card card-jaune no-print"><h3>ENREGISTRER TOUTE LA LISTE D'UNE CLASSE - SUPER RAPIDE - EXCEL / WPS</h3><p style="font-size:13px">Copiez depuis Excel / WPS et collez ici. Même 140 élèves, ça se range tout seul en 1 seconde.<br><b>3 façons :</b><br>1) Juste les noms : <i>DIALLO Moussa</i><br>2) Excel : <i>1 &nbsp; 2026-001 &nbsp; DIALLO Moussa &nbsp; M</i><br>3) Avec | : <i>DIALLO Moussa | 2026-001 | M | DIALLO | 70123456</i></p><label>Classe de cette liste :</label><select id="classeListeComplete"></select><label>Collez ici toute la liste - Tableau Excel :</label><textarea id="texteListeComplete" rows="6" placeholder="DIALLO Moussa&#10;TRAORÉ Mariam&#10;OUÉDRAOGO Ibrahim"></textarea><p style="font-size:12px">Aperçu automatique : <b id="compteurColle">0 élève détecté</b></p><div style="overflow:auto;max-height:220px"><table><thead><tr><th>N° Ordre</th><th>Matricule</th><th>Nom et Prénom</th><th>Sexe</th></tr></thead><tbody id="apercuColle"><tr><td colspan="4"><i>Collez, l'aperçu apparaît ici tout seul</i></td></tr></tbody></table></div><div class="flex"><button type="button" class="btn btn-green" id="btnEnregistrerListeComplete">ENREGISTRER TOUTE LA LISTE - 1 CLIC</button><button type="button" class="btn btn-gray" id="btnEffacerColle">EFFACER</button></div><p id="resultatListeComplete" style="font-size:13px;font-weight:bold"></p></div>
+<div class="card card-jaune no-print"><h3>ENREGISTRER TOUTE LA LISTE D'UNE CLASSE - SUPER RAPIDE - EXCEL / WPS</h3><p style="font-size:13px">Choisissez la classe puis copiez depuis Excel / WPS et collez en bloc dans la grille vierge ci-dessous. <b>N° Ordre, Matricule, Nom et Prénom, Sexe</b> se rangent tout seuls automatiquement dans la classe choisie uniquement.<br><b>3 façons :</b><br>1) Juste les noms : <i>DIALLO Moussa</i><br>2) Excel : <i>1 &nbsp; 2026-001 &nbsp; DIALLO Moussa &nbsp; M</i><br>3) Avec | : <i>DIALLO Moussa | 2026-001 | M | DIALLO | 70123456</i></p><label>Classe de cette liste (ne se mélange jamais aux autres classes) :</label><select id="classeListeComplete"></select><div class="excel-grille-box"><div class="excel-grille-header"><div>N° Ordre</div><div>Matricule</div><div>Nom et Prénom</div><div>Sexe</div></div><textarea id="texteListeComplete" rows="8" placeholder="Collez ici en bloc la liste d'une seule classe (ex: DIALLO Moussa    2026-001    M) ou cliquez sur 'GRILLE VIERGE EXCEL'..." style="margin-top:6px;font-family:'Consolas','Courier New',monospace"></textarea></div><div class="flex"><button type="button" class="btn btn-gray" id="btnGrilleVierge">📋 GRILLE VIERGE EXCEL (30 LIGNES)</button><button type="button" class="btn btn-gray" id="btnEffacerColle">EFFACER</button></div><p style="font-size:12px">Aperçu automatique : <b id="compteurColle">0 élève détecté</b></p><div style="overflow:auto;max-height:220px"><table><thead><tr><th>N° Ordre</th><th>Matricule</th><th>Nom et Prénom</th><th>Sexe</th></tr></thead><tbody id="apercuColle"><tr><td colspan="4"><i>Collez la liste d'une classe, l'aperçu rangé apparaît ici tout seul</i></td></tr></tbody></table></div><button type="button" class="btn btn-green" id="btnEnregistrerListeComplete">ENREGISTRER TOUTE LA LISTE DANS LA CLASSE - 1 CLIC</button><p id="resultatListeComplete" style="font-size:13px;font-weight:bold"></p></div>
 
 <div class="card no-print"><h3>LISTE DE CLASSE - ÉLÈVES - <span id="titreClasse">2nde A</span> (<span id="nbEleves">0 élève</span>) <span style="background:#0b2a5b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px">A - Z AUTOMATIQUE</span></h3><p style="font-size:13px;background:#eff6ff;padding:10px;border-radius:12px">💡 <b>Astuce :</b> Cliquez sur le bouton <b>FICHE</b> pour marquer une absence. Double-cliquez sur le nom ou cliquez dans les cases jaunes pour modifier directement comme dans Excel.</p><div style="overflow:auto"><table><thead><tr><th>N° Ordre</th><th>Photo</th><th>Nom et Prénom</th><th>Matricule</th><th>Sexe</th><th>Parent</th><th>Numéro Parent</th><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Heures Absentées</th><th>Action</th></tr></thead><tbody id="tbodyListeExcel"></tbody></table></div></div>
 
@@ -347,7 +349,11 @@ function remplirSelectsClasses(){
       var o = document.createElement('option'); o.value = cl; o.textContent = cl;
       s.appendChild(o);
     });
-    if(valAvant) s.value = valAvant;
+    if(valAvant && Array.from(s.options).some(function(opt){return opt.value===valAvant;})){
+      s.value = valAvant;
+    } else if(id === 'filtreClasse' && classesListe.length > 0){
+      s.value = classesListe[0];
+    }
   });
 }
 remplirSelectsClasses();
@@ -427,35 +433,86 @@ function recalculerCompteursEleve(e){
   e.nonjust = nj;
 }
 
-function parserListe(texte){
-  var lignes = texte.split('\n'); var res = [];
-  lignes.forEach(function(ligne){
-    ligne = ligne.trim(); if(!ligne) return;
-    if(ligne.toLowerCase().indexOf('nom')!==-1 && ligne.toLowerCase().indexOf('matricule')!==-1) return;
-    var parts = ligne.split(/\t|\||;|,|\s{2,}/).map(function(p){return p.trim();}).filter(function(p){return p!=='';});
-    var nom='', mat='-', sexe='M', parent='-', tel='-';
-    if(parts.length===1){ nom=parts[0]; }
-    else if(parts.length===2){
-      if(/^\d+$/.test(parts[0])) nom=parts[1];
-      else if(/^[mf]$/i.test(parts[1])){ nom=parts[0]; sexe=parts[1].toUpperCase(); }
-      else { nom=parts[0]; mat=parts[1]; }
-    } else if(parts.length===3){
-      if(/^\d+$/.test(parts[0])){ mat=parts[1]; nom=parts[2]; }
-      else { nom=parts[0]; mat=parts[1]; sexe=/^f$/i.test(parts[2])?'F':'M'; }
-    } else if(parts.length>=4){
-      if(/^\d+$/.test(parts[0]) && parts[0].length<=3){
-        mat=parts[1]; nom=parts[2]; sexe=/^f$/i.test(parts[3])?'F':'M';
-        if(parts[4]) parent=parts[4]; if(parts[5]) tel=parts[5];
-      } else {
-        nom=parts[0]; mat=parts[1]; sexe=/^f$/i.test(parts[2])?'F':'M';
-        parent=parts[3]||'-'; tel=parts[4]||'-';
-      }
+function parserLigneBloc(ligne){
+  var parts = ligne.split(/\t|\||;|\s{2,}/).map(function(p){return p.trim();}).filter(function(p){return p!=='';});
+  if(parts.length === 1 && parts[0].indexOf(',') !== -1 && parts[0].split(',').length >= 2){
+    parts = parts[0].split(',').map(function(p){return p.trim();}).filter(function(p){return p!=='';});
+  }
+  var numOrdre = '', mat = '-', nom = '', sexe = 'M', parent = '-', tel = '-';
+
+  if(parts.length === 1){
+    nom = parts[0];
+  } else if(parts.length === 2){
+    if(/^\d+$/.test(parts[0]) && parts[0].length <= 3){ numOrdre = parts[0]; nom = parts[1]; }
+    else if(/^[mf]$/i.test(parts[1])){ nom = parts[0]; sexe = parts[1].toUpperCase(); }
+    else { nom = parts[0]; mat = parts[1]; }
+  } else if(parts.length === 3){
+    if(/^\d+$/.test(parts[0]) && parts[0].length <= 3){
+      numOrdre = parts[0];
+      if(/^[mf]$/i.test(parts[2])){ nom = parts[1]; sexe = parts[2].toUpperCase(); }
+      else { mat = parts[1]; nom = parts[2]; }
+    } else if(/^[mf]$/i.test(parts[1])){
+      nom = parts[0]; sexe = parts[1].toUpperCase(); mat = parts[2] || '-';
+    } else {
+      nom = parts[0]; mat = parts[1]; sexe = /^[mf]$/i.test(parts[2]) ? parts[2].toUpperCase() : 'M';
     }
-    nom = nom.replace(/^\d+\s*[.)]\s*/,'');
-    if(nom) res.push({nom:nom,matricule:mat,sexe:sexe,parent:parent,tel:tel});
+  } else if(parts.length >= 4){
+    if(/^\d+$/.test(parts[0]) && parts[0].length <= 3){
+      numOrdre = parts[0]; mat = parts[1] || '-'; nom = parts[2] || '';
+      sexe = /^[mf]$/i.test(parts[3]) ? parts[3].toUpperCase() : 'M';
+      if(parts[4]) parent = parts[4];
+      if(parts[5]) tel = parts[5];
+    } else {
+      nom = parts[0] || ''; mat = parts[1] || '-';
+      sexe = /^[mf]$/i.test(parts[2]) ? parts[2].toUpperCase() : 'M';
+      parent = parts[3] || '-'; tel = parts[4] || '-';
+    }
+  }
+
+  var matchPrefix = nom.match(/^(\d+)\s*[.)\-]\s*(.+)$/);
+  if(matchPrefix){
+    if(!numOrdre) numOrdre = matchPrefix[1];
+    nom = matchPrefix[2].trim();
+  }
+
+  return { numOrdre: numOrdre, matricule: mat || '-', nom: nom.trim(), sexe: sexe, parent: parent || '-', tel: tel || '-' };
+}
+
+function parserListe(texte){
+  var lignes = texte.split(/\r?\n/);
+  var res = [];
+  lignes.forEach(function(ligne){
+    var brute = ligne.trim();
+    if(!brute) return;
+    var low = brute.toLowerCase();
+    if((low.indexOf('nom') !== -1 && low.indexOf('matricule') !== -1) || low === 'n° ordre\tmatricule\tnom et prénom\tsexe'){
+      return;
+    }
+    var item = parserLigneBloc(ligne);
+    if(!item.nom || item.nom === '-') return;
+    if(!item.numOrdre) item.numOrdre = String(res.length + 1);
+    res.push(item);
   });
   return res;
 }
+
+function majApercuColle(){
+  var liste = parserListe(document.getElementById('texteListeComplete').value);
+  document.getElementById('compteurColle').textContent = liste.length + ' élève(s) détecté(s) - Prêt à enregistrer';
+  document.getElementById('apercuColle').innerHTML = liste.length ? liste.map(function(e, i){
+    return '<tr><td>'+(e.numOrdre || (i+1))+'</td><td>'+e.matricule+'</td><td style="text-align:left;font-weight:700">'+e.nom+'</td><td>'+e.sexe+'</td></tr>';
+  }).join('') : '<tr><td colspan="4"><i>Collez la liste d\'une classe, l\'aperçu rangé apparaît ici tout seul</i></td></tr>';
+}
+
+document.getElementById('btnGrilleVierge').addEventListener('click', function(){
+  var lignesVierge = [];
+  for(var k=1; k<=30; k++){
+    lignesVierge.push(k + ' \t  \t  \t ');
+  }
+  document.getElementById('texteListeComplete').value = lignesVierge.join('\n');
+  document.getElementById('texteListeComplete').focus();
+  majApercuColle();
+});
 
 var ficheIndex = -1;
 var photoTemp = '';
@@ -467,59 +524,65 @@ document.getElementById('ePhoto').addEventListener('change', function(e){
 document.getElementById('btnAjoutEleve').addEventListener('click', function(){
   var nom = document.getElementById('eNom').value.trim();
   if(!nom){ alert('Écrivez le nom !'); return; }
+  var classeEleve = document.getElementById('eClasse').value;
   eleves.push({
     nom:nom,
     parent:document.getElementById('eParent').value.trim()||'-',
     tel:document.getElementById('eTel').value.trim()||'-',
     matricule:document.getElementById('eMatricule').value.trim()||'-',
     sexe:document.getElementById('eSexe').value,
-    classe:document.getElementById('eClasse').value,
+    classe:classeEleve,
     chef:document.getElementById('eChef').checked,
     just:0, nonjust:0, statut:'actif', photo:photoTemp, absences:[], coche:noms[role]||'M. Kaboré'
   });
   document.getElementById('eNom').value=''; document.getElementById('eParent').value='';
   document.getElementById('eTel').value=''; document.getElementById('eMatricule').value='';
   document.getElementById('ePhoto').value=''; photoTemp='';
-  save(); afficher(); alert('Élève ajouté : ' + nom);
+  save(); afficher(); alert('Élève ajouté dans ' + classeEleve + ' : ' + nom);
 });
 
-document.getElementById('texteListeComplete').addEventListener('input', function(){
-  var liste = parserListe(this.value);
-  document.getElementById('compteurColle').textContent = liste.length + ' élève(s) détecté(s) - Prêt à enregistrer';
-  document.getElementById('apercuColle').innerHTML = liste.length ? liste.map(function(e,i){
-    return '<tr><td>'+(i+1)+'</td><td>'+e.matricule+'</td><td style="text-align:left">'+e.nom+'</td><td>'+e.sexe+'</td></tr>';
-  }).join('') : '<tr><td colspan="4"><i>Collez, l\'aperçu apparaît ici</i></td></tr>';
-});
+document.getElementById('texteListeComplete').addEventListener('input', majApercuColle);
 
 document.getElementById('btnEffacerColle').addEventListener('click', function(){
   document.getElementById('texteListeComplete').value = '';
-  document.getElementById('apercuColle').innerHTML = '<tr><td colspan="4"><i>Collez, l\'aperçu apparaît ici</i></td></tr>';
-  document.getElementById('compteurColle').textContent = '0 élève détecté';
+  document.getElementById('resultatListeComplete').textContent = '';
+  majApercuColle();
 });
 
 document.getElementById('btnEnregistrerListeComplete').addEventListener('click', function(){
   var texte = document.getElementById('texteListeComplete').value.trim();
   if(!texte){ alert('Collez d\'abord la liste !'); return; }
   var classeChoisie = document.getElementById('classeListeComplete').value;
-  var liste = parserListe(texte); var ajoutes = 0;
+  var liste = parserListe(texte);
+  if(!liste.length){ alert('Aucun élève détecté dans le texte collé.'); return; }
+  var ajoutes = 0; var ignores = 0;
+
   liste.forEach(function(item){
-    if(eleves.some(function(e){return e.nom.toLowerCase()===item.nom.toLowerCase() && e.classe===classeChoisie;})) return;
+    var existeDejaDansClasse = eleves.some(function(e){
+      return e.classe === classeChoisie && e.nom.toLowerCase() === item.nom.toLowerCase();
+    });
+    if(existeDejaDansClasse){ ignores++; return; }
     eleves.push({
       nom:item.nom, matricule:item.matricule, sexe:item.sexe, parent:item.parent, tel:item.tel,
       classe:classeChoisie, chef:false, just:0, nonjust:0, statut:'actif', photo:'', absences:[], coche:noms[role]||'M. Kaboré'
     });
     ajoutes++;
   });
-  save(); afficher();
+
+  save();
+  document.getElementById('filtreClasse').value = classeChoisie;
+  afficher();
   document.getElementById('texteListeComplete').value = '';
-  document.getElementById('apercuColle').innerHTML = '<tr><td colspan="4"><i>Liste enregistrée !</i></td></tr>';
+  document.getElementById('apercuColle').innerHTML = '<tr><td colspan="4"><i>Liste enregistrée uniquement dans ' + classeChoisie + ' !</i></td></tr>';
   document.getElementById('compteurColle').textContent = '0 élève détecté';
-  alert(ajoutes + ' élèves enregistrés dans ' + classeChoisie + ' !');
+  document.getElementById('resultatListeComplete').textContent = '✅ ' + ajoutes + ' élève(s) enregistré(s) dans ' + classeChoisie + (ignores ? ' ('+ignores+' doublon(s) ignoré(s) dans cette classe)' : '') + '.';
+  alert(ajoutes + ' élève(s) enregistré(s) dans ' + classeChoisie + ' uniquement !');
 });document.getElementById('btnExportCSV').addEventListener('click', function(){
   var filtre = document.getElementById('filtreClasse').value;
   var pts = parseInt(document.getElementById('valeurPoint').value || 2);
-  var liste = eleves.filter(function(e){return e.statut==='actif';}).sort(function(a,b){return a.nom.localeCompare(b.nom);});
-  if(filtre !== 'Toutes') liste = liste.filter(function(e){return e.classe === filtre;});
+  var liste = eleves.filter(function(e){
+    return e.statut==='actif' && (filtre==='Toutes' || e.classe===filtre);
+  }).sort(function(a,b){return a.nom.localeCompare(b.nom);});
   if(!liste.length){ alert('Aucun élève à exporter !'); return; }
 
   var csv = '\uFEFFN°;Matricule;Nom et Prénom;Sexe;Classe;Parent;Téléphone;Absences Justifiées;Absences Non Justifiées;Heures Absentées;Points à retirer;Décision\n';
@@ -641,11 +704,17 @@ function majArchives(){
 }
 
 function afficher(){
-  var rech = document.getElementById('recherche').value.toLowerCase();
+  var rech = document.getElementById('recherche').value.toLowerCase().trim();
   var filtre = document.getElementById('filtreClasse').value;
-  var liste = eleves.filter(function(e){return e.statut==='actif';}).sort(function(a,b){return a.nom.localeCompare(b.nom);});
-  if(filtre !== 'Toutes') liste = liste.filter(function(e){return e.classe === filtre;});
-  if(rech) liste = liste.filter(function(e){return e.nom.toLowerCase().indexOf(rech)!==-1 || (e.matricule&&e.matricule.toLowerCase().indexOf(rech)!==-1);});
+
+  var baseClasse = eleves.filter(function(e){
+    return e.statut === 'actif' && (filtre === 'Toutes' || e.classe === filtre);
+  }).sort(function(a,b){ return a.nom.localeCompare(b.nom, 'fr'); });
+
+  var liste = baseClasse.filter(function(e){
+    if(!rech) return true;
+    return e.nom.toLowerCase().indexOf(rech) !== -1 || (e.matricule && e.matricule.toLowerCase().indexOf(rech) !== -1);
+  });
 
   var labelClasse = filtre === 'Toutes' ? 'Toutes classes' : filtre;
   document.getElementById('titreClasse').textContent = labelClasse;
@@ -654,7 +723,7 @@ function afficher(){
 
   var tbExcel = document.getElementById('tbodyListeExcel');
   if(liste.length === 0){
-    tbExcel.innerHTML = '<tr><td colspan="12"><i>Aucun élève</i></td></tr>';
+    tbExcel.innerHTML = '<tr><td colspan="12"><i>Aucun élève dans ' + labelClasse + '</i></td></tr>';
   } else {
     tbExcel.innerHTML = '';
     liste.forEach(function(e, i){
@@ -697,15 +766,16 @@ function afficher(){
       if(!val) val = '-';
       eleves[idx][champ] = val;
       save();
+      if(champ === 'nom') afficher();
     });
   });
 
-  var exp = eleves.filter(function(e){return e.statut==='expulse';});
+  var exp = eleves.filter(function(e){return e.statut==='expulse' && (filtre==='Toutes' || e.classe===filtre);});
   document.getElementById('listeExpulses').innerHTML = exp.length ? exp.map(function(e){
     return '<p>'+e.nom+' - '+e.classe+' <button type="button" class="btn btn-gray" style="width:auto;padding:6px 10px" data-retour="'+eleves.indexOf(e)+'">Remettre</button></p>';
   }).join('') : '<i>Aucun expulsé</i>';
 
-  var ab = eleves.filter(function(e){return e.statut==='abandon';});
+  var ab = eleves.filter(function(e){return e.statut==='abandon' && (filtre==='Toutes' || e.classe===filtre);});
   document.getElementById('listeAbandon').innerHTML = ab.length ? ab.map(function(e){
     return '<p>'+e.nom+' - '+e.classe+' <button type="button" class="btn btn-gray" style="width:auto;padding:6px 10px" data-retour="'+eleves.indexOf(e)+'">Remettre</button></p>';
   }).join('') : '<i>Aucun abandon</i>';
@@ -737,7 +807,7 @@ function afficher(){
     tb.appendChild(tr);
   });
 
-  var conv = eleves.filter(function(e){return e.statut==='actif' && (e.just+e.nonjust)>=seuils.tot;});
+  var conv = baseClasse.filter(function(e){return (e.just+e.nonjust)>=seuils.tot;});
   document.getElementById('listeConvocations').innerHTML = conv.length ? conv.map(function(e){
     return '<div style="background:#fee2e2;padding:10px;border-radius:12px;margin:6px 0"><b>'+e.nom+'</b> ('+e.classe+') - Parent : '+e.parent+' - Tél : '+e.tel+'<br><button type="button" class="btn btn-green" style="width:auto;padding:8px 12px" data-conv="'+eleves.indexOf(e)+'">ENVOYER CONVOCATION WHATSAPP</button></div>';
   }).join('') : '<p>Aucune convocation pour le moment.</p>';
@@ -750,7 +820,7 @@ function afficher(){
     });
   });
 
-  var alertes = eleves.filter(function(e){return e.statut==='actif' && (e.just>=seuils.avert || (e.just+e.nonjust)>=seuils.tot);});
+  var alertes = baseClasse.filter(function(e){return e.just>=seuils.avert || (e.just+e.nonjust)>=seuils.tot;});
   document.getElementById('alertes').innerHTML = alertes.length ? alertes.map(function(e){
     var total = e.just + e.nonjust;
     var txt = '';
@@ -862,4 +932,4 @@ majProfs(); afficher();
 </html>
 
   
-  
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
