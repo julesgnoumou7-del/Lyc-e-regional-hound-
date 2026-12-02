@@ -84,9 +84,9 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #2563eb}
 <button type="button" class="btn btn-green" id="btnContinuer" style="padding:16px;font-size:18px">CONTINUER</button>
 <p style="font-size:12px;text-align:center;color:#64748b">Codes secrets : seul le Conseiller connaît les codes. Ne partagez jamais votre code.</p>
 <p id="msgErreur" style="color:red;text-align:center;font-weight:bold;display:none">Choisissez d'abord C, 1 ou 2 et tapez votre code !</p>
-                                                                                                </div><div id="pageApp" class="hidden">
+</div>
 
-<div class="card no-print"><h3>Équipe Éducative</h3><div class="flex">
+<div id="pageApp" class="hidden"><div class="card no-print"><h3>Équipe Éducative</h3><div class="flex">
 <div class="profil"><img id="photoC" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%230b2a5b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold' font-size='22'%3EC%3C/text%3E%3C/svg%3E"><br><b>CONSEILLER</b><br><span id="nomC">M. Kaboré</span><br><label style="font-size:13px;color:#2563eb;cursor:pointer">Changer photo<input type="file" id="fileC" accept="image/*" hidden></label></div>
 <div class="profil"><img id="photo1" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23f59e0b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='black' font-family='Arial' font-weight='bold' font-size='22'%3EE1%3C/text%3E%3C/svg%3E"><br><b>ÉDUCATEUR 1</b><br><span id="nom1">M. Ouédraogo</span><br><label style="font-size:13px;color:#2563eb;cursor:pointer">Changer photo<input type="file" id="file1" accept="image/*" hidden></label></div>
 <div class="profil"><img id="photo2" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23ea580c'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold' font-size='22'%3EE2%3C/text%3E%3C/svg%3E"><br><b>ÉDUCATEUR 2</b><br><span id="nom2">Mme Sawadogo</span><br><label style="font-size:13px;color:#2563eb;cursor:pointer">Changer photo<input type="file" id="file2" accept="image/*" hidden></label></div>
@@ -132,10 +132,8 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #2563eb}
 </div>
 </div>
 
-<div class="card no-print"><h3>ARCHIVE ANNÉE - VERROUILLÉE - SEUL LE CONSEILLER</h3><p style="font-size:13px">L'archive est protégée par le mot de passe du Conseiller + son empreinte digitale. Si vous faites une erreur, vous pouvez DÉSARCHIVER.</p><label>Mot de passe Archive Conseiller :</label><input type="password" id="codeArchive" placeholder="Mot de passe Archive"><button type="button" class="btn btn-gold" id="btnCreerEmpreinte">ENREGISTRER MON EMPREINTE DIGITALE</button><p id="etatEmpreinte" style="font-size:12px;text-align:center">Empreinte : Non enregistrée</p><button type="button" class="btn btn-blue" id="btnDeverrouiller" style="display:block;background:linear-gradient(135deg,#0b2a5b,#f59e0b);font-size:17px;padding:16px">🔓 DÉVERROUILLER L'ARCHIVE - LANCER</button><p style="font-size:12px;text-align:center">Après le code + l'empreinte, appuyez sur DÉVERROUILLER pour lancer.</p><button type="button" class="btn btn-blue" id="btnArchiver" style="display:none">ARCHIVER LE TRAVAIL DE CETTE ANNÉE - VERROUILLÉ</button><p id="txtArchive" style="font-size:12px;text-align:center;display:none">Seul le Conseiller peut archiver et désarchiver.</p><div id="listeArchives"></div><button type="button" class="btn btn-red" id="btnDeconnexion">Déconnexion</button></div>
-</div>
-
-<div id="modalFiche" class="modal hidden"><div>
+<div class="card no-print"><h3>ARCHIVE ANNÉE - VERROUILLÉE - SEUL LE CONSEILLER</h3><p style="font-size:13px">L'archive est protégée par le mot de passe du Conseiller + son empreinte digitale. Si vous faites une erreur, vous pouvez DÉSARCHIVER.</p><label>Mot de passe Archive Conseiller :</label><input type="password" id="codeArchive" placeholder="Mot de passe Archive"><div class="flex"><input type="password" id="nouveauCodeArchive" placeholder="Nouveau mot de passe Archive (Conseiller)"><button type="button" class="btn btn-gray" id="btnChangerCodeArchive" style="max-width:220px">MODIFIER CODE ARCHIVE</button></div><button type="button" class="btn btn-gold" id="btnCreerEmpreinte">ENREGISTRER MON EMPREINTE DIGITALE</button><p id="etatEmpreinte" style="font-size:12px;text-align:center">Empreinte : Non enregistrée</p><button type="button" class="btn btn-blue" id="btnDeverrouiller" style="display:block;background:linear-gradient(135deg,#0b2a5b,#f59e0b);font-size:17px;padding:16px">🔓 DÉVERROUILLER L'ARCHIVE - LANCER</button><p style="font-size:12px;text-align:center">Après le code + l'empreinte, appuyez sur DÉVERROUILLER pour lancer.</p><button type="button" class="btn btn-blue" id="btnArchiver" style="display:none">ARCHIVER LE TRAVAIL DE CETTE ANNÉE - VERROUILLÉ</button><p id="txtArchive" style="font-size:12px;text-align:center;display:none">Seul le Conseiller peut archiver et désarchiver.</p><div id="listeArchives"></div><button type="button" class="btn btn-red" id="btnDeconnexion">Déconnexion</button></div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         </div><div id="modalFiche" class="modal hidden"><div>
 <h3 id="ficheTitre">FICHE ÉLÈVE</h3>
 <div style="text-align:center"><img id="fichePhoto" src="" style="width:150px;height:150px;border-radius:20px;object-fit:cover;border:5px solid gold;background:#ddd"><br><b id="ficheNom"></b><br><span id="ficheInfos"></span><br><span id="ficheMatriculeSexe" style="font-size:13px;font-weight:bold"></span></div><hr>
 <label>Date de l'absence</label><input type="date" id="ficheDate">
@@ -160,6 +158,7 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #2563eb}
 </div>
 <label>Heure exacte (si aucune case cochée ci-dessus)</label><input type="time" id="ficheHeure" value="08:00">
 <label>Motif de l'absence</label><select id="ficheMotif"><option value="Sans motif">Sans motif</option><option value="Maladie">Maladie</option><option value="Rendez-vous médical">Rendez-vous médical</option><option value="Retard">Retard</option><option value="Problème familial">Problème familial</option><option value="Voyage">Voyage</option><option value="Discipline / Exclusion">Discipline / Exclusion</option><option value="Autre">Autre</option></select>
+<label>Précision libre (optionnel)</label><input type="text" id="ficheMotifDetail" placeholder="Ex : Ordonnance médicale, pluie, funérailles...">
 <label>Type d'absence</label><select id="ficheType"><option value="just">Justifiée</option><option value="nonjust">Non Justifiée</option></select>
 <button type="button" class="btn btn-green" id="btnAjoutAbsence">+ Ajouter cette absence</button>
 <div id="ficheAbsences"></div><hr>
@@ -171,6 +170,13 @@ document.addEventListener('DOMContentLoaded', function(){
 
 document.addEventListener('contextmenu',function(e){if(e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA'&&!e.target.isContentEditable){e.preventDefault();return false;}});
 document.addEventListener('keydown',function(e){if((e.ctrlKey&&['c','x','u','s'].includes(e.key.toLowerCase()))||e.key==='PrintScreen'||(e.ctrlKey&&e.shiftKey)){if(document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'&&!document.activeElement.isContentEditable){e.preventDefault();alert('Capture interdite - Outil protégé Houndé');}}});
+
+function formaterTelBF(tel){
+  var digits = (tel || '').replace(/\D/g, '');
+  if(!digits) return '';
+  if(digits.indexOf('226') === 0 && digits.length > 8) return digits;
+  return '226' + digits;
+}
 
 function compresserImage(file, maxW, callback){
   var reader = new FileReader();
@@ -413,9 +419,7 @@ document.getElementById('btnSauverSeuils').addEventListener('click', function(){
   localStorage.setItem('hounde_seuils', JSON.stringify(seuils));
   afficher();
   alert('Seuils enregistrés !');
-});
-
-function calculerHeures(e){
+});function calculerHeures(e){
   var h = 0;
   if(!e.absences) return 0;
   e.absences.forEach(function(a){
@@ -594,7 +598,9 @@ document.getElementById('btnEnregistrerListeComplete').addEventListener('click',
   document.getElementById('compteurColle').textContent = '0 élève détecté';
   document.getElementById('resultatListeComplete').textContent = '✅ ' + ajoutes + ' élève(s) enregistré(s) dans ' + classeChoisie + (ignores ? ' ('+ignores+' doublon(s) ignoré(s) dans cette classe)' : '') + '.';
   alert(ajoutes + ' élève(s) enregistré(s) dans ' + classeChoisie + ' uniquement !');
-});function majDossiersClasses(filtreActif){
+});
+
+function majDossiersClasses(filtreActif){
   var cont = document.getElementById('dossiersClasses');
   if(!cont) return;
 
@@ -698,6 +704,15 @@ function verifierArchive(){
   if(codeTape !== vraiCode){ alert('Mot de passe Archive faux ! Demandez au Conseiller.'); return false; }
   return true;
 }
+document.getElementById('btnChangerCodeArchive').addEventListener('click', function(){
+  if(!verifierArchive()) return;
+  var nv = document.getElementById('nouveauCodeArchive').value.trim();
+  if(!nv){ alert('Entrez le nouveau mot de passe Archive.'); return; }
+  localStorage.setItem('hounde_code_archive', nv);
+  document.getElementById('codeArchive').value = nv;
+  document.getElementById('nouveauCodeArchive').value = '';
+  alert('Mot de passe Archive mis à jour !');
+});
 document.getElementById('btnCreerEmpreinte').addEventListener('click', function(){
   if(role!=='C'){ alert('Seul le Conseiller peut enregistrer son empreinte !'); return; }
   localStorage.setItem('hounde_empreinte', 'OUI');
@@ -864,8 +879,10 @@ function majArchives(){
   document.querySelectorAll('[data-conv]').forEach(function(b){
     b.addEventListener('click', function(){
       var e = eleves[parseInt(b.getAttribute('data-conv'))];
+      var telClean = formaterTelBF(e.tel);
+      if(!telClean){ alert('Numéro de parent manquant ou invalide pour ' + e.nom); return; }
       var msg = 'Bonjour '+e.parent+', votre enfant '+e.nom+' ('+e.classe+') cumule '+e.nonjust+'h d\'absences Non Justifiées (Total : '+calculerHeures(e)+'h). Veuillez vous présenter au Lycée Régional de Houndé. Merci - Conseiller.';
-      window.open('https://wa.me/226'+e.tel.replace(/\s/g,'')+'?text='+encodeURIComponent(msg), '_blank');
+      window.open('https://wa.me/'+telClean+'?text='+encodeURIComponent(msg), '_blank');
     });
   });
 
@@ -882,6 +899,7 @@ function majArchives(){
 function ouvrirFiche(idx){
   ficheIndex = idx; var e = eleves[idx];
   document.getElementById('ficheDate').value = new Date().toISOString().slice(0,10);
+  document.getElementById('ficheMotifDetail').value = '';
   document.getElementById('ficheTitre').textContent = 'FICHE - ' + e.nom;
   document.getElementById('fichePhoto').src = e.photo || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="150" height="150"%3E%3Crect width="150" height="150" fill="%230b2a5b"/%3E%3Ctext x="50%25" y="55%25" dominant-baseline="middle" text-anchor="middle" fill="%23facc15" font-family="Arial" font-weight="bold" font-size="60"%3E'+e.nom.charAt(0)+'%3C/text%3E%3C/svg%3E';
   document.getElementById('ficheNom').textContent = e.nom + (e.chef ? ' (CHEF DE CLASSE)' : '');
@@ -895,9 +913,10 @@ function majAbsencesFiche(){
   var e = eleves[ficheIndex];
   document.getElementById('ficheAbsences').innerHTML = '<p><b>Bilan :</b> '+e.just+'h Justifiées / '+e.nonjust+'h Non Justifiées / Total : <b>'+calculerHeures(e)+'h</b></p>'
     + (e.absences.map(function(a, ai){
+      var motifTxt = (a.motif||'Sans motif') + (a.detail ? ' ('+a.detail+')' : '');
       return '<p style="background:#f8fafc;padding:8px;border-radius:10px;border:1px solid #e2e8f0">'
         + '<b>'+(a.date||'-')+'</b> - '+(a.matiere||'-')+' ('+(a.prof||'-')+') - <b>'+(a.heure||'-')+'</b><br>'
-        + 'Raison : '+(a.raison||'Absent')+' | Motif : '+(a.motif||'Sans motif')+' | '
+        + 'Raison : '+(a.raison||'Absent')+' | Motif : '+motifTxt+' | '
         + '<b style="color:'+(a.type==='just'?'#16a34a':'#dc2626')+'">'+(a.type==='just'?'Justifiée':'Non Justifiée')+'</b><br>'
         + (a.type==='nonjust' ? '<button type="button" class="btn btn-green" style="width:auto;padding:5px 10px;font-size:12px" data-justifier="'+ai+'">JUSTIFIER (Il est revenu)</button> ' : '')
         + '<button type="button" class="btn btn-red" style="width:auto;padding:5px 10px;font-size:12px" data-supabs="'+ai+'">Supprimer</button>'
@@ -943,6 +962,7 @@ document.getElementById('btnAjoutAbsence').addEventListener('click', function(){
   var nbHeures = horaires.length ? horaires.length : 1;
   var heureFinale = horaires.length ? horaires.join(' + ') : (document.getElementById('ficheHeure').value || '1h');
   var type = document.getElementById('ficheType').value;
+  var detail = document.getElementById('ficheMotifDetail').value.trim();
 
   e.absences.push({
     date: document.getElementById('ficheDate').value || new Date().toISOString().slice(0,10),
@@ -951,12 +971,14 @@ document.getElementById('btnAjoutAbsence').addEventListener('click', function(){
     heure: heureFinale,
     nbHeures: nbHeures,
     motif: document.getElementById('ficheMotif').value || 'Sans motif',
+    detail: detail,
     raison: document.getElementById('ficheRaison').value,
     type: type
   });
 
   recalculerCompteursEleve(e);
   save(); majAbsencesFiche(); afficher();
+  document.getElementById('ficheMotifDetail').value = '';
   document.querySelectorAll('#ficheHoraires input:checked').forEach(function(c){ c.checked = false; });
   setTimeout(function(){
     enTrain = false;
@@ -982,5 +1004,6 @@ majProfs(); afficher();
 
   
   
-                                                                                                                                       
-                                                                                                
+  
+  
+  
