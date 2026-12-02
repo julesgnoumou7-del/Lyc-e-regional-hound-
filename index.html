@@ -35,6 +35,12 @@ td[contenteditable="true"]{background:#fffbeb;border:1px dashed #f59e0b;border-r
 td[contenteditable="true"]:focus{background:#fff;outline:2px solid #2563eb}
 .excel-grille-box{background:#f8fafc;border:2px solid #cbd5e1;border-radius:14px;padding:10px;margin:8px 0}
 .excel-grille-header{display:grid;grid-template-columns:70px 120px 1fr 75px;gap:4px;background:#0b2a5b;color:#fff;padding:7px 8px;border-radius:8px;font-size:12px;font-weight:800;text-align:center}
+.dossiers-classes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px;background:#f8fafc;border:1px solid #dbeafe;border-radius:16px}
+.dossier-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;color:#0b2a5b;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 2px 6px rgba(11,42,91,.08);transition:all .15s ease}
+.dossier-btn:hover{border-color:#2563eb;transform:translateY(-1px)}
+.dossier-btn.actif{background:linear-gradient(135deg,#0b2a5b,#2563eb);color:#fff;border-color:#facc15;box-shadow:0 4px 12px rgba(37,99,235,.28)}
+.dossier-count{background:#fef08a;color:#111;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:900}
+.dossier-btn.actif .dossier-count{background:#facc15;color:#020617}
 .watermark{position:fixed;bottom:8px;right:8px;background:#fff;padding:6px 10px;border-radius:20px;border:1px solid gold;font-size:11px;font-weight:700;z-index:999}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:1000;padding:14px}
 .modal>div{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:540px;max-height:90vh;overflow:auto}
@@ -78,7 +84,7 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #2563eb}
 <button type="button" class="btn btn-green" id="btnContinuer" style="padding:16px;font-size:18px">CONTINUER</button>
 <p style="font-size:12px;text-align:center;color:#64748b">Codes secrets : seul le Conseiller connaît les codes. Ne partagez jamais votre code.</p>
 <p id="msgErreur" style="color:red;text-align:center;font-weight:bold;display:none">Choisissez d'abord C, 1 ou 2 et tapez votre code !</p>
-</div><div id="pageApp" class="hidden">
+                                                                                                </div><div id="pageApp" class="hidden">
 
 <div class="card no-print"><h3>Équipe Éducative</h3><div class="flex">
 <div class="profil"><img id="photoC" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%230b2a5b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold' font-size='22'%3EC%3C/text%3E%3C/svg%3E"><br><b>CONSEILLER</b><br><span id="nomC">M. Kaboré</span><br><label style="font-size:13px;color:#2563eb;cursor:pointer">Changer photo<input type="file" id="fileC" accept="image/*" hidden></label></div>
@@ -98,7 +104,7 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #2563eb}
 
 <div class="card card-jaune no-print"><h3>ENREGISTRER TOUTE LA LISTE D'UNE CLASSE - SUPER RAPIDE - EXCEL / WPS</h3><p style="font-size:13px">Choisissez la classe puis copiez depuis Excel / WPS et collez en bloc dans la grille vierge ci-dessous. <b>N° Ordre, Matricule, Nom et Prénom, Sexe</b> se rangent tout seuls automatiquement dans la classe choisie uniquement.<br><b>3 façons :</b><br>1) Juste les noms : <i>DIALLO Moussa</i><br>2) Excel : <i>1 &nbsp; 2026-001 &nbsp; DIALLO Moussa &nbsp; M</i><br>3) Avec | : <i>DIALLO Moussa | 2026-001 | M | DIALLO | 70123456</i></p><label>Classe de cette liste (ne se mélange jamais aux autres classes) :</label><select id="classeListeComplete"></select><div class="excel-grille-box"><div class="excel-grille-header"><div>N° Ordre</div><div>Matricule</div><div>Nom et Prénom</div><div>Sexe</div></div><textarea id="texteListeComplete" rows="8" placeholder="Collez ici en bloc la liste d'une seule classe (ex: DIALLO Moussa    2026-001    M) ou cliquez sur 'GRILLE VIERGE EXCEL'..." style="margin-top:6px;font-family:'Consolas','Courier New',monospace"></textarea></div><div class="flex"><button type="button" class="btn btn-gray" id="btnGrilleVierge">📋 GRILLE VIERGE EXCEL (30 LIGNES)</button><button type="button" class="btn btn-gray" id="btnEffacerColle">EFFACER</button></div><p style="font-size:12px">Aperçu automatique : <b id="compteurColle">0 élève détecté</b></p><div style="overflow:auto;max-height:220px"><table><thead><tr><th>N° Ordre</th><th>Matricule</th><th>Nom et Prénom</th><th>Sexe</th></tr></thead><tbody id="apercuColle"><tr><td colspan="4"><i>Collez la liste d'une classe, l'aperçu rangé apparaît ici tout seul</i></td></tr></tbody></table></div><button type="button" class="btn btn-green" id="btnEnregistrerListeComplete">ENREGISTRER TOUTE LA LISTE DANS LA CLASSE - 1 CLIC</button><p id="resultatListeComplete" style="font-size:13px;font-weight:bold"></p></div>
 
-<div class="card no-print"><h3>LISTE DE CLASSE - ÉLÈVES - <span id="titreClasse">2nde A</span> (<span id="nbEleves">0 élève</span>) <span style="background:#0b2a5b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px">A - Z AUTOMATIQUE</span></h3><p style="font-size:13px;background:#eff6ff;padding:10px;border-radius:12px">💡 <b>Astuce :</b> Cliquez sur le bouton <b>FICHE</b> pour marquer une absence. Double-cliquez sur le nom ou cliquez dans les cases jaunes pour modifier directement comme dans Excel.</p><div style="overflow:auto"><table><thead><tr><th>N° Ordre</th><th>Photo</th><th>Nom et Prénom</th><th>Matricule</th><th>Sexe</th><th>Parent</th><th>Numéro Parent</th><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Heures Absentées</th><th>Action</th></tr></thead><tbody id="tbodyListeExcel"></tbody></table></div></div>
+<div class="card no-print"><h3>LISTE DE CLASSE - ÉLÈVES - <span id="titreClasse">2nde A</span> (<span id="nbEleves">0 élève</span>) <span style="background:#0b2a5b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px">A - Z AUTOMATIQUE</span></h3><div id="dossiersClasses" class="dossiers-classes" title="Cliquez sur un dossier de classe pour ouvrir sa liste"></div><p style="font-size:13px;background:#eff6ff;padding:10px;border-radius:12px">💡 <b>Astuce :</b> Cliquez sur un dossier de classe ci-dessus pour voir uniquement ses élèves. Cliquez sur <b>FICHE</b> pour marquer une absence, ou double-cliquez dans les cases jaunes pour modifier comme dans Excel.</p><div style="overflow:auto"><table><thead><tr><th>N° Ordre</th><th>Photo</th><th>Nom et Prénom</th><th>Matricule</th><th>Sexe</th><th>Parent</th><th>Numéro Parent</th><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Heures Absentées</th><th>Action</th></tr></thead><tbody id="tbodyListeExcel"></tbody></table></div></div>
 
 <div class="card card-rose no-print"><h3>ÉLÈVES EXPULSÉS</h3><div id="listeExpulses"><i>Aucun expulsé</i></div></div>
 <div class="card card-orange no-print"><h3>ÉLÈVES EN ABANDON</h3><p style="font-size:13px;color:#9a3412">Les élèves qui ont quitté le lycée. On garde leur fiche, on ne les efface pas.</p><div id="listeAbandon"><i>Aucun abandon</i></div></div>
@@ -365,6 +371,7 @@ document.getElementById('btnNouvelleClasse').addEventListener('click', function(
     classesListe.push(nc);
     localStorage.setItem('hounde_classes', JSON.stringify(classesListe));
     remplirSelectsClasses();
+    afficher();
   }
   document.getElementById('nouvelleClasse').value = '';
   alert('Classe ' + nc + ' ajoutée et sauvegardée !');
@@ -525,6 +532,11 @@ document.getElementById('btnAjoutEleve').addEventListener('click', function(){
   var nom = document.getElementById('eNom').value.trim();
   if(!nom){ alert('Écrivez le nom !'); return; }
   var classeEleve = document.getElementById('eClasse').value;
+  if(classesListe.indexOf(classeEleve)===-1){
+    classesListe.push(classeEleve);
+    localStorage.setItem('hounde_classes', JSON.stringify(classesListe));
+    remplirSelectsClasses();
+  }
   eleves.push({
     nom:nom,
     parent:document.getElementById('eParent').value.trim()||'-',
@@ -553,6 +565,11 @@ document.getElementById('btnEnregistrerListeComplete').addEventListener('click',
   var texte = document.getElementById('texteListeComplete').value.trim();
   if(!texte){ alert('Collez d\'abord la liste !'); return; }
   var classeChoisie = document.getElementById('classeListeComplete').value;
+  if(classesListe.indexOf(classeChoisie)===-1){
+    classesListe.push(classeChoisie);
+    localStorage.setItem('hounde_classes', JSON.stringify(classesListe));
+    remplirSelectsClasses();
+  }
   var liste = parserListe(texte);
   if(!liste.length){ alert('Aucun élève détecté dans le texte collé.'); return; }
   var ajoutes = 0; var ignores = 0;
@@ -577,7 +594,39 @@ document.getElementById('btnEnregistrerListeComplete').addEventListener('click',
   document.getElementById('compteurColle').textContent = '0 élève détecté';
   document.getElementById('resultatListeComplete').textContent = '✅ ' + ajoutes + ' élève(s) enregistré(s) dans ' + classeChoisie + (ignores ? ' ('+ignores+' doublon(s) ignoré(s) dans cette classe)' : '') + '.';
   alert(ajoutes + ' élève(s) enregistré(s) dans ' + classeChoisie + ' uniquement !');
-});document.getElementById('btnExportCSV').addEventListener('click', function(){
+});function majDossiersClasses(filtreActif){
+  var cont = document.getElementById('dossiersClasses');
+  if(!cont) return;
+
+  var toutesClasses = classesListe.slice();
+  eleves.forEach(function(e){
+    if(e.classe && toutesClasses.indexOf(e.classe)===-1){
+      toutesClasses.push(e.classe);
+    }
+  });
+
+  var totalActifs = eleves.filter(function(e){ return e.statut === 'actif'; }).length;
+  var html = '<button type="button" class="dossier-btn '+(filtreActif==='Toutes'?'actif':'')+'" data-dossier="Toutes">📂 Toutes classes <span class="dossier-count">'+totalActifs+'</span></button>';
+
+  toutesClasses.forEach(function(cl){
+    var nb = eleves.filter(function(e){ return e.statut === 'actif' && e.classe === cl; }).length;
+    var estActif = (filtreActif === cl) ? 'actif' : '';
+    var icone = nb > 0 ? '📁' : '🗂️';
+    html += '<button type="button" class="dossier-btn '+estActif+'" data-dossier="'+cl+'">'+icone+' '+cl+' <span class="dossier-count">'+nb+'</span></button>';
+  });
+
+  cont.innerHTML = html;
+
+  cont.querySelectorAll('[data-dossier]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var cible = btn.getAttribute('data-dossier');
+      document.getElementById('filtreClasse').value = cible;
+      afficher();
+    });
+  });
+}
+
+document.getElementById('btnExportCSV').addEventListener('click', function(){
   var filtre = document.getElementById('filtreClasse').value;
   var pts = parseInt(document.getElementById('valeurPoint').value || 2);
   var liste = eleves.filter(function(e){
@@ -701,11 +750,11 @@ function majArchives(){
     });
   });
   if(localStorage.getItem('hounde_empreinte')) document.getElementById('etatEmpreinte').textContent = 'Empreinte : Enregistrée - OK';
-}
-
-function afficher(){
+  }function afficher(){
   var rech = document.getElementById('recherche').value.toLowerCase().trim();
-  var filtre = document.getElementById('filtreClasse').value;
+  var filtre = document.getElementById('filtreClasse').value || 'Toutes';
+
+  majDossiersClasses(filtre);
 
   var baseClasse = eleves.filter(function(e){
     return e.statut === 'actif' && (filtre === 'Toutes' || e.classe === filtre);
@@ -932,4 +981,6 @@ majProfs(); afficher();
 </html>
 
   
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+  
+                                                                                                                                       
+                                                                                                
