@@ -41,6 +41,8 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #2563eb}
 .dossier-btn.actif{background:linear-gradient(135deg,#0b2a5b,#2563eb);color:#fff;border-color:#facc15;box-shadow:0 4px 12px rgba(37,99,235,.28)}
 .dossier-count{background:#fef08a;color:#111;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:900}
 .dossier-btn.actif .dossier-count{background:#facc15;color:#020617}
+.dossier-contenu{background:#f8fafc;border:2px solid #bfdbfe;border-radius:16px;padding:14px;margin-bottom:14px}
+.sous-bloc-classe{background:#fff;border:1px solid #dbeafe;border-radius:14px;padding:12px;margin-top:10px}
 .watermark{position:fixed;bottom:8px;right:8px;background:#fff;padding:6px 10px;border-radius:20px;border:1px solid gold;font-size:11px;font-weight:700;z-index:999}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:1000;padding:14px}
 .modal>div{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:540px;max-height:90vh;overflow:auto}
@@ -100,11 +102,60 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #2563eb}
 
 <div class="card no-print"><h3>VERROUILLAGE ANNÉE + Recherche</h3><p>Année active : <b id="anneeActive">2026-2027</b> - Vu par <span id="vuPar">M. Kaboré</span> - <span id="dateJour"></span></p><input type="text" id="recherche" placeholder="Tapez 2-3 lettres (nom ou matricule) et l'élève apparaît..."><select id="filtreClasse"></select></div>
 
-<div class="card no-print"><h3>AJOUTER ÉLÈVE</h3><div class="flex"><input type="text" id="nouvelleClasse" placeholder="Nouvelle classe : Ex : 2nde C"><button type="button" class="btn btn-gray" id="btnNouvelleClasse" style="max-width:140px">+ CLASSE</button></div><input type="text" id="eNom" placeholder="Nom et prénom - Ex : TRAORÉ Mariam"><div class="flex"><input type="text" id="eMatricule" placeholder="N° Matricule : Ex : 2026-001"><select id="eSexe"><option value="M">Garçon - M</option><option value="F">Fille - F</option></select></div><input type="text" id="eParent" placeholder="Nom du Parent : Ex : TRAORÉ"><input type="text" id="eTel" placeholder="Numéro du Parent : Ex : 75756672"><select id="eClasse"></select><label><input type="checkbox" id="eChef" style="width:auto"> Chef de classe (max 2)</label><br><label>Photo élève - Visage clair (compressée automatiquement) <input type="file" id="ePhoto" accept="image/*"></label><button type="button" class="btn btn-green" id="btnAjoutEleve">AJOUTER ÉLÈVE</button></div>
+<div class="card no-print"><h3>AJOUTER ÉLÈVE</h3><div class="flex"><input type="text" id="nouvelleClasse" placeholder="Écrivez le nom exact de la classe (Ex : 2nde C, Tle D1)"><button type="button" class="btn btn-gray" id="btnNouvelleClasse" style="max-width:140px">+ CLASSE</button></div><input type="text" id="eNom" placeholder="Nom et prénom - Ex : TRAORÉ Mariam"><div class="flex"><input type="text" id="eMatricule" placeholder="N° Matricule : Ex : 2026-001"><select id="eSexe"><option value="M">Garçon - M</option><option value="F">Fille - F</option></select></div><input type="text" id="eParent" placeholder="Nom du Parent : Ex : TRAORÉ"><input type="text" id="eTel" placeholder="Numéro du Parent : Ex : 75756672"><select id="eClasse"></select><label><input type="checkbox" id="eChef" style="width:auto"> Chef de classe (max 2)</label><br><label>Photo élève - Visage clair (compressée automatiquement) <input type="file" id="ePhoto" accept="image/*"></label><button type="button" class="btn btn-green" id="btnAjoutEleve">AJOUTER ÉLÈVE</button></div>
 
 <div class="card card-jaune no-print"><h3>ENREGISTRER TOUTE LA LISTE D'UNE CLASSE - SUPER RAPIDE - EXCEL / WPS</h3><p style="font-size:13px">Choisissez la classe puis copiez depuis Excel / WPS et collez en bloc dans la grille vierge ci-dessous. <b>N° Ordre, Matricule, Nom et Prénom, Sexe</b> se rangent tout seuls automatiquement dans la classe choisie uniquement.<br><b>3 façons :</b><br>1) Juste les noms : <i>DIALLO Moussa</i><br>2) Excel : <i>1 &nbsp; 2026-001 &nbsp; DIALLO Moussa &nbsp; M</i><br>3) Avec | : <i>DIALLO Moussa | 2026-001 | M | DIALLO | 70123456</i></p><label>Classe de cette liste (ne se mélange jamais aux autres classes) :</label><select id="classeListeComplete"></select><div class="excel-grille-box"><div class="excel-grille-header"><div>N° Ordre</div><div>Matricule</div><div>Nom et Prénom</div><div>Sexe</div></div><textarea id="texteListeComplete" rows="8" placeholder="Collez ici en bloc la liste d'une seule classe (ex: DIALLO Moussa    2026-001    M) ou cliquez sur 'GRILLE VIERGE EXCEL'..." style="margin-top:6px;font-family:'Consolas','Courier New',monospace"></textarea></div><div class="flex"><button type="button" class="btn btn-gray" id="btnGrilleVierge">📋 GRILLE VIERGE EXCEL (30 LIGNES)</button><button type="button" class="btn btn-gray" id="btnEffacerColle">EFFACER</button></div><p style="font-size:12px">Aperçu automatique : <b id="compteurColle">0 élève détecté</b></p><div style="overflow:auto;max-height:220px"><table><thead><tr><th>N° Ordre</th><th>Matricule</th><th>Nom et Prénom</th><th>Sexe</th></tr></thead><tbody id="apercuColle"><tr><td colspan="4"><i>Collez la liste d'une classe, l'aperçu rangé apparaît ici tout seul</i></td></tr></tbody></table></div><button type="button" class="btn btn-green" id="btnEnregistrerListeComplete">ENREGISTRER TOUTE LA LISTE DANS LA CLASSE - 1 CLIC</button><p id="resultatListeComplete" style="font-size:13px;font-weight:bold"></p></div>
 
-<div class="card no-print"><h3>LISTE DE CLASSE - ÉLÈVES - <span id="titreClasse">2nde A</span> (<span id="nbEleves">0 élève</span>) <span style="background:#0b2a5b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px">A - Z AUTOMATIQUE</span></h3><div id="dossiersClasses" class="dossiers-classes" title="Cliquez sur un dossier de classe pour ouvrir sa liste"></div><p style="font-size:13px;background:#eff6ff;padding:10px;border-radius:12px">💡 <b>Astuce :</b> Cliquez sur un dossier de classe ci-dessus pour voir uniquement ses élèves. Cliquez sur <b>FICHE</b> pour marquer une absence, ou double-cliquez dans les cases jaunes pour modifier comme dans Excel.</p><div style="overflow:auto"><table><thead><tr><th>N° Ordre</th><th>Photo</th><th>Nom et Prénom</th><th>Matricule</th><th>Sexe</th><th>Parent</th><th>Numéro Parent</th><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Heures Absentées</th><th>Action</th></tr></thead><tbody id="tbodyListeExcel"></tbody></table></div></div>
+<div class="card no-print">
+<h3>DOSSIER &amp; LISTE DE CLASSE - <span id="titreClasse">2nde A</span> (<span id="nbEleves">0 élève</span>) <span style="background:#0b2a5b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px">A - Z AUTOMATIQUE</span></h3>
+<div id="dossiersClasses" class="dossiers-classes" title="Cliquez sur un dossier de classe pour ouvrir sa liste"></div>
+
+<div id="panneauDossierClasse" class="dossier-contenu">
+  <h4 style="margin:0 0 8px;color:#0b2a5b">📁 Dossier de la classe : <span id="nomDossierActif">2nde A</span></h4>
+  <p style="font-size:13px;background:#eff6ff;padding:10px;border-radius:12px;margin:0 0 10px">💡 <b>Astuce :</b> Cliquez sur un dossier de classe ci-dessus pour voir ses professeurs intervenants, son emploi du temps et ses élèves. Cliquez sur <b>FICHE</b> pour marquer une absence, ou double-cliquez dans les cases jaunes pour modifier comme dans Excel.</p>
+
+  <div class="sous-bloc-classe">
+    <h4 style="margin:0 0 8px;color:#0b2a5b">👨‍🏫 Professeurs intervenant dans <span id="titreProfsClasse">cette classe</span></h4>
+    <div class="flex">
+      <input type="text" id="classeProfMatiere" placeholder="Matière (Ex : Maths, SVT...)">
+      <input type="text" id="classeProfNom" placeholder="Nom du Professeur (Ex : M. Kaboré)">
+      <button type="button" class="btn btn-blue" id="btnAjoutProfClasse" style="max-width:170px">+ PROF CLASSE</button>
+    </div>
+    <div style="overflow:auto">
+      <table>
+        <thead><tr><th>Matière</th><th>Professeur</th><th>Action</th></tr></thead>
+        <tbody id="tbodyProfsClasse"><tr><td colspan="3"><i>Sélectionnez une classe précise pour gérer ses professeurs.</i></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sous-bloc-classe">
+    <h4 style="margin:0 0 8px;color:#0b2a5b">🗓️ Emploi du temps de <span id="titreEdtClasse">cette classe</span></h4>
+    <div class="flex">
+      <select id="edtJour">
+        <option value="Lundi">Lundi</option>
+        <option value="Mardi">Mardi</option>
+        <option value="Mercredi">Mercredi</option>
+        <option value="Jeudi">Jeudi</option>
+        <option value="Vendredi">Vendredi</option>
+        <option value="Samedi">Samedi</option>
+      </select>
+      <input type="text" id="edtHoraire" placeholder="Horaire (Ex : 07h-09h)">
+      <input type="text" id="edtMatiere" placeholder="Matière (Ex : Français)">
+      <input type="text" id="edtProf" placeholder="Professeur (Ex : Mme Sawadogo)">
+      <button type="button" class="btn btn-gold" id="btnAjoutEdtClasse" style="max-width:160px">+ CRÉNEAU</button>
+    </div>
+    <div style="overflow:auto">
+      <table>
+        <thead><tr><th>Jour</th><th>Horaire</th><th>Matière</th><th>Professeur</th><th>Action</th></tr></thead>
+        <tbody id="tbodyEdtClasse"><tr><td colspan="5"><i>Sélectionnez une classe précise pour gérer son emploi du temps.</i></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div style="overflow:auto"><table><thead><tr><th>N° Ordre</th><th>Photo</th><th>Nom et Prénom</th><th>Matricule</th><th>Sexe</th><th>Parent</th><th>Numéro Parent</th><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Heures Absentées</th><th>Action</th></tr></thead><tbody id="tbodyListeExcel"></tbody></table></div>
+</div>
 
 <div class="card card-rose no-print"><h3>ÉLÈVES EXPULSÉS</h3><div id="listeExpulses"><i>Aucun expulsé</i></div></div>
 <div class="card card-orange no-print"><h3>ÉLÈVES EN ABANDON</h3><p style="font-size:13px;color:#9a3412">Les élèves qui ont quitté le lycée. On garde leur fiche, on ne les efface pas.</p><div id="listeAbandon"><i>Aucun abandon</i></div></div>
@@ -133,7 +184,7 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #2563eb}
 </div>
 
 <div class="card no-print"><h3>ARCHIVE ANNÉE - VERROUILLÉE - SEUL LE CONSEILLER</h3><p style="font-size:13px">L'archive est protégée par le mot de passe du Conseiller + son empreinte digitale. Si vous faites une erreur, vous pouvez DÉSARCHIVER.</p><label>Mot de passe Archive Conseiller :</label><input type="password" id="codeArchive" placeholder="Mot de passe Archive"><div class="flex"><input type="password" id="nouveauCodeArchive" placeholder="Nouveau mot de passe Archive (Conseiller)"><button type="button" class="btn btn-gray" id="btnChangerCodeArchive" style="max-width:220px">MODIFIER CODE ARCHIVE</button></div><button type="button" class="btn btn-gold" id="btnCreerEmpreinte">ENREGISTRER MON EMPREINTE DIGITALE</button><p id="etatEmpreinte" style="font-size:12px;text-align:center">Empreinte : Non enregistrée</p><button type="button" class="btn btn-blue" id="btnDeverrouiller" style="display:block;background:linear-gradient(135deg,#0b2a5b,#f59e0b);font-size:17px;padding:16px">🔓 DÉVERROUILLER L'ARCHIVE - LANCER</button><p style="font-size:12px;text-align:center">Après le code + l'empreinte, appuyez sur DÉVERROUILLER pour lancer.</p><button type="button" class="btn btn-blue" id="btnArchiver" style="display:none">ARCHIVER LE TRAVAIL DE CETTE ANNÉE - VERROUILLÉ</button><p id="txtArchive" style="font-size:12px;text-align:center;display:none">Seul le Conseiller peut archiver et désarchiver.</p><div id="listeArchives"></div><button type="button" class="btn btn-red" id="btnDeconnexion">Déconnexion</button></div>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         </div><div id="modalFiche" class="modal hidden"><div>
+                                                                                                                                   </div><div id="modalFiche" class="modal hidden"><div>
 <h3 id="ficheTitre">FICHE ÉLÈVE</h3>
 <div style="text-align:center"><img id="fichePhoto" src="" style="width:150px;height:150px;border-radius:20px;object-fit:cover;border:5px solid gold;background:#ddd"><br><b id="ficheNom"></b><br><span id="ficheInfos"></span><br><span id="ficheMatriculeSexe" style="font-size:13px;font-weight:bold"></span></div><hr>
 <label>Date de l'absence</label><input type="date" id="ficheDate">
@@ -176,6 +227,10 @@ function formaterTelBF(tel){
   if(!digits) return '';
   if(digits.indexOf('226') === 0 && digits.length > 8) return digits;
   return '226' + digits;
+}
+
+function nettoyerNomClasse(nom){
+  return (nom || '').replace(/\s+/g, ' ').trim();
 }
 
 function compresserImage(file, maxW, callback){
@@ -352,6 +407,27 @@ document.getElementById('btnChangerMoi').addEventListener('click', function(){
 });
 
 var classesListe = JSON.parse(localStorage.getItem('hounde_classes') || '["2nde A","2nde B","1ère A","Tle A","3ème A","4ème A","6ème A","5ème A"]');
+classesListe = classesListe.map(nettoyerNomClasse).filter(Boolean);
+localStorage.setItem('hounde_classes', JSON.stringify(classesListe));
+
+function ajouterClasseManuelle(nomBrut, activerDansFiltre){
+  var nc = nettoyerNomClasse(nomBrut);
+  if(!nc) return '';
+  var existante = classesListe.find(function(c){ return c.toLowerCase() === nc.toLowerCase(); });
+  var nomFinal = existante || nc;
+  if(!existante){
+    classesListe.push(nomFinal);
+    localStorage.setItem('hounde_classes', JSON.stringify(classesListe));
+  }
+  remplirSelectsClasses();
+  if(activerDansFiltre){
+    document.getElementById('filtreClasse').value = nomFinal;
+    document.getElementById('eClasse').value = nomFinal;
+    document.getElementById('classeListeComplete').value = nomFinal;
+  }
+  return nomFinal;
+}
+
 function remplirSelectsClasses(){
   ['eClasse','filtreClasse','classeListeComplete'].forEach(function(id){
     var s = document.getElementById(id);
@@ -371,16 +447,12 @@ function remplirSelectsClasses(){
 remplirSelectsClasses();
 
 document.getElementById('btnNouvelleClasse').addEventListener('click', function(){
-  var nc = document.getElementById('nouvelleClasse').value.trim();
-  if(!nc){ alert('Écrivez la classe !'); return; }
-  if(classesListe.indexOf(nc)===-1){
-    classesListe.push(nc);
-    localStorage.setItem('hounde_classes', JSON.stringify(classesListe));
-    remplirSelectsClasses();
-    afficher();
-  }
+  var nc = nettoyerNomClasse(document.getElementById('nouvelleClasse').value);
+  if(!nc){ alert('Écrivez le nom de la classe !'); return; }
+  var nomFinal = ajouterClasseManuelle(nc, true);
   document.getElementById('nouvelleClasse').value = '';
-  alert('Classe ' + nc + ' ajoutée et sauvegardée !');
+  afficher();
+  alert('Classe "' + nomFinal + '" enregistrée !');
 });
 
 var profs = JSON.parse(localStorage.getItem('hounde_profs') || '{"Maths":"M. Kaboré","Français":"Mme Sawadogo","Anglais":"M. Ouédraogo"}');
@@ -535,12 +607,7 @@ document.getElementById('ePhoto').addEventListener('change', function(e){
 document.getElementById('btnAjoutEleve').addEventListener('click', function(){
   var nom = document.getElementById('eNom').value.trim();
   if(!nom){ alert('Écrivez le nom !'); return; }
-  var classeEleve = document.getElementById('eClasse').value;
-  if(classesListe.indexOf(classeEleve)===-1){
-    classesListe.push(classeEleve);
-    localStorage.setItem('hounde_classes', JSON.stringify(classesListe));
-    remplirSelectsClasses();
-  }
+  var classeEleve = ajouterClasseManuelle(document.getElementById('eClasse').value, false) || '2nde A';
   eleves.push({
     nom:nom,
     parent:document.getElementById('eParent').value.trim()||'-',
@@ -568,12 +635,7 @@ document.getElementById('btnEffacerColle').addEventListener('click', function(){
 document.getElementById('btnEnregistrerListeComplete').addEventListener('click', function(){
   var texte = document.getElementById('texteListeComplete').value.trim();
   if(!texte){ alert('Collez d\'abord la liste !'); return; }
-  var classeChoisie = document.getElementById('classeListeComplete').value;
-  if(classesListe.indexOf(classeChoisie)===-1){
-    classesListe.push(classeChoisie);
-    localStorage.setItem('hounde_classes', JSON.stringify(classesListe));
-    remplirSelectsClasses();
-  }
+  var classeChoisie = ajouterClasseManuelle(document.getElementById('classeListeComplete').value, false) || '2nde A';
   var liste = parserListe(texte);
   if(!liste.length){ alert('Aucun élève détecté dans le texte collé.'); return; }
   var ajoutes = 0; var ignores = 0;
@@ -600,14 +662,123 @@ document.getElementById('btnEnregistrerListeComplete').addEventListener('click',
   alert(ajoutes + ' élève(s) enregistré(s) dans ' + classeChoisie + ' uniquement !');
 });
 
+function chargerInfosClasses(){
+  return JSON.parse(localStorage.getItem('hounde_infos_classes_' + anneeActuelle) || '{}');
+}
+
+function sauverInfosClasses(infos){
+  localStorage.setItem('hounde_infos_classes_' + anneeActuelle, JSON.stringify(infos));
+}
+
+function obtenirDossierClasse(classeNom){
+  var infos = chargerInfosClasses();
+  if(!infos[classeNom]){
+    infos[classeNom] = { profs: [], edt: [] };
+  }
+  return { infos: infos, dossier: infos[classeNom] };
+}
+
+function majDossierClasseDetail(filtreActif){
+  var estClasseSpecifique = (filtreActif && filtreActif !== 'Toutes');
+  document.getElementById('nomDossierActif').textContent = estClasseSpecifique ? filtreActif : 'Toutes les classes';
+  document.getElementById('titreProfsClasse').textContent = estClasseSpecifique ? filtreActif : 'la classe sélectionnée';
+  document.getElementById('titreEdtClasse').textContent = estClasseSpecifique ? filtreActif : 'la classe sélectionnée';
+
+  var tbProfs = document.getElementById('tbodyProfsClasse');
+  var tbEdt = document.getElementById('tbodyEdtClasse');
+
+  if(!estClasseSpecifique){
+    tbProfs.innerHTML = '<tr><td colspan="3"><i>Cliquez sur un dossier de classe (ex. : 2nde A) pour voir et modifier ses professeurs.</i></td></tr>';
+    tbEdt.innerHTML = '<tr><td colspan="5"><i>Cliquez sur un dossier de classe (ex. : 2nde A) pour voir et modifier son emploi du temps.</i></td></tr>';
+    return;
+  }
+
+  var store = obtenirDossierClasse(filtreActif);
+  var dossier = store.dossier;
+
+  if(!dossier.profs || dossier.profs.length === 0){
+    tbProfs.innerHTML = '<tr><td colspan="3"><i>Aucun professeur enregistré pour ' + filtreActif + '.</i></td></tr>';
+  } else {
+    tbProfs.innerHTML = dossier.profs.map(function(p, idx){
+      return '<tr><td><b>'+p.matiere+'</b></td><td>'+p.prof+'</td><td><button type="button" class="btn btn-red" style="width:auto;padding:4px 9px;font-size:12px" data-supprofclasse="'+idx+'">X</button></td></tr>';
+    }).join('');
+  }
+
+  tbProfs.querySelectorAll('[data-supprofclasse]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var idx = parseInt(btn.getAttribute('data-supprofclasse'));
+      var st = obtenirDossierClasse(filtreActif);
+      st.dossier.profs.splice(idx, 1);
+      sauverInfosClasses(st.infos);
+      majDossierClasseDetail(filtreActif);
+    });
+  });
+
+  if(!dossier.edt || dossier.edt.length === 0){
+    tbEdt.innerHTML = '<tr><td colspan="5"><i>Aucun créneau d\'emploi du temps pour ' + filtreActif + '.</i></td></tr>';
+  } else {
+    tbEdt.innerHTML = dossier.edt.map(function(c, idx){
+      return '<tr><td><b>'+c.jour+'</b></td><td>'+c.horaire+'</td><td>'+c.matiere+'</td><td>'+c.prof+'</td><td><button type="button" class="btn btn-red" style="width:auto;padding:4px 9px;font-size:12px" data-supedtclasse="'+idx+'">X</button></td></tr>';
+    }).join('');
+  }
+
+  tbEdt.querySelectorAll('[data-supedtclasse]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var idx = parseInt(btn.getAttribute('data-supedtclasse'));
+      var st = obtenirDossierClasse(filtreActif);
+      st.dossier.edt.splice(idx, 1);
+      sauverInfosClasses(st.infos);
+      majDossierClasseDetail(filtreActif);
+    });
+  });
+}
+
+document.getElementById('btnAjoutProfClasse').addEventListener('click', function(){
+  var filtreActif = document.getElementById('filtreClasse').value;
+  if(!filtreActif || filtreActif === 'Toutes'){
+    alert('Choisissez d\'abord un dossier de classe précis (ex. : 2nde A) !');
+    return;
+  }
+  var mat = document.getElementById('classeProfMatiere').value.trim();
+  var pr = document.getElementById('classeProfNom').value.trim();
+  if(!mat || !pr){ alert('Écrivez la matière et le nom du professeur !'); return; }
+  var st = obtenirDossierClasse(filtreActif);
+  st.dossier.profs.push({ matiere: mat, prof: pr });
+  sauverInfosClasses(st.infos);
+  document.getElementById('classeProfMatiere').value = '';
+  document.getElementById('classeProfNom').value = '';
+  majDossierClasseDetail(filtreActif);
+});
+
+document.getElementById('btnAjoutEdtClasse').addEventListener('click', function(){
+  var filtreActif = document.getElementById('filtreClasse').value;
+  if(!filtreActif || filtreActif === 'Toutes'){
+    alert('Choisissez d\'abord un dossier de classe précis (ex. : 2nde A) !');
+    return;
+  }
+  var jour = document.getElementById('edtJour').value;
+  var horaire = document.getElementById('edtHoraire').value.trim();
+  var matiere = document.getElementById('edtMatiere').value.trim();
+  var prof = document.getElementById('edtProf').value.trim() || '-';
+  if(!horaire || !matiere){ alert('Écrivez l\'horaire et la matière !'); return; }
+  var st = obtenirDossierClasse(filtreActif);
+  st.dossier.edt.push({ jour: jour, horaire: horaire, matiere: matiere, prof: prof });
+  sauverInfosClasses(st.infos);
+  document.getElementById('edtHoraire').value = '';
+  document.getElementById('edtMatiere').value = '';
+  document.getElementById('edtProf').value = '';
+  majDossierClasseDetail(filtreActif);
+});
+
 function majDossiersClasses(filtreActif){
   var cont = document.getElementById('dossiersClasses');
   if(!cont) return;
 
   var toutesClasses = classesListe.slice();
   eleves.forEach(function(e){
-    if(e.classe && toutesClasses.indexOf(e.classe)===-1){
-      toutesClasses.push(e.classe);
+    var clClean = nettoyerNomClasse(e.classe);
+    if(clClean && toutesClasses.indexOf(clClean)===-1){
+      toutesClasses.push(clClean);
     }
   });
 
@@ -630,9 +801,9 @@ function majDossiersClasses(filtreActif){
       afficher();
     });
   });
-}
 
-document.getElementById('btnExportCSV').addEventListener('click', function(){
+  majDossierClasseDetail(filtreActif);
+  }document.getElementById('btnExportCSV').addEventListener('click', function(){
   var filtre = document.getElementById('filtreClasse').value;
   var pts = parseInt(document.getElementById('valeurPoint').value || 2);
   var liste = eleves.filter(function(e){
@@ -765,7 +936,9 @@ function majArchives(){
     });
   });
   if(localStorage.getItem('hounde_empreinte')) document.getElementById('etatEmpreinte').textContent = 'Empreinte : Enregistrée - OK';
-  }function afficher(){
+}
+
+function afficher(){
   var rech = document.getElementById('recherche').value.toLowerCase().trim();
   var filtre = document.getElementById('filtreClasse').value || 'Toutes';
 
@@ -832,9 +1005,7 @@ function majArchives(){
       save();
       if(champ === 'nom') afficher();
     });
-  });
-
-  var exp = eleves.filter(function(e){return e.statut==='expulse' && (filtre==='Toutes' || e.classe===filtre);});
+  });  var exp = eleves.filter(function(e){return e.statut==='expulse' && (filtre==='Toutes' || e.classe===filtre);});
   document.getElementById('listeExpulses').innerHTML = exp.length ? exp.map(function(e){
     return '<p>'+e.nom+' - '+e.classe+' <button type="button" class="btn btn-gray" style="width:auto;padding:6px 10px" data-retour="'+eleves.indexOf(e)+'">Remettre</button></p>';
   }).join('') : '<i>Aucun expulsé</i>';
@@ -1002,6 +1173,7 @@ majProfs(); afficher();
 </body>
 </html>
 
+  
   
   
   
