@@ -170,7 +170,12 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #1d4ed8}
 </div>
 </div>
 
-<div class="card no-print"><h3>CONVOCATIONS À ENVOYER AUX PARENTS</h3><p style="font-size:13px">D'après les seuils que le Conseiller et son équipe ont choisis. Cliquez sur ENVOYER pour préparer le message WhatsApp / SMS au parent.</p><div id="listeConvocations"><p>Aucune convocation pour le moment.</p></div></div>
+<div class="card no-print">
+  <h3>ACTIVITÉS EN DIRECT - ÉQUIPE ÉDUCATIVE (FIRESTORE)</h3>
+  <p style="font-size:13px">Synchronisation en temps réel entre le Conseiller et les Éducateurs.</p>
+  <div id="journalActivitesFirestore"><p><i>En attente des activités en direct...</i></p></div>
+</div>
+  <div class="card no-print"><h3>CONVOCATIONS À ENVOYER AUX PARENTS</h3><p style="font-size:13px">D'après les seuils que le Conseiller et son équipe ont choisis. Cliquez sur ENVOYER pour préparer le message WhatsApp / SMS au parent.</p><div id="listeConvocations"><p>Aucune convocation pour le moment.</p></div></div>
 
 <div class="card no-print"><h3>ALERTE INTELLIGENTE DU CONSEILLER</h3><div id="alertes"><p>Aucune alerte pour le moment.</p></div></div>
 
@@ -654,6 +659,12 @@ document.getElementById('btnEnregistrerListeComplete').addEventListener('click',
   });
 
   save();
+    if (typeof window.synchroniserClasseFirestore === "function") {
+    var elevesListeClasse = eleves.filter(function(el){ return el.classe === classeChoisie; });
+    window.synchroniserClasseFirestore(anneeActuelle, classeChoisie, elevesListeClasse)
+      .catch(function(err){ console.warn("Sync liste classe:", err); });
+    }
+  
   document.getElementById('filtreClasse').value = classeChoisie;
   afficher();
   document.getElementById('texteListeComplete').value = '';
@@ -1100,6 +1111,18 @@ function majAbsencesFiche(){
       ee.absences[parseInt(b.getAttribute('data-justifier'))].type = 'just';
       recalculerCompteursEleve(ee);
       save(); majAbsencesFiche(); afficher();
+        if (typeof window.enregistrerActivite === "function") {
+    var auteurActuel = (typeof noms !== "undefined" && role && noms[role]) ? noms[role] : "Membre équipe";
+    var roleActuel = (typeof rolesNom !== "undefined" && role && rolesNom[role]) ? rolesNom[role] : (role || "équipe");
+    window.enregistrerActivite(
+      auteurActuel,
+      roleActuel,
+      e.classe || "-",
+      e.nom || "-",
+      mat + " (" + heureFinale + ", " + (type === "just" ? "Justifiée" : "Non Justifiée") + ")"
+    ).catch(function(err){ console.warn("Sync activite:", err); });
+        }
+      
     });
   });
 
@@ -1168,6 +1191,21 @@ document.getElementById('valeurPoint').addEventListener('input', afficher);
 document.getElementById('btnImprimer').addEventListener('click', function(){ window.print(); });
 
 majProfs(); afficher();
+window.afficherActivitesUI = function(liste) {
+  var zone = document.getElementById("journalActivitesFirestore");
+  if (!zone) return;
+  if (!liste || !liste.length) {
+    zone.innerHTML = "<p><i>Aucune activité enregistrée pour le moment.</i></p>";
+    return;
+  }
+  zone.innerHTML = liste.slice(0, 15).map(function(item) {
+    return "<p style='background:#f8fafc;border:1px solid #cbd5e1;padding:8px;border-radius:10px;margin:6px 0;font-size:13px'>"
+      + "<b>" + (item.auteur || "Équipe") + "</b> (" + (item.role || "") + ") — "
+      + "<b>" + (item.classe || "-") + "</b> : " + (item.eleve || "-")
+      + "<br><span style='color:#475569'>" + (item.motif || "") + "</span></p>";
+  }).join("");
+};
+  
 });
 </script>
 <script type="module">
@@ -1231,6 +1269,38 @@ majProfs(); afficher();
   }
 
   ecouterActivitesEnDirect();
+  </script>
+  <script type="module">
+  import { doc, setDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+  function normaliserIdClasse(nomClasse) {
+    return (nomClasse || "classe")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9_-]/g, "")
+      .toLowerCase() || "classe";
+  }
+
+  window.synchroniserClasseFirestore = async function(annee, nomClasse, elevesClasse) {
+    if (!window.db || !nomClasse) return;
+    var docId = normaliserIdClasse(nomClasse);
+    await setDoc(doc(window.db, "classe", docId), {
+      annee: annee || "2026-2027",
+      nomClasse: nomClasse,
+      eleves: elevesClasse || [],
+      misAJourLe: serverTimestamp()
+    }, { merge: true });
+  };
+
+  window.chargerToutesClassesFirestore = async function() {
+    if (!window.db) return [];
+    var snap = await getDocs(collection(window.db, "classe"));
+    var resultats = [];
+    snap.forEach(function(d) {
+      resultats.push({ id: d.id, ...d.data() });
+    });
+    return resultats;
+  };
   </script>
   
 </body>
