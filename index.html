@@ -1170,15 +1170,69 @@ document.getElementById('btnImprimer').addEventListener('click', function(){ win
 majProfs(); afficher();
 });
 </script>
-const firebaseConfig = {
-  apiKey: "AIzaSyCRYYK9BfP7cDKXJQRegyd1qR4amnhLUeo",
-  authDomain: "gestion-des-absences-au-lrh.firebaseapp.com",
-  projectId: "gestion-des-absences-au-lrh",
-  storageBucket: "gestion-des-absences-au-lrh.firebasestorage.app",
-  messagingSenderId: "213009864824",
-  appId: "1:213009864824:web:5fe9fbfe711db98669b58d",
-  measurementId: "G-PT69QT1XPH"
-};
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCRYYK9BfP7cDKXJQRegyd1qR4amnhLUeo",
+    authDomain: "gestion-des-absences-au-lrh.firebaseapp.com",
+    projectId: "gestion-des-absences-au-lrh",
+    storageBucket: "gestion-des-absences-au-lrh.firebasestorage.app",
+    messagingSenderId: "213009864824",
+    appId: "1:213009864824:web:5fe9fbfe711db98669b58d",
+    measurementId: "G-PT69QT1XPH"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  window.db = db;
+  console.log("Firestore connecté :", db.app.name);
+    </script>
+  <script type="module">
+  import { collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+  async function chargerClassesTest() {
+    if (!window.db) return;
+    const snap = await getDocs(collection(window.db, "classe"));
+    snap.forEach((doc) => {
+      console.log("Classe trouvée :", doc.id, doc.data());
+    });
+  }
+
+  chargerClassesTest();
+  </script>
+  <script type="module">
+  import { collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+  window.enregistrerActivite = async function(auteur, role, classe, eleve, motif) {
+    if (!window.db) return;
+    await addDoc(collection(window.db, "activites"), {
+      auteur: auteur,
+      role: role,
+      classe: classe,
+      eleve: eleve,
+      motif: motif,
+      date: serverTimestamp()
+    });
+  };
+
+  function ecouterActivitesEnDirect() {
+    if (!window.db) return;
+    const q = query(collection(window.db, "activites"), orderBy("date", "desc"));
+    onSnapshot(q, (snap) => {
+      const liste = [];
+      snap.forEach((doc) => liste.push({ id: doc.id, ...doc.data() }));
+      console.log("Mise à jour en direct :", liste);
+      if (typeof window.afficherActivitesUI === "function") {
+        window.afficherActivitesUI(liste);
+      }
+    });
+  }
+
+  ecouterActivitesEnDirect();
+  </script>
+  
 </body>
 </html>
 
