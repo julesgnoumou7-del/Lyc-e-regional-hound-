@@ -95,7 +95,6 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #1d4ed8}
 </div></div>
 
 <div class="card card-jaune no-print"><h3>MON COMPTE - Changer MON nom + MON code quand je veux</h3><p>Vous êtes connecté en tant que : <b id="quiConnecte">M. Kaboré (conseiller)</b></p><label>Mon nouveau nom :</label><input type="text" id="nouveauNom" placeholder="M. PALINFO"><input type="password" id="ancienCode" placeholder="Ancien code (obligatoire pour changer de code)"><input type="password" id="nouveauCode" placeholder="Nouveau code (laisser vide si inchangé)"><button type="button" class="btn btn-gold" id="btnChangerMoi">CHANGER MON NOM + MON CODE</button></div>
-
 <div class="card card-jaune no-print"><h3>PROFESSEURS PAR MATIÈRE - À remplir une fois par le Conseiller</h3><p style="font-size:13px">Ex : Maths = M. Kaboré. Après, quand vous choisissez la matière dans la fiche, le nom du professeur s'affiche tout seul.</p><div class="flex"><input type="text" id="profMatiere" placeholder="Matière : Ex : Maths"><input type="text" id="profNom" placeholder="Professeur : Ex : M. Kaboré"><button type="button" class="btn btn-blue" id="btnAjoutProf" style="max-width:120px">+ PROF</button></div><div id="listeProfs" style="font-size:13px"></div></div>
 
 <div class="card no-print"><h3>RÉGLAGES CONVOCATION + AVERTISSEMENT - Décidé par le Conseiller et son équipe</h3><label>Avertissement Élève si absences Justifiées atteignent :</label><input type="number" id="seuilAvertissement" value="5"><label>Convocation Parent si absences Totales (Justifiées + Non Justifiées) atteignent :</label><input type="number" id="seuilConvocationTotale" value="10"><button type="button" class="btn btn-gold" id="btnSauverSeuils">ENREGISTRER LES SEUILS</button><p style="font-size:12px">Exemple : À 5 Justifiées = on avertit l'élève. À 10 au total = on convoque le parent immédiatement.</p></div>
@@ -103,7 +102,6 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #1d4ed8}
 <div class="card no-print"><h3>VERROUILLAGE ANNÉE + Recherche</h3><p>Année active : <b id="anneeActive">2026-2027</b> - Vu par <span id="vuPar">M. Kaboré</span> - <span id="dateJour"></span></p><input type="text" id="recherche" placeholder="Tapez 2-3 lettres (nom ou matricule) et l'élève apparaît..."><select id="filtreClasse"></select></div>
 
 <div class="card no-print"><h3>AJOUTER ÉLÈVE</h3><div class="flex"><input type="text" id="nouvelleClasse" placeholder="Écrivez le nom exact de la classe (Ex : 2nde C, Tle D1)"><button type="button" class="btn btn-gray" id="btnNouvelleClasse" style="max-width:140px">+ CLASSE</button></div><input type="text" id="eNom" placeholder="Nom et prénom - Ex : TRAORÉ Mariam"><div class="flex"><input type="text" id="eMatricule" placeholder="N° Matricule : Ex : 2026-001"><select id="eSexe"><option value="M">Garçon - M</option><option value="F">Fille - F</option></select></div><input type="text" id="eParent" placeholder="Nom du Parent : Ex : TRAORÉ"><input type="text" id="eTel" placeholder="Numéro du Parent : Ex : 75756672"><select id="eClasse"></select><label><input type="checkbox" id="eChef" style="width:auto"> Chef de classe (max 2)</label><br><label>Photo élève - Visage clair (compressée automatiquement) <input type="file" id="ePhoto" accept="image/*"></label><button type="button" class="btn btn-green" id="btnAjoutEleve">AJOUTER ÉLÈVE</button></div>
-
 <div class="card card-jaune no-print"><h3>ENREGISTRER TOUTE LA LISTE D'UNE CLASSE - SUPER RAPIDE - EXCEL / WPS</h3><p style="font-size:13px">Choisissez la classe puis copiez depuis Excel / WPS et collez en bloc dans la grille vierge ci-dessous. <b>N° Ordre, Matricule, Nom et Prénom, Sexe</b> se rangent tout seuls automatiquement dans la classe choisie uniquement.<br><b>3 façons :</b><br>1) Juste les noms : <i>DIALLO Moussa</i><br>2) Excel : <i>1 &nbsp; 2026-001 &nbsp; DIALLO Moussa &nbsp; M</i><br>3) Avec | : <i>DIALLO Moussa | 2026-001 | M | DIALLO | 70123456</i></p><label>Classe de cette liste (ne se mélange jamais aux autres classes) :</label><select id="classeListeComplete"></select><div class="excel-grille-box"><div class="excel-grille-header"><div>N° Ordre</div><div>Matricule</div><div>Nom et Prénom</div><div>Sexe</div></div><textarea id="texteListeComplete" rows="8" placeholder="Collez ici en bloc la liste d'une seule classe (ex: DIALLO Moussa    2026-001    M) ou cliquez sur 'GRILLE VIERGE EXCEL'..." style="margin-top:6px;font-family:'Consolas','Courier New',monospace"></textarea></div><div class="flex"><button type="button" class="btn btn-gray" id="btnGrilleVierge">GRILLE VIERGE EXCEL (30 LIGNES)</button><button type="button" class="btn btn-gray" id="btnEffacerColle">EFFACER</button></div><p style="font-size:12px">Aperçu automatique : <b id="compteurColle">0 élève détecté</b></p><div style="overflow:auto;max-height:220px"><table><thead><tr><th>N° Ordre</th><th>Matricule</th><th>Nom et Prénom</th><th>Sexe</th></tr></thead><tbody id="apercuColle"><tr><td colspan="4"><i>Collez la liste d'une classe, l'aperçu rangé apparaît ici tout seul</i></td></tr></tbody></table></div><button type="button" class="btn btn-green" id="btnEnregistrerListeComplete">ENREGISTRER TOUTE LA LISTE DANS LA CLASSE - 1 CLIC</button><p id="resultatListeComplete" style="font-size:13px;font-weight:bold"></p></div>
 
 <div class="card no-print">
@@ -127,9 +125,7 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #1d4ed8}
         <tbody id="tbodyProfsClasse"><tr><td colspan="3"><i>Sélectionnez une classe précise pour gérer ses professeurs.</i></td></tr></tbody>
       </table>
     </div>
-  </div>
-
-  <div class="sous-bloc-classe">
+  </div><div class="sous-bloc-classe">
     <h4 style="margin:0 0 8px;color:#081f44">Emploi du temps de <span id="titreEdtClasse">cette classe</span></h4>
     <div class="flex">
       <select id="edtJour">
@@ -169,7 +165,6 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #1d4ed8}
 <button type="button" class="btn btn-green" id="btnExportCSV">EXPORTER VERS EXCEL (.CSV)</button>
 </div>
 </div>
-
 <div class="card no-print">
   <h3>ACTIVITÉS EN DIRECT - ÉQUIPE ÉDUCATIVE (FIRESTORE)</h3>
   <p style="font-size:13px">Synchronisation en temps réel entre le Conseiller et les Éducateurs.</p>
@@ -189,7 +184,9 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #1d4ed8}
 </div>
 
 <div class="card no-print"><h3>ARCHIVE ANNÉE - VERROUILLÉE - SEUL LE CONSEILLER</h3><p style="font-size:13px">L'archive est protégée par le mot de passe du Conseiller + son empreinte digitale. Si vous faites une erreur, vous pouvez DÉSARCHIVER.</p><label>Mot de passe Archive Conseiller :</label><input type="password" id="codeArchive" placeholder="Mot de passe Archive"><div class="flex"><input type="password" id="nouveauCodeArchive" placeholder="Nouveau mot de passe Archive (Conseiller)"><button type="button" class="btn btn-gray" id="btnChangerCodeArchive" style="max-width:220px">MODIFIER CODE ARCHIVE</button></div><button type="button" class="btn btn-gold" id="btnCreerEmpreinte">ENREGISTRER MON EMPREINTE DIGITALE</button><p id="etatEmpreinte" style="font-size:12px;text-align:center">Empreinte : Non enregistrée</p><button type="button" class="btn btn-blue" id="btnDeverrouiller" style="display:block;background:linear-gradient(135deg,#081f44,#b47b0c);font-size:17px;padding:16px">DÉVERROUILLER L'ARCHIVE - LANCER</button><p style="font-size:12px;text-align:center">Après le code + l'empreinte, appuyez sur DÉVERROUILLER pour lancer.</p><button type="button" class="btn btn-blue" id="btnArchiver" style="display:none">ARCHIVER LE TRAVAIL DE CETTE ANNÉE - VERROUILLÉ</button><p id="txtArchive" style="font-size:12px;text-align:center;display:none">Seul le Conseiller peut archiver et désarchiver.</p><div id="listeArchives"></div><button type="button" class="btn btn-red" id="btnDeconnexion">Déconnexion</button></div>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          </div><div id="modalFiche" class="modal hidden"><div>
+</div>
+
+<div id="modalFiche" class="modal hidden"><div>
 <h3 id="ficheTitre">FICHE ÉLÈVE</h3>
 <div style="text-align:center"><img id="fichePhoto" src="" style="width:150px;height:150px;border-radius:20px;object-fit:cover;border:4px solid #d4a017;background:#cbd5e1"><br><b id="ficheNom"></b><br><span id="ficheInfos"></span><br><span id="ficheMatriculeSexe" style="font-size:13px;font-weight:bold"></span></div><hr>
 <label>Date de l'absence</label><input type="date" id="ficheDate">
@@ -221,7 +218,8 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #1d4ed8}
 <div class="flex"><button type="button" class="btn btn-red" id="btnExpulser">EXPULSER</button><button type="button" class="btn btn-orange" id="btnAbandon">ABANDON</button></div>
 <button type="button" class="btn btn-red" id="btnSupprimerEleve">Supprimer la fiche</button>
 <button type="button" class="btn btn-gray" id="btnFermerFiche">Fermer</button>
-</div></div><script>
+</div></div>
+<script>
 document.addEventListener('DOMContentLoaded', function(){
 
 document.addEventListener('contextmenu',function(e){if(e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA'&&!e.target.isContentEditable){e.preventDefault();return false;}});
@@ -261,6 +259,7 @@ var anneesPerso = JSON.parse(localStorage.getItem('hounde_annees_perso') || '[]'
 var anneeSelect = document.getElementById('anneeSelect');
 
 function remplirSelectAnnees(){
+  if(!anneeSelect) return;
   anneeSelect.innerHTML = '';
   var listeAnnees = [];
   for(var a=2020; a<=2100; a++) listeAnnees.push(a+'-'+(a+1));
@@ -292,55 +291,149 @@ function chargerElevesAnnee(an){
 
 var eleves = chargerElevesAnnee(anneeActuelle);
 
-function save(){
+function pousserToutesClassesFirestore(){
+  if(typeof window.synchroniserClasseFirestore !== 'function') return;
+  var classesAPousser = {};
+  classesListe.forEach(function(c){ classesAPousser[c] = true; });
+  eleves.forEach(function(e){
+    var cClean = nettoyerNomClasse(e.classe);
+    if(cClean) classesAPousser[cClean] = true;
+  });
+  Object.keys(classesAPousser).forEach(function(nomCl){
+    var listeCl = eleves.filter(function(el){ return nettoyerNomClasse(el.classe) === nomCl; });
+    window.synchroniserClasseFirestore(anneeActuelle, nomCl, listeCl)
+      .catch(function(err){ console.warn('Sync classe:', nomCl, err); });
+  });
+}
+
+function logActiviteEquipe(classeNom, eleveNom, detailAction){
+  if(typeof window.enregistrerActivite !== 'function') return;
+  var auteurActuel = (typeof noms !== 'undefined' && role && noms[role]) ? noms[role] : 'M. Kaboré';
+  var roleActuel = (typeof rolesNom !== 'undefined' && role && rolesNom[role]) ? rolesNom[role] : (role || 'conseiller');
+  window.enregistrerActivite(
+    auteurActuel,
+    roleActuel,
+    classeNom || '-',
+    eleveNom || '-',
+    detailAction || ''
+  ).catch(function(err){ console.warn('Sync activite:', err); });
+}
+
+function save(classeCible){
   try {
     localStorage.setItem('hounde_eleves_' + anneeActuelle, JSON.stringify(eleves));
   } catch(err) {
     alert('Mémoire pleine ! Téléchargez une sauvegarde (.JSON) et archivez les anciennes années.');
   }
+  if(classeCible && typeof window.synchroniserClasseFirestore === 'function'){
+    var clClean = nettoyerNomClasse(classeCible);
+    var listeCl = eleves.filter(function(el){ return nettoyerNomClasse(el.classe) === clClean; });
+    window.synchroniserClasseFirestore(anneeActuelle, clClean, listeCl)
+      .catch(function(err){ console.warn('Sync classe cible:', err); });
+  } else {
+    pousserToutesClassesFirestore();
+  }
 }
 
-function majAnnee(v){
+window.recevoirClassesFirestore = function(docsClasses){
+  if(!Array.isArray(docsClasses) || !docsClasses.length) return;
+  var modifie = false;
+
+  docsClasses.forEach(function(docCl){
+    if(docCl.annee && docCl.annee !== anneeActuelle) return;
+    var nomCl = nettoyerNomClasse(docCl.nomClasse || docCl.id);
+    if(!nomCl) return;
+
+    if(!classesListe.some(function(c){ return c.toLowerCase() === nomCl.toLowerCase(); })){
+      classesListe.push(nomCl);
+      modifie = true;
+    }
+
+    if(Array.isArray(docCl.eleves)){
+      var autresClasses = eleves.filter(function(e){
+        return nettoyerNomClasse(e.classe).toLowerCase() !== nomCl.toLowerCase();
+      });
+      var elevesCl = docCl.eleves.map(function(el){
+        var copie = Object.assign({}, el);
+        copie.classe = nomCl;
+        if(!Array.isArray(copie.absences)) copie.absences = [];
+        recalculerCompteursEleve(copie);
+        return copie;
+      });
+      eleves = autresClasses.concat(elevesCl);
+      modifie = true;
+    }
+  });
+
+  if(modifie){
+    localStorage.setItem('hounde_classes_4_6', JSON.stringify(classesListe));
+    try {
+      localStorage.setItem('hounde_eleves_' + anneeActuelle, JSON.stringify(eleves));
+    } catch(e){}
+    remplirSelectsClasses();
+    afficher();
+    if(ficheIndex >= 0 && eleves[ficheIndex] && !document.getElementById('modalFiche').classList.contains('hidden')){
+      majAbsencesFiche();
+    }
+  }
+};
+  function majAnnee(v){
   anneeActuelle = v;
   localStorage.setItem('hounde_annee_active', v);
-  document.getElementById('anneeLabel').textContent = v;
+  var lbl = document.getElementById('anneeLabel');
+  if(lbl) lbl.textContent = v;
   document.getElementById('anneeActive').textContent = v;
   eleves = chargerElevesAnnee(v);
   afficher();
+  if(typeof window.demarrerEcouteClassesFirestore === 'function'){
+    window.demarrerEcouteClassesFirestore();
+  }
 }
-document.getElementById('anneeLabel').textContent = anneeActuelle;
+
+var lblInit = document.getElementById('anneeLabel');
+if(lblInit) lblInit.textContent = anneeActuelle;
 document.getElementById('anneeActive').textContent = anneeActuelle;
 
-anneeSelect.addEventListener('change', function(){ majAnnee(this.value); });
-document.getElementById('btnAnnee').addEventListener('click', function(){
-  var v = document.getElementById('nouvelleAnnee').value.trim();
-  if(!v){ alert('Écrivez une année'); return; }
-  if(anneesPerso.indexOf(v)===-1){ anneesPerso.push(v); localStorage.setItem('hounde_annees_perso', JSON.stringify(anneesPerso)); }
-  remplirSelectAnnees();
-  anneeSelect.value = v;
-  majAnnee(v);
-  document.getElementById('nouvelleAnnee').value = '';
-  alert('Année '+v+' ajoutée et activée !');
-});
+if(anneeSelect){
+  anneeSelect.addEventListener('change', function(){ majAnnee(this.value); });
+}
+var btnAnneeEl = document.getElementById('btnAnnee');
+if(btnAnneeEl){
+  btnAnneeEl.addEventListener('click', function(){
+    var v = document.getElementById('nouvelleAnnee').value.trim();
+    if(!v){ alert('Écrivez une année'); return; }
+    if(anneesPerso.indexOf(v)===-1){ anneesPerso.push(v); localStorage.setItem('hounde_annees_perso', JSON.stringify(anneesPerso)); }
+    remplirSelectAnnees();
+    anneeSelect.value = v;
+    majAnnee(v);
+    document.getElementById('nouvelleAnnee').value = '';
+    alert('Année '+v+' ajoutée et activée !');
+  });
+}
 
 document.getElementById('dateJour').textContent = new Date().toLocaleDateString('fr-FR');
 
 var logoSaved = localStorage.getItem('hounde_logo');
-if(logoSaved){
-  document.getElementById('logoImg').src = logoSaved;
-  document.getElementById('logoImgPrint').src = logoSaved;
-} else {
-  document.getElementById('logoImgPrint').src = document.getElementById('logoImg').src;
+var logoImgEl = document.getElementById('logoImg');
+var logoImgPrintEl = document.getElementById('logoImgPrint');
+if(logoSaved && logoImgEl && logoImgPrintEl){
+  logoImgEl.src = logoSaved;
+  logoImgPrintEl.src = logoSaved;
+} else if(logoImgEl && logoImgPrintEl){
+  logoImgPrintEl.src = logoImgEl.src;
 }
 
-document.getElementById('logoInput').addEventListener('change', function(e){
-  var f = e.target.files[0]; if(!f) return;
-  compresserImage(f, 220, function(dataUrl){
-    document.getElementById('logoImg').src = dataUrl;
-    document.getElementById('logoImgPrint').src = dataUrl;
-    localStorage.setItem('hounde_logo', dataUrl);
+var logoInputEl = document.getElementById('logoInput');
+if(logoInputEl){
+  logoInputEl.addEventListener('change', function(e){
+    var f = e.target.files[0]; if(!f) return;
+    compresserImage(f, 220, function(dataUrl){
+      if(logoImgEl) logoImgEl.src = dataUrl;
+      if(logoImgPrintEl) logoImgPrintEl.src = dataUrl;
+      localStorage.setItem('hounde_logo', dataUrl);
+    });
   });
-});
+}
 
 function lierPhoto(idInput, idImg, cleStorage){
   var saved = localStorage.getItem(cleStorage);
@@ -376,7 +469,8 @@ document.getElementById('btnContinuer').addEventListener('click', function(){
   if(!v){ document.getElementById('msgErreur').style.display = 'block'; return; }
   if(document.getElementById('codeAcces').value.trim() !== codes[v]){ alert('CODE FAUX !'); return; }
   role = v;
-  document.getElementById('pageConnexion').classList.add('hidden');
+  var pageConn = document.getElementById('pageConnexion');
+  if(pageConn) pageConn.classList.add('hidden');
   document.getElementById('pageApp').classList.remove('hidden');
   document.getElementById('quiConnecte').textContent = noms[v] + ' (' + rolesNom[v] + ')';
   document.getElementById('vuPar').textContent = noms[v];
@@ -386,7 +480,8 @@ document.getElementById('btnContinuer').addEventListener('click', function(){
 
 document.getElementById('btnDeconnexion').addEventListener('click', function(){
   document.getElementById('pageApp').classList.add('hidden');
-  document.getElementById('pageConnexion').classList.remove('hidden');
+  var pageConn = document.getElementById('pageConnexion');
+  if(pageConn) pageConn.classList.remove('hidden');
   document.getElementById('qui').value = '';
   document.getElementById('codeAcces').value = '';
 });
@@ -457,10 +552,10 @@ document.getElementById('btnNouvelleClasse').addEventListener('click', function(
   if(!nc){ alert('Écrivez le nom de la classe !'); return; }
   var nomFinal = ajouterClasseManuelle(nc, true);
   document.getElementById('nouvelleClasse').value = '';
+  save(nomFinal);
   afficher();
   alert('Classe "' + nomFinal + '" enregistrée !');
 });
-
 var profs = JSON.parse(localStorage.getItem('hounde_profs') || '{"Maths":"M. Kaboré","Français":"Mme Sawadogo","Anglais":"M. Ouédraogo"}');
 function majProfs(){
   document.getElementById('listeProfs').innerHTML = Object.keys(profs).map(function(m){
@@ -497,7 +592,9 @@ document.getElementById('btnSauverSeuils').addEventListener('click', function(){
   localStorage.setItem('hounde_seuils', JSON.stringify(seuils));
   afficher();
   alert('Seuils enregistrés !');
-});function calculerHeures(e){
+});
+
+function calculerHeures(e){
   var h = 0;
   if(!e.absences) return 0;
   e.absences.forEach(function(a){
@@ -511,7 +608,11 @@ document.getElementById('btnSauverSeuils').addEventListener('click', function(){
 }
 
 function recalculerCompteursEleve(e){
-  if(!e.absences || e.absences.length === 0) return;
+  if(!e.absences || e.absences.length === 0){
+    e.just = 0;
+    e.nonjust = 0;
+    return;
+  }
   var j = 0, nj = 0;
   e.absences.forEach(function(a){
     var poids = a.nbHeures || (a.heure && a.heure.indexOf('+') !== -1 ? a.heure.split('+').length : 1);
@@ -583,9 +684,8 @@ function parserListe(texte){
     res.push(item);
   });
   return res;
-}
-
-function majApercuColle(){
+  }
+  function majApercuColle(){
   var liste = parserListe(document.getElementById('texteListeComplete').value);
   document.getElementById('compteurColle').textContent = liste.length + ' élève(s) détecté(s) - Prêt à enregistrer';
   document.getElementById('apercuColle').innerHTML = liste.length ? liste.map(function(e, i){
@@ -627,7 +727,10 @@ document.getElementById('btnAjoutEleve').addEventListener('click', function(){
   document.getElementById('eNom').value=''; document.getElementById('eParent').value='';
   document.getElementById('eTel').value=''; document.getElementById('eMatricule').value='';
   document.getElementById('ePhoto').value=''; photoTemp='';
-  save(); afficher(); alert('Élève ajouté dans ' + classeEleve + ' : ' + nom);
+  save(classeEleve);
+  afficher();
+  logActiviteEquipe(classeEleve, nom, 'Nouvel élève ajouté dans la liste');
+  alert('Élève ajouté dans ' + classeEleve + ' : ' + nom);
 });
 
 document.getElementById('texteListeComplete').addEventListener('input', majApercuColle);
@@ -658,22 +761,18 @@ document.getElementById('btnEnregistrerListeComplete').addEventListener('click',
     ajoutes++;
   });
 
-  save();
-    if (typeof window.synchroniserClasseFirestore === "function") {
-    var elevesListeClasse = eleves.filter(function(el){ return el.classe === classeChoisie; });
-    window.synchroniserClasseFirestore(anneeActuelle, classeChoisie, elevesListeClasse)
-      .catch(function(err){ console.warn("Sync liste classe:", err); });
-    }
-  
+  save(classeChoisie);
   document.getElementById('filtreClasse').value = classeChoisie;
   afficher();
+  if(ajoutes > 0){
+    logActiviteEquipe(classeChoisie, ajoutes + ' élève(s)', 'Import liste classe (' + ajoutes + ' ajouté(s))');
+  }
   document.getElementById('texteListeComplete').value = '';
   document.getElementById('apercuColle').innerHTML = '<tr><td colspan="4"><i>Liste enregistrée uniquement dans ' + classeChoisie + ' !</i></td></tr>';
   document.getElementById('compteurColle').textContent = '0 élève détecté';
   document.getElementById('resultatListeComplete').textContent = ajoutes + ' élève(s) enregistré(s) dans ' + classeChoisie + (ignores ? ' ('+ignores+' doublon(s) ignoré(s) dans cette classe)' : '') + '.';
   alert(ajoutes + ' élève(s) enregistré(s) dans ' + classeChoisie + ' uniquement !');
 });
-
 function chargerInfosClasses(){
   return JSON.parse(localStorage.getItem('hounde_infos_classes_' + anneeActuelle) || '{}');
 }
@@ -814,7 +913,9 @@ function majDossiersClasses(filtreActif){
   });
 
   majDossierClasseDetail(filtreActif);
-  }document.getElementById('btnExportCSV').addEventListener('click', function(){
+}
+
+document.getElementById('btnExportCSV').addEventListener('click', function(){
   var filtre = document.getElementById('filtreClasse').value;
   var pts = parseInt(document.getElementById('valeurPoint').value || 2);
   var liste = eleves.filter(function(e){
@@ -839,8 +940,7 @@ function majDossiersClasses(filtreActif){
   a.download = 'Bilan_Absences_Hounde_' + anneeActuelle + '_' + filtre.replace(/\s+/g,'_') + '.csv';
   a.click();
 });
-
-document.getElementById('btnExportBackup').addEventListener('click', function(){
+ document.getElementById('btnExportBackup').addEventListener('click', function(){
   var backup = {};
   for(var i=0; i<localStorage.length; i++){
     var k = localStorage.key(i);
@@ -1001,8 +1101,10 @@ function afficher(){
     inp.addEventListener('change', function(e){
       var f = e.target.files[0]; if(!f) return;
       compresserImage(f, 220, function(dataUrl){
-        eleves[parseInt(inp.getAttribute('data-photo'))].photo = dataUrl;
-        save(); afficher();
+        var idxP = parseInt(inp.getAttribute('data-photo'));
+        eleves[idxP].photo = dataUrl;
+        save(eleves[idxP].classe);
+        afficher();
       });
     });
   });
@@ -1013,10 +1115,12 @@ function afficher(){
       var val = cell.textContent.trim();
       if(!val) val = '-';
       eleves[idx][champ] = val;
-      save();
+      save(eleves[idx].classe);
       if(champ === 'nom') afficher();
     });
-  });  var exp = eleves.filter(function(e){return e.statut==='expulse' && (filtre==='Toutes' || e.classe===filtre);});
+  });
+
+  var exp = eleves.filter(function(e){return e.statut==='expulse' && (filtre==='Toutes' || e.classe===filtre);});
   document.getElementById('listeExpulses').innerHTML = exp.length ? exp.map(function(e){
     return '<p>'+e.nom+' - '+e.classe+' <button type="button" class="btn btn-gray" style="width:auto;padding:6px 10px" data-retour="'+eleves.indexOf(e)+'">Remettre</button></p>';
   }).join('') : '<i>Aucun expulsé</i>';
@@ -1027,7 +1131,13 @@ function afficher(){
   }).join('') : '<i>Aucun abandon</i>';
 
   document.querySelectorAll('[data-retour]').forEach(function(b){
-    b.addEventListener('click', function(){ eleves[parseInt(b.getAttribute('data-retour'))].statut = 'actif'; save(); afficher(); });
+    b.addEventListener('click', function(){
+      var idxR = parseInt(b.getAttribute('data-retour'));
+      eleves[idxR].statut = 'actif';
+      save(eleves[idxR].classe);
+      afficher();
+      logActiviteEquipe(eleves[idxR].classe, eleves[idxR].nom, 'Remis en classe (actif)');
+    });
   });
 
   var pts = parseInt(document.getElementById('valeurPoint').value || 2);
@@ -1076,9 +1186,8 @@ function afficher(){
     else if(e.just >= seuils.avert) txt = 'AVERTIR ÉLÈVE : ' + e.just + 'h Justifiées.';
     return '<p style="background:#fef2f2;border:1px solid #dc2626;padding:10px;border-radius:12px"><b>'+e.nom+'</b> ('+e.classe+') - '+txt+' Parent : '+e.tel+'</p>';
   }).join('') : '<p>Aucune alerte pour le moment.</p>';
-}
-
-function ouvrirFiche(idx){
+  }
+  function ouvrirFiche(idx){
   ficheIndex = idx; var e = eleves[idx];
   document.getElementById('ficheDate').value = new Date().toISOString().slice(0,10);
   document.getElementById('ficheMotifDetail').value = '';
@@ -1093,6 +1202,7 @@ function ouvrirFiche(idx){
 
 function majAbsencesFiche(){
   var e = eleves[ficheIndex];
+  if(!e) return;
   document.getElementById('ficheAbsences').innerHTML = '<p><b>Bilan :</b> '+e.just+'h Justifiées / '+e.nonjust+'h Non Justifiées / Total : <b>'+calculerHeures(e)+'h</b></p>'
     + (e.absences.map(function(a, ai){
       var motifTxt = (a.motif||'Sans motif') + (a.detail ? ' ('+a.detail+')' : '');
@@ -1108,21 +1218,18 @@ function majAbsencesFiche(){
   document.querySelectorAll('[data-justifier]').forEach(function(b){
     b.addEventListener('click', function(){
       var ee = eleves[ficheIndex];
-      ee.absences[parseInt(b.getAttribute('data-justifier'))].type = 'just';
+      var ai = parseInt(b.getAttribute('data-justifier'));
+      var absItem = ee.absences[ai];
+      absItem.type = 'just';
       recalculerCompteursEleve(ee);
-      save(); majAbsencesFiche(); afficher();
-        if (typeof window.enregistrerActivite === "function") {
-    var auteurActuel = (typeof noms !== "undefined" && role && noms[role]) ? noms[role] : "Membre équipe";
-    var roleActuel = (typeof rolesNom !== "undefined" && role && rolesNom[role]) ? rolesNom[role] : (role || "équipe");
-    window.enregistrerActivite(
-      auteurActuel,
-      roleActuel,
-      e.classe || "-",
-      e.nom || "-",
-      mat + " (" + heureFinale + ", " + (type === "just" ? "Justifiée" : "Non Justifiée") + ")"
-    ).catch(function(err){ console.warn("Sync activite:", err); });
-        }
-      
+      save(ee.classe);
+      majAbsencesFiche();
+      afficher();
+      logActiviteEquipe(
+        ee.classe || '-',
+        ee.nom || '-',
+        'Absence justifiée : ' + (absItem.matiere || '-') + ' (' + (absItem.heure || '-') + ')'
+      );
     });
   });
 
@@ -1130,9 +1237,18 @@ function majAbsencesFiche(){
     b.addEventListener('click', function(){
       if(!confirm('Supprimer cette ligne d\'absence ?')) return;
       var ee = eleves[ficheIndex];
-      ee.absences.splice(parseInt(b.getAttribute('data-supabs')), 1);
+      var ai = parseInt(b.getAttribute('data-supabs'));
+      var absSup = ee.absences[ai];
+      ee.absences.splice(ai, 1);
       recalculerCompteursEleve(ee);
-      save(); majAbsencesFiche(); afficher();
+      save(ee.classe);
+      majAbsencesFiche();
+      afficher();
+      logActiviteEquipe(
+        ee.classe || '-',
+        ee.nom || '-',
+        'Absence supprimée : ' + ((absSup && absSup.matiere) || '-') + ' (' + ((absSup && absSup.heure) || '-') + ')'
+      );
     });
   });
 }
@@ -1171,7 +1287,15 @@ document.getElementById('btnAjoutAbsence').addEventListener('click', function(){
   });
 
   recalculerCompteursEleve(e);
-  save(); majAbsencesFiche(); afficher();
+  save(e.classe);
+  majAbsencesFiche();
+  afficher();
+  logActiviteEquipe(
+    e.classe || '-',
+    e.nom || '-',
+    mat + ' (' + heureFinale + ', ' + (type === 'just' ? 'Justifiée' : 'Non Justifiée') + ')'
+  );
+
   document.getElementById('ficheMotifDetail').value = '';
   document.querySelectorAll('#ficheHoraires input:checked').forEach(function(c){ c.checked = false; });
   setTimeout(function(){
@@ -1180,9 +1304,37 @@ document.getElementById('btnAjoutAbsence').addEventListener('click', function(){
   }, 600);
 });
 
-document.getElementById('btnExpulser').addEventListener('click', function(){ eleves[ficheIndex].statut='expulse'; save(); afficher(); document.getElementById('modalFiche').classList.add('hidden'); });
-document.getElementById('btnAbandon').addEventListener('click', function(){ eleves[ficheIndex].statut='abandon'; save(); afficher(); document.getElementById('modalFiche').classList.add('hidden'); });
-document.getElementById('btnSupprimerEleve').addEventListener('click', function(){ if(confirm('Supprimer définitivement '+eleves[ficheIndex].nom+' ?')){ eleves.splice(ficheIndex,1); save(); afficher(); document.getElementById('modalFiche').classList.add('hidden'); } });
+document.getElementById('btnExpulser').addEventListener('click', function(){
+  var e = eleves[ficheIndex];
+  e.statut = 'expulse';
+  save(e.classe);
+  afficher();
+  logActiviteEquipe(e.classe || '-', e.nom || '-', 'Élève marqué EXPULSÉ');
+  document.getElementById('modalFiche').classList.add('hidden');
+});
+
+document.getElementById('btnAbandon').addEventListener('click', function(){
+  var e = eleves[ficheIndex];
+  e.statut = 'abandon';
+  save(e.classe);
+  afficher();
+  logActiviteEquipe(e.classe || '-', e.nom || '-', 'Élève marqué ABANDON');
+  document.getElementById('modalFiche').classList.add('hidden');
+});
+
+document.getElementById('btnSupprimerEleve').addEventListener('click', function(){
+  var e = eleves[ficheIndex];
+  if(confirm('Supprimer définitivement '+e.nom+' ?')){
+    var clNom = e.classe;
+    var nomSup = e.nom;
+    eleves.splice(ficheIndex,1);
+    save(clNom);
+    afficher();
+    logActiviteEquipe(clNom || '-', nomSup || '-', 'Fiche élève supprimée');
+    document.getElementById('modalFiche').classList.add('hidden');
+  }
+});
+
 document.getElementById('btnFermerFiche').addEventListener('click', function(){ document.getElementById('modalFiche').classList.add('hidden'); });
 document.getElementById('recherche').addEventListener('input', afficher);
 document.getElementById('filtreClasse').addEventListener('change', afficher);
@@ -1190,7 +1342,9 @@ document.getElementById('btnCalculer').addEventListener('click', afficher);
 document.getElementById('valeurPoint').addEventListener('input', afficher);
 document.getElementById('btnImprimer').addEventListener('click', function(){ window.print(); });
 
-majProfs(); afficher();
+majProfs();
+afficher();
+
 window.afficherActivitesUI = function(liste) {
   var zone = document.getElementById("journalActivitesFirestore");
   if (!zone) return;
@@ -1205,12 +1359,27 @@ window.afficherActivitesUI = function(liste) {
       + "<br><span style='color:#475569'>" + (item.motif || "") + "</span></p>";
   }).join("");
 };
-  
+
+if(typeof window.demarrerEcouteFirestore === 'function'){
+  window.demarrerEcouteFirestore();
+}
+
 });
 </script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-  import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+  import {
+    getFirestore,
+    collection,
+    doc,
+    setDoc,
+    addDoc,
+    getDocs,
+    onSnapshot,
+    query,
+    orderBy,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyCRYYK9BfP7cDKXJQRegyd1qR4amnhLUeo",
@@ -1226,22 +1395,35 @@ window.afficherActivitesUI = function(liste) {
   const db = getFirestore(app);
   window.db = db;
   console.log("Firestore connecté :", db.app.name);
-    </script>
-  <script type="module">
-  import { collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-  async function chargerClassesTest() {
-    if (!window.db) return;
-    const snap = await getDocs(collection(window.db, "classe"));
-    snap.forEach((doc) => {
-      console.log("Classe trouvée :", doc.id, doc.data());
-    });
+  function normaliserIdClasse(nomClasse) {
+    return (nomClasse || "classe")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9_-]/g, "")
+      .toLowerCase() || "classe";
   }
 
-  chargerClassesTest();
-  </script>
-  <script type="module">
-  import { collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+  window.synchroniserClasseFirestore = async function(annee, nomClasse, elevesClasse) {
+    if (!window.db || !nomClasse) return;
+    const docId = normaliserIdClasse(nomClasse);
+    await setDoc(doc(window.db, "classe", docId), {
+      annee: annee || "2026-2027",
+      nomClasse: nomClasse,
+      eleves: elevesClasse || [],
+      misAJourLe: serverTimestamp()
+    }, { merge: true });
+  };
+
+  window.chargerToutesClassesFirestore = async function() {
+    if (!window.db) return [];
+    const snap = await getDocs(collection(window.db, "classe"));
+    const resultats = [];
+    snap.forEach((d) => {
+      resultats.push({ id: d.id, ...d.data() });
+    });
+    return resultats;
+  };
 
   window.enregistrerActivite = async function(auteur, role, classe, eleve, motif) {
     if (!window.db) return;
@@ -1255,60 +1437,41 @@ window.afficherActivitesUI = function(liste) {
     });
   };
 
-  function ecouterActivitesEnDirect() {
+  let unsubscribeActivites = null;
+  let unsubscribeClasses = null;
+
+  window.demarrerEcouteFirestore = function() {
     if (!window.db) return;
-    const q = query(collection(window.db, "activites"), orderBy("date", "desc"));
-    onSnapshot(q, (snap) => {
-      const liste = [];
-      snap.forEach((doc) => liste.push({ id: doc.id, ...doc.data() }));
-      console.log("Mise à jour en direct :", liste);
-      if (typeof window.afficherActivitesUI === "function") {
-        window.afficherActivitesUI(liste);
-      }
-    });
-  }
 
-  ecouterActivitesEnDirect();
-  </script>
-  <script type="module">
-  import { doc, setDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    if (!unsubscribeActivites) {
+      const qAct = query(collection(window.db, "activites"), orderBy("date", "desc"));
+      unsubscribeActivites = onSnapshot(qAct, (snap) => {
+        const liste = [];
+        snap.forEach((d) => liste.push({ id: d.id, ...d.data() }));
+        if (typeof window.afficherActivitesUI === "function") {
+          window.afficherActivitesUI(liste);
+        }
+      }, (err) => {
+        console.warn("Écoute activités Firestore :", err);
+      });
+    }
 
-  function normaliserIdClasse(nomClasse) {
-    return (nomClasse || "classe")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-zA-Z0-9_-]/g, "")
-      .toLowerCase() || "classe";
-  }
-
-  window.synchroniserClasseFirestore = async function(annee, nomClasse, elevesClasse) {
-    if (!window.db || !nomClasse) return;
-    var docId = normaliserIdClasse(nomClasse);
-    await setDoc(doc(window.db, "classe", docId), {
-      annee: annee || "2026-2027",
-      nomClasse: nomClasse,
-      eleves: elevesClasse || [],
-      misAJourLe: serverTimestamp()
-    }, { merge: true });
+    if (!unsubscribeClasses) {
+      unsubscribeClasses = onSnapshot(collection(window.db, "classe"), (snap) => {
+        const docsClasses = [];
+        snap.forEach((d) => docsClasses.push({ id: d.id, ...d.data() }));
+        if (typeof window.recevoirClassesFirestore === "function") {
+          window.recevoirClassesFirestore(docsClasses);
+        }
+      }, (err) => {
+        console.warn("Écoute classes Firestore :", err);
+      });
+    }
   };
 
-  window.chargerToutesClassesFirestore = async function() {
-    if (!window.db) return [];
-    var snap = await getDocs(collection(window.db, "classe"));
-    var resultats = [];
-    snap.forEach(function(d) {
-      resultats.push({ id: d.id, ...d.data() });
-    });
-    return resultats;
-  };
-  </script>
-  
+  window.demarrerEcouteClassesFirestore = window.demarrerEcouteFirestore;
+  window.demarrerEcouteFirestore();
+</script>
+
 </body>
 </html>
-
-  
-  
-  
-  
-                                         
-  
