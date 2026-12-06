@@ -20,8 +20,7 @@ header h1{margin:10px 0 0;font-size:27px;letter-spacing:1px;text-shadow:0 2px 6p
 .btn-orange{background:linear-gradient(135deg,#1e3a8a,#334155);color:#fff}
 .btn-green{background:linear-gradient(135deg,#0f5132,#15803d);color:#fff}
 .btn-red{background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff}
-.btn-gray{background:#e2e8f0;color:#081f44}
-input,select,textarea{width:100%;padding:12px;margin:5px 0;border:2px solid #94a3b8;border-radius:12px;background:#f8fafc;font-size:15px;color:#0f172a}
+.btn-gray{background:#e2e8f0;color:#081f44}input,select,textarea{width:100%;padding:12px;margin:5px 0;border:2px solid #94a3b8;border-radius:12px;background:#f8fafc;font-size:15px;color:#0f172a}
 input:focus,select:focus,textarea:focus{border-color:#1d4ed8;outline:none;box-shadow:0 0 0 3px rgba(29,78,216,.16)}
 .flex{display:flex;gap:8px;flex-wrap:wrap}.flex>*{flex:1;min-width:120px}
 .hidden{display:none!important}
@@ -43,6 +42,13 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #1d4ed8}
 .dossier-btn.actif .dossier-count{background:#d4a017;color:#061633}
 .dossier-contenu{background:#f8fafc;border:2px solid #64748b;border-radius:16px;padding:14px;margin-bottom:14px}
 .sous-bloc-classe{background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:12px;margin-top:10px}
+.fenetre-boite>summary{list-style:none;cursor:pointer;background:linear-gradient(135deg,#081f44,#163e82);color:#fff;padding:12px 15px;border-radius:14px;font-weight:800;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.fenetre-boite.rose>summary{background:linear-gradient(135deg,#991b1b,#dc2626)}
+.fenetre-boite.or>summary{background:linear-gradient(135deg,#b47b0c,#e2b124);color:#0f172a}
+.fenetre-boite>summary::-webkit-details-marker{display:none}
+.fenetre-boite>summary::after{content:"OUVRIR +";font-size:12px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.18)}
+.fenetre-boite[open]>summary::after{content:"FERMER -"}
+.fenetre-corps{padding-top:12px}
 .watermark{position:fixed;bottom:8px;right:8px;background:#fff;padding:6px 10px;border-radius:20px;border:1px solid #d4a017;font-size:11px;font-weight:700;color:#081f44;z-index:999}
 .modal{position:fixed;inset:0;background:rgba(6,22,51,.65);display:flex;align-items:center;justify-content:center;z-index:1000;padding:14px}
 .modal>div{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:540px;max-height:90vh;overflow:auto}
@@ -86,9 +92,7 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #1d4ed8}
 <button type="button" class="btn btn-green" id="btnContinuer" style="padding:16px;font-size:18px">CONTINUER</button>
 <p style="font-size:12px;text-align:center;color:#475569">Codes secrets : seul le Conseiller connaît les codes. Ne partagez jamais votre code.</p>
 <p id="msgErreur" style="color:#991b1b;text-align:center;font-weight:bold;display:none">Choisissez d'abord C, 1 ou 2 et tapez votre code !</p>
-</div>
-
-<div id="pageApp" class="hidden"><div class="card no-print"><h3>Équipe Éducative</h3><div class="flex">
+</div><div id="pageApp" class="hidden"><div class="card no-print"><h3>Équipe Éducative</h3><div class="flex">
 <div class="profil"><img id="photoC" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23081f44'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold' font-size='22'%3EC%3C/text%3E%3C/svg%3E"><br><b>CONSEILLER</b><br><span id="nomC">M. Kaboré</span><br><label style="font-size:13px;color:#1d4ed8;cursor:pointer">Changer photo<input type="file" id="fileC" accept="image/*" hidden></label></div>
 <div class="profil"><img id="photo1" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23b47b0c'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold' font-size='22'%3EE1%3C/text%3E%3C/svg%3E"><br><b>ÉDUCATEUR 1</b><br><span id="nom1">M. Ouédraogo</span><br><label style="font-size:13px;color:#1d4ed8;cursor:pointer">Changer photo<input type="file" id="file1" accept="image/*" hidden></label></div>
 <div class="profil"><img id="photo2" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%231e3a8a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold' font-size='22'%3EE2%3C/text%3E%3C/svg%3E"><br><b>ÉDUCATEUR 2</b><br><span id="nom2">Mme Sawadogo</span><br><label style="font-size:13px;color:#1d4ed8;cursor:pointer">Changer photo<input type="file" id="file2" accept="image/*" hidden></label></div>
@@ -102,7 +106,7 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #1d4ed8}
 <div class="card no-print"><h3>VERROUILLAGE ANNÉE + Recherche</h3><p>Année active : <b id="anneeActive">2026-2027</b> - Vu par <span id="vuPar">M. Kaboré</span> - <span id="dateJour"></span></p><input type="text" id="recherche" placeholder="Tapez 2-3 lettres (nom ou matricule) et l'élève apparaît..."><select id="filtreClasse"></select></div>
 
 <div class="card no-print"><h3>AJOUTER ÉLÈVE</h3><div class="flex"><input type="text" id="nouvelleClasse" placeholder="Écrivez le nom exact de la classe (Ex : 2nde C, Tle D1)"><button type="button" class="btn btn-gray" id="btnNouvelleClasse" style="max-width:140px">+ CLASSE</button></div><input type="text" id="eNom" placeholder="Nom et prénom - Ex : TRAORÉ Mariam"><div class="flex"><input type="text" id="eMatricule" placeholder="N° Matricule : Ex : 2026-001"><select id="eSexe"><option value="M">Garçon - M</option><option value="F">Fille - F</option></select></div><input type="text" id="eParent" placeholder="Nom du Parent : Ex : TRAORÉ"><input type="text" id="eTel" placeholder="Numéro du Parent : Ex : 75756672"><select id="eClasse"></select><label><input type="checkbox" id="eChef" style="width:auto"> Chef de classe (max 2)</label><br><label>Photo élève - Visage clair (compressée automatiquement) <input type="file" id="ePhoto" accept="image/*"></label><button type="button" class="btn btn-green" id="btnAjoutEleve">AJOUTER ÉLÈVE</button></div>
-<div class="card card-jaune no-print"><h3>ENREGISTRER TOUTE LA LISTE D'UNE CLASSE - SUPER RAPIDE - EXCEL / WPS</h3><p style="font-size:13px">Choisissez la classe puis copiez depuis Excel / WPS et collez en bloc dans la grille vierge ci-dessous. <b>N° Ordre, Matricule, Nom et Prénom, Sexe</b> se rangent tout seuls automatiquement dans la classe choisie uniquement.<br><b>3 façons :</b><br>1) Juste les noms : <i>DIALLO Moussa</i><br>2) Excel : <i>1 &nbsp; 2026-001 &nbsp; DIALLO Moussa &nbsp; M</i><br>3) Avec | : <i>DIALLO Moussa | 2026-001 | M | DIALLO | 70123456</i></p><label>Classe de cette liste (ne se mélange jamais aux autres classes) :</label><select id="classeListeComplete"></select><div class="excel-grille-box"><div class="excel-grille-header"><div>N° Ordre</div><div>Matricule</div><div>Nom et Prénom</div><div>Sexe</div></div><textarea id="texteListeComplete" rows="8" placeholder="Collez ici en bloc la liste d'une seule classe (ex: DIALLO Moussa    2026-001    M) ou cliquez sur 'GRILLE VIERGE EXCEL'..." style="margin-top:6px;font-family:'Consolas','Courier New',monospace"></textarea></div><div class="flex"><button type="button" class="btn btn-gray" id="btnGrilleVierge">GRILLE VIERGE EXCEL (30 LIGNES)</button><button type="button" class="btn btn-gray" id="btnEffacerColle">EFFACER</button></div><p style="font-size:12px">Aperçu automatique : <b id="compteurColle">0 élève détecté</b></p><div style="overflow:auto;max-height:220px"><table><thead><tr><th>N° Ordre</th><th>Matricule</th><th>Nom et Prénom</th><th>Sexe</th></tr></thead><tbody id="apercuColle"><tr><td colspan="4"><i>Collez la liste d'une classe, l'aperçu rangé apparaît ici tout seul</i></td></tr></tbody></table></div><button type="button" class="btn btn-green" id="btnEnregistrerListeComplete">ENREGISTRER TOUTE LA LISTE DANS LA CLASSE - 1 CLIC</button><p id="resultatListeComplete" style="font-size:13px;font-weight:bold"></p></div>
+  <div class="card card-jaune no-print"><h3>ENREGISTRER TOUTE LA LISTE D'UNE CLASSE - SUPER RAPIDE - EXCEL / WPS</h3><p style="font-size:13px">Choisissez la classe puis copiez depuis Excel / WPS et collez en bloc dans la grille vierge ci-dessous. <b>N° Ordre, Matricule, Nom et Prénom, Sexe</b> se rangent tout seuls automatiquement dans la classe choisie uniquement.<br><b>3 façons :</b><br>1) Juste les noms : <i>DIALLO Moussa</i><br>2) Excel : <i>1 &nbsp; 2026-001 &nbsp; DIALLO Moussa &nbsp; M</i><br>3) Avec | : <i>DIALLO Moussa | 2026-001 | M | DIALLO | 70123456</i></p><label>Classe de cette liste (ne se mélange jamais aux autres classes) :</label><select id="classeListeComplete"></select><div class="excel-grille-box"><div class="excel-grille-header"><div>N° Ordre</div><div>Matricule</div><div>Nom et Prénom</div><div>Sexe</div></div><textarea id="texteListeComplete" rows="8" placeholder="Collez ici en bloc la liste d'une seule classe (ex: DIALLO Moussa    2026-001    M) ou cliquez sur 'GRILLE VIERGE EXCEL'..." style="margin-top:6px;font-family:'Consolas','Courier New',monospace"></textarea></div><div class="flex"><button type="button" class="btn btn-gray" id="btnGrilleVierge">GRILLE VIERGE EXCEL (30 LIGNES)</button><button type="button" class="btn btn-gray" id="btnEffacerColle">EFFACER</button></div><p style="font-size:12px">Aperçu automatique : <b id="compteurColle">0 élève détecté</b></p><div style="overflow:auto;max-height:220px"><table><thead><tr><th>N° Ordre</th><th>Matricule</th><th>Nom et Prénom</th><th>Sexe</th></tr></thead><tbody id="apercuColle"><tr><td colspan="4"><i>Collez la liste d'une classe, l'aperçu rangé apparaît ici tout seul</i></td></tr></tbody></table></div><button type="button" class="btn btn-green" id="btnEnregistrerListeComplete">ENREGISTRER TOUTE LA LISTE DANS LA CLASSE - 1 CLIC</button><p id="resultatListeComplete" style="font-size:13px;font-weight:bold"></p></div>
 
 <div class="card no-print">
 <h3>DOSSIER &amp; LISTE DE CLASSE - <span id="titreClasse">4ème</span> (<span id="nbEleves">0 élève</span>) <span style="background:#081f44;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px">A - Z AUTOMATIQUE</span></h3>
@@ -153,26 +157,53 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #1d4ed8}
 <div style="overflow:auto"><table><thead><tr><th>N° Ordre</th><th>Photo</th><th>Nom et Prénom</th><th>Matricule</th><th>Sexe</th><th>Parent</th><th>Numéro Parent</th><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Heures Absentées</th><th>Action</th></tr></thead><tbody id="tbodyListeExcel"></tbody></table></div>
 </div>
 
-<div class="card card-rose no-print"><h3>ÉLÈVES EXPULSÉS</h3><div id="listeExpulses"><i>Aucun expulsé</i></div></div>
-<div class="card card-orange no-print"><h3>ÉLÈVES EN ABANDON</h3><p style="font-size:13px;color:#081f44">Les élèves qui ont quitté le lycée. On garde leur fiche, on ne les efface pas.</p><div id="listeAbandon"><i>Aucun abandon</i></div></div>
+<div class="card card-rose no-print">
+<details class="fenetre-boite rose">
+  <summary>ÉLÈVES EXPULSÉS</summary>
+  <div class="fenetre-corps"><div id="listeExpulses"><i>Aucun expulsé</i></div></div>
+</details>
+</div>
 
-<div class="card" id="zoneBilan">
-<h3>BILAN TRIMESTRIEL - POINTS À RETIRER (<span id="titreBilanClasse">Toutes classes</span>)</h3>
-<p class="no-print">Règle : 1 heure/absence Non Justifiée = <input type="number" id="valeurPoint" value="2" style="width:80px;display:inline-block"> points <button type="button" class="btn btn-gray" id="btnCalculer" style="width:auto;display:inline-block">Calculer</button></p>
-<div style="overflow:auto"><table><thead><tr><th>N° Ordre</th><th class="no-print">Photo</th><th>Matricule</th><th>Nom et Prénom</th><th>Sexe</th><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Heures Absentées</th><th>Motif principal</th><th>Dernier Prof / Matière</th><th>Points à retirer</th><th>Décision</th></tr></thead><tbody id="tbodyBilan"></tbody></table></div>
-<div class="flex no-print" style="margin-top:10px">
-<button type="button" class="btn btn-blue" id="btnImprimer">IMPRIMER BILAN TRIMESTRIEL + LOGO HOUNDÉ</button>
-<button type="button" class="btn btn-green" id="btnExportCSV">EXPORTER VERS EXCEL (.CSV)</button>
+<div class="card card-orange no-print">
+<details class="fenetre-boite or">
+  <summary>ÉLÈVES EN ABANDON</summary>
+  <div class="fenetre-corps">
+    <p style="font-size:13px;color:#081f44">Les élèves qui ont quitté le lycée. On garde leur fiche, on ne les efface pas.</p>
+    <div id="listeAbandon"><i>Aucun abandon</i></div>
+  </div>
+</details>
+  </div><div class="card" id="zoneBilan">
+<details class="fenetre-boite" open>
+  <summary>BILAN TRIMESTRIEL - POINTS À RETIRER (<span id="titreBilanClasse">Toutes classes</span>)</summary>
+  <div class="fenetre-corps">
+    <p class="no-print">Règle : 1 heure/absence Non Justifiée = <input type="number" id="valeurPoint" value="2" style="width:80px;display:inline-block"> points <button type="button" class="btn btn-gray" id="btnCalculer" style="width:auto;display:inline-block">Calculer</button></p>
+    <div style="overflow:auto"><table><thead><tr><th>N° Ordre</th><th class="no-print">Photo</th><th>Matricule</th><th>Nom et Prénom</th><th>Sexe</th><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Heures Absentées</th><th>Motif principal</th><th>Dernier Prof / Matière</th><th>Points à retirer</th><th>Décision</th></tr></thead><tbody id="tbodyBilan"></tbody></table></div>
+    <div class="flex no-print" style="margin-top:10px">
+      <button type="button" class="btn btn-blue" id="btnImprimer">IMPRIMER BILAN TRIMESTRIEL + LOGO HOUNDÉ</button>
+      <button type="button" class="btn btn-green" id="btnExportCSV">EXPORTER VERS EXCEL (.CSV)</button>
+    </div>
+  </div>
+</details>
 </div>
-</div>
+
 <div class="card no-print">
-  <h3>ACTIVITÉS EN DIRECT - ÉQUIPE ÉDUCATIVE (FIRESTORE)</h3>
-  <p style="font-size:13px">Synchronisation en temps réel entre le Conseiller et les Éducateurs.</p>
-  <div id="journalActivitesFirestore"><p><i>En attente des activités en direct...</i></p></div>
+<details class="fenetre-boite">
+  <summary>ACTIVITÉS EN DIRECT - ÉQUIPE ÉDUCATIVE (FIRESTORE)</summary>
+  <div class="fenetre-corps">
+    <p style="font-size:13px">Synchronisation en temps réel entre le Conseiller et les Éducateurs.</p>
+    <div id="journalActivitesFirestore"><p><i>En attente des activités en direct...</i></p></div>
+  </div>
+</details>
 </div>
-  <div class="card no-print"><h3>CONVOCATIONS À ENVOYER AUX PARENTS</h3><p style="font-size:13px">D'après les seuils que le Conseiller et son équipe ont choisis. Cliquez sur ENVOYER pour préparer le message WhatsApp / SMS au parent.</p><div id="listeConvocations"><p>Aucune convocation pour le moment.</p></div></div>
 
-<div class="card no-print"><h3>ALERTE INTELLIGENTE DU CONSEILLER</h3><div id="alertes"><p>Aucune alerte pour le moment.</p></div></div>
+<div class="card no-print"><h3>CONVOCATIONS À ENVOYER AUX PARENTS</h3><p style="font-size:13px">D'après les seuils que le Conseiller et son équipe ont choisis. Cliquez sur ENVOYER pour préparer le message WhatsApp / SMS au parent.</p><div id="listeConvocations"><p>Aucune convocation pour le moment.</p></div></div>
+
+<div class="card no-print">
+<details class="fenetre-boite">
+  <summary>ALERTE INTELLIGENTE DU CONSEILLER</summary>
+  <div class="fenetre-corps"><div id="alertes"><p>Aucune alerte pour le moment.</p></div></div>
+</details>
+</div>
 
 <div class="card card-jaune no-print">
 <h3>SAUVEGARDE DE SÉCURITÉ &amp; TRANSFERT (TÉLÉPHONE / PC)</h3>
@@ -183,10 +214,27 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #1d4ed8}
 </div>
 </div>
 
-<div class="card no-print"><h3>ARCHIVE ANNÉE - VERROUILLÉE - SEUL LE CONSEILLER</h3><p style="font-size:13px">L'archive est protégée par le mot de passe du Conseiller + son empreinte digitale. Si vous faites une erreur, vous pouvez DÉSARCHIVER.</p><label>Mot de passe Archive Conseiller :</label><input type="password" id="codeArchive" placeholder="Mot de passe Archive"><div class="flex"><input type="password" id="nouveauCodeArchive" placeholder="Nouveau mot de passe Archive (Conseiller)"><button type="button" class="btn btn-gray" id="btnChangerCodeArchive" style="max-width:220px">MODIFIER CODE ARCHIVE</button></div><button type="button" class="btn btn-gold" id="btnCreerEmpreinte">ENREGISTRER MON EMPREINTE DIGITALE</button><p id="etatEmpreinte" style="font-size:12px;text-align:center">Empreinte : Non enregistrée</p><button type="button" class="btn btn-blue" id="btnDeverrouiller" style="display:block;background:linear-gradient(135deg,#081f44,#b47b0c);font-size:17px;padding:16px">DÉVERROUILLER L'ARCHIVE - LANCER</button><p style="font-size:12px;text-align:center">Après le code + l'empreinte, appuyez sur DÉVERROUILLER pour lancer.</p><button type="button" class="btn btn-blue" id="btnArchiver" style="display:none">ARCHIVER LE TRAVAIL DE CETTE ANNÉE - VERROUILLÉ</button><p id="txtArchive" style="font-size:12px;text-align:center;display:none">Seul le Conseiller peut archiver et désarchiver.</p><div id="listeArchives"></div><button type="button" class="btn btn-red" id="btnDeconnexion">Déconnexion</button></div>
+<div class="card no-print">
+<details class="fenetre-boite">
+  <summary>ARCHIVE ANNÉE - VERROUILLÉE - SEUL LE CONSEILLER</summary>
+  <div class="fenetre-corps">
+    <p style="font-size:13px">Verrouillage simple et rapide de l'année scolaire précédente par le Conseiller avec un <b>code unique</b>. Code unique actuel du Conseiller : <b id="codeArchiveActuelAffichage">LRH2026</b></p>
+    <label>Année scolaire à verrouiller (année précédente par défaut) :</label>
+    <select id="anneeArchiveCible"></select>
+    <label>Code unique du Conseiller (verrouillage rapide) :</label>
+    <input type="password" id="codeArchive" placeholder="Entrez le code unique du Conseiller (Ex : LRH2026)">
+    <div class="flex">
+      <input type="text" id="nouveauCodeArchive" placeholder="Nouveau code unique (optionnel)">
+      <button type="button" class="btn btn-gray" id="btnChangerCodeArchive" style="max-width:240px">ENREGISTRER CODE UNIQUE</button>
+    </div>
+    <button type="button" class="btn btn-blue" id="btnArchiver">VERROUILLER L'ANNÉE CHOISIE (CODE UNIQUE)</button>
+    <p id="txtArchive" style="font-size:12px;text-align:center">Seul le Conseiller peut verrouiller ou déverrouiller une année.</p>
+    <div id="listeArchives"></div>
+  </div>
+</details>
+<button type="button" class="btn btn-red" id="btnDeconnexion" style="margin-top:12px">Déconnexion</button>
 </div>
-
-<div id="modalFiche" class="modal hidden"><div>
+</div><div id="modalFiche" class="modal hidden"><div>
 <h3 id="ficheTitre">FICHE ÉLÈVE</h3>
 <div style="text-align:center"><img id="fichePhoto" src="" style="width:150px;height:150px;border-radius:20px;object-fit:cover;border:4px solid #d4a017;background:#cbd5e1"><br><b id="ficheNom"></b><br><span id="ficheInfos"></span><br><span id="ficheMatriculeSexe" style="font-size:13px;font-weight:bold"></span></div><hr>
 <label>Date de l'absence</label><input type="date" id="ficheDate">
@@ -218,8 +266,7 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid #1d4ed8}
 <div class="flex"><button type="button" class="btn btn-red" id="btnExpulser">EXPULSER</button><button type="button" class="btn btn-orange" id="btnAbandon">ABANDON</button></div>
 <button type="button" class="btn btn-red" id="btnSupprimerEleve">Supprimer la fiche</button>
 <button type="button" class="btn btn-gray" id="btnFermerFiche">Fermer</button>
-</div></div>
-<script>
+</div></div><script>
 document.addEventListener('DOMContentLoaded', function(){
 
 document.addEventListener('contextmenu',function(e){if(e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA'&&!e.target.isContentEditable){e.preventDefault();return false;}});
@@ -254,22 +301,53 @@ function compresserImage(file, maxW, callback){
   reader.readAsDataURL(file);
 }
 
+var estApplicationDistante = false;
+var dernierClientTsRecu = 0;
+var timerSyncEtat = null;
+
 var anneeActuelle = localStorage.getItem('hounde_annee_active') || '2026-2027';
 var anneesPerso = JSON.parse(localStorage.getItem('hounde_annees_perso') || '[]');
 var anneeSelect = document.getElementById('anneeSelect');
+var anneeArchiveCible = document.getElementById('anneeArchiveCible');
+
+window.obtenirAnneeActive = function(){ return anneeActuelle; };
+
+function anneePrecedenteDe(an){
+  var m = (an || '').match(/^(\d{4})-(\d{4})$/);
+  if(m){
+    var d1 = parseInt(m[1], 10) - 1;
+    var d2 = parseInt(m[2], 10) - 1;
+    return d1 + '-' + d2;
+  }
+  return '2025-2026';
+}
 
 function remplirSelectAnnees(){
-  if(!anneeSelect) return;
-  anneeSelect.innerHTML = '';
   var listeAnnees = [];
   for(var a=2020; a<=2100; a++) listeAnnees.push(a+'-'+(a+1));
   anneesPerso.forEach(function(ap){ if(listeAnnees.indexOf(ap)===-1) listeAnnees.push(ap); });
-  listeAnnees.forEach(function(an){
-    var o = document.createElement('option');
-    o.value = an; o.textContent = an;
-    if(an === anneeActuelle) o.selected = true;
-    anneeSelect.appendChild(o);
-  });
+
+  if(anneeSelect){
+    anneeSelect.innerHTML = '';
+    listeAnnees.forEach(function(an){
+      var o = document.createElement('option');
+      o.value = an; o.textContent = an;
+      if(an === anneeActuelle) o.selected = true;
+      anneeSelect.appendChild(o);
+    });
+  }
+
+  if(anneeArchiveCible){
+    var prev = anneePrecedenteDe(anneeActuelle);
+    if(listeAnnees.indexOf(prev)===-1) listeAnnees.unshift(prev);
+    anneeArchiveCible.innerHTML = '';
+    listeAnnees.forEach(function(an){
+      var oa = document.createElement('option');
+      oa.value = an; oa.textContent = an + (an === prev ? ' (Année précédente)' : '');
+      if(an === prev) oa.selected = true;
+      anneeArchiveCible.appendChild(oa);
+    });
+  }
 }
 remplirSelectAnnees();
 
@@ -290,8 +368,67 @@ function chargerElevesAnnee(an){
 }
 
 var eleves = chargerElevesAnnee(anneeActuelle);
+  var role = '';
+var noms = JSON.parse(localStorage.getItem('hounde_noms') || '{"C":"M. Kaboré","1":"M. Ouédraogo","2":"Mme Sawadogo"}');
+var codes = JSON.parse(localStorage.getItem('hounde_codes') || '{"C":"C2026","1":"E12026","2":"E22026"}');
+var rolesNom = {'C':'conseiller','1':'éducateur 1','2':'éducateur 2'};
+
+var classesListe = JSON.parse(localStorage.getItem('hounde_classes_4_6') || '["4ème","6ème A"]');
+classesListe = classesListe.map(nettoyerNomClasse).filter(Boolean);
+if(classesListe.length === 0) classesListe = ["4ème","6ème A"];
+
+var profs = JSON.parse(localStorage.getItem('hounde_profs') || '{"Maths":"M. Kaboré","Français":"Mme Sawadogo","Anglais":"M. Ouédraogo"}');
+var seuils = JSON.parse(localStorage.getItem('hounde_seuils') || '{"avert":5,"tot":10}');
+
+function collecterArchivesLocales(){
+  var archs = {};
+  for(var i=0; i<localStorage.length; i++){
+    var k = localStorage.key(i);
+    if(k && k.indexOf('archive_') === 0){
+      archs[k] = localStorage.getItem(k);
+    }
+  }
+  return archs;
+}
+
+function construirePayloadEtatGlobal(){
+  return {
+    anneeActive: anneeActuelle,
+    anneesPerso: anneesPerso,
+    classesListe: classesListe,
+    profs: profs,
+    seuils: seuils,
+    noms: noms,
+    codes: codes,
+    codeArchiveUnique: localStorage.getItem('hounde_code_archive') || 'LRH2026',
+    infosClasses: JSON.parse(localStorage.getItem('hounde_infos_classes_' + anneeActuelle) || '{}'),
+    logo: localStorage.getItem('hounde_logo') || '',
+    photoC: localStorage.getItem('hounde_photo_C') || '',
+    photo1: localStorage.getItem('hounde_photo_1') || '',
+    photo2: localStorage.getItem('hounde_photo_2') || '',
+    archives: collecterArchivesLocales(),
+    valeurPoint: parseInt(document.getElementById('valeurPoint').value || 2)
+  };
+}
+
+function pousserEtatGlobalMaintenant(){
+  if(estApplicationDistante) return;
+  if(typeof window.synchroniserEtatGlobalFirestore !== 'function') return;
+  var payload = construirePayloadEtatGlobal();
+  window.synchroniserEtatGlobalFirestore(anneeActuelle, payload)
+    .catch(function(err){ console.warn('Sync etat global:', err); });
+}
+
+function planifierSyncEtatGlobal(){
+  if(estApplicationDistante) return;
+  if(timerSyncEtat) clearTimeout(timerSyncEtat);
+  timerSyncEtat = setTimeout(function(){
+    pousserEtatGlobalMaintenant();
+  }, 250);
+}
 
 function pousserToutesClassesFirestore(){
+  if(estApplicationDistante) return;
   if(typeof window.synchroniserClasseFirestore !== 'function') return;
   var classesAPousser = {};
   classesListe.forEach(function(c){ classesAPousser[c] = true; });
@@ -307,9 +444,10 @@ function pousserToutesClassesFirestore(){
 }
 
 function logActiviteEquipe(classeNom, eleveNom, detailAction){
+  if(estApplicationDistante) return;
   if(typeof window.enregistrerActivite !== 'function') return;
-  var auteurActuel = (typeof noms !== 'undefined' && role && noms[role]) ? noms[role] : 'M. Kaboré';
-  var roleActuel = (typeof rolesNom !== 'undefined' && role && rolesNom[role]) ? rolesNom[role] : (role || 'conseiller');
+  var auteurActuel = (role && noms[role]) ? noms[role] : 'M. Kaboré';
+  var roleActuel = (role && rolesNom[role]) ? rolesNom[role] : (role || 'conseiller');
   window.enregistrerActivite(
     auteurActuel,
     roleActuel,
@@ -319,12 +457,14 @@ function logActiviteEquipe(classeNom, eleveNom, detailAction){
   ).catch(function(err){ console.warn('Sync activite:', err); });
 }
 
-function save(classeCible){
+function save(classeCible, syncEtat){
   try {
     localStorage.setItem('hounde_eleves_' + anneeActuelle, JSON.stringify(eleves));
   } catch(err) {
     alert('Mémoire pleine ! Téléchargez une sauvegarde (.JSON) et archivez les anciennes années.');
   }
+  if(estApplicationDistante) return;
+
   if(classeCible && typeof window.synchroniserClasseFirestore === 'function'){
     var clClean = nettoyerNomClasse(classeCible);
     var listeCl = eleves.filter(function(el){ return nettoyerNomClasse(el.classe) === clClean; });
@@ -333,61 +473,156 @@ function save(classeCible){
   } else {
     pousserToutesClassesFirestore();
   }
-}
+
+  if(syncEtat !== false){
+    planifierSyncEtatGlobal();
+  }
+  }
+  window.recevoirEtatGlobalFirestore = function(dataDoc){
+  if(!dataDoc || !dataDoc.etat) return;
+  if(dataDoc.clientTs && dataDoc.clientTs <= dernierClientTsRecu) return;
+  if(dataDoc.clientTs) dernierClientTsRecu = dataDoc.clientTs;
+
+  var etat = dataDoc.etat;
+  estApplicationDistante = true;
+  try {
+    if(Array.isArray(etat.anneesPerso)){
+      anneesPerso = etat.anneesPerso.slice();
+      localStorage.setItem('hounde_annees_perso', JSON.stringify(anneesPerso));
+      remplirSelectAnnees();
+    }
+    if(typeof etat.codeArchiveUnique === 'string' && etat.codeArchiveUnique){
+      localStorage.setItem('hounde_code_archive', etat.codeArchiveUnique);
+      majAffichageCodeArchive();
+    }
+    if(Array.isArray(etat.classesListe) && etat.classesListe.length){
+      classesListe = etat.classesListe.map(nettoyerNomClasse).filter(Boolean);
+      if(!classesListe.length) classesListe = ["4ème","6ème A"];
+      localStorage.setItem('hounde_classes_4_6', JSON.stringify(classesListe));
+      remplirSelectsClasses();
+    }
+    if(etat.profs && typeof etat.profs === 'object'){
+      profs = Object.assign({}, etat.profs);
+      localStorage.setItem('hounde_profs', JSON.stringify(profs));
+      majProfs();
+      majProfAffiche();
+    }
+    if(etat.seuils && typeof etat.seuils === 'object'){
+      seuils = {
+        avert: parseInt(etat.seuils.avert || 5),
+        tot: parseInt(etat.seuils.tot || 10)
+      };
+      localStorage.setItem('hounde_seuils', JSON.stringify(seuils));
+      document.getElementById('seuilAvertissement').value = seuils.avert;
+      document.getElementById('seuilConvocationTotale').value = seuils.tot;
+    }
+    if(etat.noms && typeof etat.noms === 'object'){
+      noms = Object.assign({}, noms, etat.noms);
+      localStorage.setItem('hounde_noms', JSON.stringify(noms));
+      document.getElementById('nomC').textContent = noms['C'] || 'M. Kaboré';
+      document.getElementById('nom1').textContent = noms['1'] || 'M. Ouédraogo';
+      document.getElementById('nom2').textContent = noms['2'] || 'Mme Sawadogo';
+      if(role && noms[role]){
+        document.getElementById('quiConnecte').textContent = noms[role] + ' (' + rolesNom[role] + ')';
+        document.getElementById('vuPar').textContent = noms[role];
+      }
+    }
+    if(etat.codes && typeof etat.codes === 'object'){
+      codes = Object.assign({}, codes, etat.codes);
+      localStorage.setItem('hounde_codes', JSON.stringify(codes));
+    }
+    if(etat.infosClasses && typeof etat.infosClasses === 'object'){
+      localStorage.setItem('hounde_infos_classes_' + anneeActuelle, JSON.stringify(etat.infosClasses));
+    }
+    if(typeof etat.logo === 'string' && etat.logo){
+      localStorage.setItem('hounde_logo', etat.logo);
+      if(logoImgEl) logoImgEl.src = etat.logo;
+      if(logoImgPrintEl) logoImgPrintEl.src = etat.logo;
+    }
+    if(typeof etat.photoC === 'string' && etat.photoC){
+      localStorage.setItem('hounde_photo_C', etat.photoC);
+      document.getElementById('photoC').src = etat.photoC;
+    }
+    if(typeof etat.photo1 === 'string' && etat.photo1){
+      localStorage.setItem('hounde_photo_1', etat.photo1);
+      document.getElementById('photo1').src = etat.photo1;
+    }
+    if(typeof etat.photo2 === 'string' && etat.photo2){
+      localStorage.setItem('hounde_photo_2', etat.photo2);
+      document.getElementById('photo2').src = etat.photo2;
+    }
+    if(etat.archives && typeof etat.archives === 'object'){
+      Object.keys(etat.archives).forEach(function(cleArch){
+        if(cleArch.indexOf('archive_') === 0 && etat.archives[cleArch]){
+          localStorage.setItem(cleArch, etat.archives[cleArch]);
+        }
+      });
+      majArchives();
+    }
+    if(typeof etat.valeurPoint === 'number' && !isNaN(etat.valeurPoint)){
+      document.getElementById('valeurPoint').value = etat.valeurPoint;
+    }
+    afficher();
+  } finally {
+    estApplicationDistante = false;
+  }
+};
 
 window.recevoirClassesFirestore = function(docsClasses){
   if(!Array.isArray(docsClasses) || !docsClasses.length) return;
   var modifie = false;
-
-  docsClasses.forEach(function(docCl){
-    if(docCl.annee && docCl.annee !== anneeActuelle) return;
-    var nomCl = nettoyerNomClasse(docCl.nomClasse || docCl.id);
-    if(!nomCl) return;
-
-    if(!classesListe.some(function(c){ return c.toLowerCase() === nomCl.toLowerCase(); })){
-      classesListe.push(nomCl);
-      modifie = true;
+  estApplicationDistante = true;
+  try {
+    docsClasses.forEach(function(docCl){
+      if(docCl.annee && docCl.annee !== anneeActuelle) return;
+      var nomCl = nettoyerNomClasse(docCl.nomClasse || docCl.id);
+      if(!nomCl) return;
+      if(!classesListe.some(function(c){ return c.toLowerCase() === nomCl.toLowerCase(); })){
+        classesListe.push(nomCl);
+        modifie = true;
+      }
+      if(Array.isArray(docCl.eleves)){
+        var autresClasses = eleves.filter(function(e){
+          return nettoyerNomClasse(e.classe).toLowerCase() !== nomCl.toLowerCase();
+        });
+        var elevesCl = docCl.eleves.map(function(el){
+          var copie = Object.assign({}, el);
+          copie.classe = nomCl;
+          if(!Array.isArray(copie.absences)) copie.absences = [];
+          recalculerCompteursEleve(copie);
+          return copie;
+        });
+        eleves = autresClasses.concat(elevesCl);
+        modifie = true;
+      }
+    });
+    if(modifie){
+      localStorage.setItem('hounde_classes_4_6', JSON.stringify(classesListe));
+      try { localStorage.setItem('hounde_eleves_' + anneeActuelle, JSON.stringify(eleves)); } catch(e){}
+      remplirSelectsClasses();
+      afficher();
+      if(ficheIndex >= 0 && eleves[ficheIndex] && !document.getElementById('modalFiche').classList.contains('hidden')){
+        majAbsencesFiche();
+      }
     }
-
-    if(Array.isArray(docCl.eleves)){
-      var autresClasses = eleves.filter(function(e){
-        return nettoyerNomClasse(e.classe).toLowerCase() !== nomCl.toLowerCase();
-      });
-      var elevesCl = docCl.eleves.map(function(el){
-        var copie = Object.assign({}, el);
-        copie.classe = nomCl;
-        if(!Array.isArray(copie.absences)) copie.absences = [];
-        recalculerCompteursEleve(copie);
-        return copie;
-      });
-      eleves = autresClasses.concat(elevesCl);
-      modifie = true;
-    }
-  });
-
-  if(modifie){
-    localStorage.setItem('hounde_classes_4_6', JSON.stringify(classesListe));
-    try {
-      localStorage.setItem('hounde_eleves_' + anneeActuelle, JSON.stringify(eleves));
-    } catch(e){}
-    remplirSelectsClasses();
-    afficher();
-    if(ficheIndex >= 0 && eleves[ficheIndex] && !document.getElementById('modalFiche').classList.contains('hidden')){
-      majAbsencesFiche();
-    }
+  } finally {
+    estApplicationDistante = false;
   }
 };
-  function majAnnee(v){
+
+function majAnnee(v){
   anneeActuelle = v;
   localStorage.setItem('hounde_annee_active', v);
+  remplirSelectAnnees();
   var lbl = document.getElementById('anneeLabel');
   if(lbl) lbl.textContent = v;
   document.getElementById('anneeActive').textContent = v;
   eleves = chargerElevesAnnee(v);
   afficher();
-  if(typeof window.demarrerEcouteClassesFirestore === 'function'){
-    window.demarrerEcouteClassesFirestore();
+  if(typeof window.demarrerEcouteFirestore === 'function'){
+    window.demarrerEcouteFirestore(v);
   }
+  planifierSyncEtatGlobal();
 }
 
 var lblInit = document.getElementById('anneeLabel');
@@ -407,6 +642,7 @@ if(btnAnneeEl){
     anneeSelect.value = v;
     majAnnee(v);
     document.getElementById('nouvelleAnnee').value = '';
+    logActiviteEquipe('Année', v, 'Nouvelle année scolaire activée');
     alert('Année '+v+' ajoutée et activée !');
   });
 }
@@ -431,11 +667,13 @@ if(logoInputEl){
       if(logoImgEl) logoImgEl.src = dataUrl;
       if(logoImgPrintEl) logoImgPrintEl.src = dataUrl;
       localStorage.setItem('hounde_logo', dataUrl);
+      planifierSyncEtatGlobal();
+      logActiviteEquipe('Établissement', 'Logo', 'Logo du lycée mis à jour');
     });
   });
 }
 
-function lierPhoto(idInput, idImg, cleStorage){
+function lierPhoto(idInput, idImg, cleStorage, labelRole){
   var saved = localStorage.getItem(cleStorage);
   if(saved) document.getElementById(idImg).src = saved;
   document.getElementById(idInput).addEventListener('change', function(e){
@@ -443,21 +681,18 @@ function lierPhoto(idInput, idImg, cleStorage){
     compresserImage(f, 200, function(dataUrl){
       document.getElementById(idImg).src = dataUrl;
       localStorage.setItem(cleStorage, dataUrl);
+      planifierSyncEtatGlobal();
+      logActiviteEquipe('Équipe', labelRole, 'Photo de profil mise à jour');
     });
   });
 }
-lierPhoto('fileC','photoC','hounde_photo_C');
-lierPhoto('file1','photo1','hounde_photo_1');
-lierPhoto('file2','photo2','hounde_photo_2');
+lierPhoto('fileC','photoC','hounde_photo_C','Conseiller');
+lierPhoto('file1','photo1','hounde_photo_1','Éducateur 1');
+lierPhoto('file2','photo2','hounde_photo_2','Éducateur 2');
 
-var role = '';
-var noms = JSON.parse(localStorage.getItem('hounde_noms') || '{"C":"M. Kaboré","1":"M. Ouédraogo","2":"Mme Sawadogo"}');
 document.getElementById('nomC').textContent = noms['C'];
 document.getElementById('nom1').textContent = noms['1'];
 document.getElementById('nom2').textContent = noms['2'];
-
-var codes = JSON.parse(localStorage.getItem('hounde_codes') || '{"C":"C2026","1":"E12026","2":"E22026"}');
-var rolesNom = {'C':'conseiller','1':'éducateur 1','2':'éducateur 2'};
 
 function choisir(v){ role = v; document.getElementById('qui').value = v; document.getElementById('msgErreur').style.display = 'none'; }
 document.getElementById('btnC').addEventListener('click', function(){ choisir('C'); });
@@ -476,6 +711,9 @@ document.getElementById('btnContinuer').addEventListener('click', function(){
   document.getElementById('vuPar').textContent = noms[v];
   document.getElementById('nouveauNom').value = noms[v];
   majBoutonArchive(); majArchives(); majProfs(); afficher(); window.scrollTo(0,0);
+  if(typeof window.demarrerEcouteFirestore === 'function'){
+    window.demarrerEcouteFirestore(anneeActuelle);
+  }
 });
 
 document.getElementById('btnDeconnexion').addEventListener('click', function(){
@@ -502,14 +740,12 @@ document.getElementById('btnChangerMoi').addEventListener('click', function(){
   document.getElementById('vuPar').textContent = nn;
   document.getElementById('ancienCode').value = '';
   document.getElementById('nouveauCode').value = '';
+  planifierSyncEtatGlobal();
+  logActiviteEquipe('Équipe', nn, 'Profil / code mis à jour (' + rolesNom[role] + ')');
   alert('Modifications enregistrées définitivement pour ' + nn + ' !');
   afficher();
 });
-
-var classesListe = JSON.parse(localStorage.getItem('hounde_classes_4_6') || '["4ème","6ème A"]');
-classesListe = classesListe.map(nettoyerNomClasse).filter(Boolean);
-if(classesListe.length === 0) classesListe = ["4ème","6ème A"];
-localStorage.setItem('hounde_classes_4_6', JSON.stringify(classesListe));
+ localStorage.setItem('hounde_classes_4_6', JSON.stringify(classesListe));
 
 function ajouterClasseManuelle(nomBrut, activerDansFiltre){
   var nc = nettoyerNomClasse(nomBrut);
@@ -552,20 +788,24 @@ document.getElementById('btnNouvelleClasse').addEventListener('click', function(
   if(!nc){ alert('Écrivez le nom de la classe !'); return; }
   var nomFinal = ajouterClasseManuelle(nc, true);
   document.getElementById('nouvelleClasse').value = '';
-  save(nomFinal);
+  save(nomFinal, true);
   afficher();
+  logActiviteEquipe(nomFinal, 'Classe', 'Nouvelle classe créée');
   alert('Classe "' + nomFinal + '" enregistrée !');
 });
-var profs = JSON.parse(localStorage.getItem('hounde_profs') || '{"Maths":"M. Kaboré","Français":"Mme Sawadogo","Anglais":"M. Ouédraogo"}');
+
 function majProfs(){
   document.getElementById('listeProfs').innerHTML = Object.keys(profs).map(function(m){
     return '<p>'+m+' = <b>'+profs[m]+'</b> <button type="button" class="btn btn-gray" style="width:auto;padding:4px 8px" data-supprof="'+m+'">X</button></p>';
   }).join('') || '<i>Aucun professeur</i>';
   document.querySelectorAll('[data-supprof]').forEach(function(b){
     b.addEventListener('click', function(){
-      delete profs[b.getAttribute('data-supprof')];
+      var matSup = b.getAttribute('data-supprof');
+      delete profs[matSup];
       localStorage.setItem('hounde_profs', JSON.stringify(profs));
       majProfs();
+      planifierSyncEtatGlobal();
+      logActiviteEquipe('Réglages', matSup, 'Professeur retiré pour la matière');
     });
   });
 }
@@ -578,10 +818,11 @@ document.getElementById('btnAjoutProf').addEventListener('click', function(){
   document.getElementById('profMatiere').value = '';
   document.getElementById('profNom').value = '';
   majProfs();
+  planifierSyncEtatGlobal();
+  logActiviteEquipe('Réglages', n, 'Professeur enregistré : ' + m);
   alert('Professeur enregistré : ' + m + ' = ' + n);
 });
 
-var seuils = JSON.parse(localStorage.getItem('hounde_seuils') || '{"avert":5,"tot":10}');
 document.getElementById('seuilAvertissement').value = seuils.avert;
 document.getElementById('seuilConvocationTotale').value = seuils.tot;
 document.getElementById('btnSauverSeuils').addEventListener('click', function(){
@@ -591,6 +832,8 @@ document.getElementById('btnSauverSeuils').addEventListener('click', function(){
   };
   localStorage.setItem('hounde_seuils', JSON.stringify(seuils));
   afficher();
+  planifierSyncEtatGlobal();
+  logActiviteEquipe('Réglages', 'Seuils', 'Avertissement=' + seuils.avert + ', Convocation=' + seuils.tot);
   alert('Seuils enregistrés !');
 });
 
@@ -629,7 +872,6 @@ function parserLigneBloc(ligne){
     parts = parts[0].split(',').map(function(p){return p.trim();}).filter(function(p){return p!=='';});
   }
   var numOrdre = '', mat = '-', nom = '', sexe = 'M', parent = '-', tel = '-';
-
   if(parts.length === 1){
     nom = parts[0];
   } else if(parts.length === 2){
@@ -658,13 +900,11 @@ function parserLigneBloc(ligne){
       parent = parts[3] || '-'; tel = parts[4] || '-';
     }
   }
-
   var matchPrefix = nom.match(/^(\d+)\s*[.)\-]\s*(.+)$/);
   if(matchPrefix){
     if(!numOrdre) numOrdre = matchPrefix[1];
     nom = matchPrefix[2].trim();
   }
-
   return { numOrdre: numOrdre, matricule: mat || '-', nom: nom.trim(), sexe: sexe, parent: parent || '-', tel: tel || '-' };
 }
 
@@ -684,8 +924,9 @@ function parserListe(texte){
     res.push(item);
   });
   return res;
-  }
-  function majApercuColle(){
+}
+
+function majApercuColle(){
   var liste = parserListe(document.getElementById('texteListeComplete').value);
   document.getElementById('compteurColle').textContent = liste.length + ' élève(s) détecté(s) - Prêt à enregistrer';
   document.getElementById('apercuColle').innerHTML = liste.length ? liste.map(function(e, i){
@@ -695,9 +936,7 @@ function parserListe(texte){
 
 document.getElementById('btnGrilleVierge').addEventListener('click', function(){
   var lignesVierge = [];
-  for(var k=1; k<=30; k++){
-    lignesVierge.push(k + ' \t  \t  \t ');
-  }
+  for(var k=1; k<=30; k++){ lignesVierge.push(k + ' \t  \t  \t '); }
   document.getElementById('texteListeComplete').value = lignesVierge.join('\n');
   document.getElementById('texteListeComplete').focus();
   majApercuColle();
@@ -727,14 +966,13 @@ document.getElementById('btnAjoutEleve').addEventListener('click', function(){
   document.getElementById('eNom').value=''; document.getElementById('eParent').value='';
   document.getElementById('eTel').value=''; document.getElementById('eMatricule').value='';
   document.getElementById('ePhoto').value=''; photoTemp='';
-  save(classeEleve);
+  save(classeEleve, true);
   afficher();
   logActiviteEquipe(classeEleve, nom, 'Nouvel élève ajouté dans la liste');
   alert('Élève ajouté dans ' + classeEleve + ' : ' + nom);
 });
 
 document.getElementById('texteListeComplete').addEventListener('input', majApercuColle);
-
 document.getElementById('btnEffacerColle').addEventListener('click', function(){
   document.getElementById('texteListeComplete').value = '';
   document.getElementById('resultatListeComplete').textContent = '';
@@ -748,7 +986,6 @@ document.getElementById('btnEnregistrerListeComplete').addEventListener('click',
   var liste = parserListe(texte);
   if(!liste.length){ alert('Aucun élève détecté dans le texte collé.'); return; }
   var ajoutes = 0; var ignores = 0;
-
   liste.forEach(function(item){
     var existeDejaDansClasse = eleves.some(function(e){
       return e.classe === classeChoisie && e.nom.toLowerCase() === item.nom.toLowerCase();
@@ -760,8 +997,7 @@ document.getElementById('btnEnregistrerListeComplete').addEventListener('click',
     });
     ajoutes++;
   });
-
-  save(classeChoisie);
+  save(classeChoisie, true);
   document.getElementById('filtreClasse').value = classeChoisie;
   afficher();
   if(ajoutes > 0){
@@ -773,19 +1009,18 @@ document.getElementById('btnEnregistrerListeComplete').addEventListener('click',
   document.getElementById('resultatListeComplete').textContent = ajoutes + ' élève(s) enregistré(s) dans ' + classeChoisie + (ignores ? ' ('+ignores+' doublon(s) ignoré(s) dans cette classe)' : '') + '.';
   alert(ajoutes + ' élève(s) enregistré(s) dans ' + classeChoisie + ' uniquement !');
 });
-function chargerInfosClasses(){
+ function chargerInfosClasses(){
   return JSON.parse(localStorage.getItem('hounde_infos_classes_' + anneeActuelle) || '{}');
 }
 
 function sauverInfosClasses(infos){
   localStorage.setItem('hounde_infos_classes_' + anneeActuelle, JSON.stringify(infos));
+  planifierSyncEtatGlobal();
 }
 
 function obtenirDossierClasse(classeNom){
   var infos = chargerInfosClasses();
-  if(!infos[classeNom]){
-    infos[classeNom] = { profs: [], edt: [] };
-  }
+  if(!infos[classeNom]){ infos[classeNom] = { profs: [], edt: [] }; }
   return { infos: infos, dossier: infos[classeNom] };
 }
 
@@ -819,9 +1054,11 @@ function majDossierClasseDetail(filtreActif){
     btn.addEventListener('click', function(){
       var idx = parseInt(btn.getAttribute('data-supprofclasse'));
       var st = obtenirDossierClasse(filtreActif);
+      var supItem = st.dossier.profs[idx];
       st.dossier.profs.splice(idx, 1);
       sauverInfosClasses(st.infos);
       majDossierClasseDetail(filtreActif);
+      logActiviteEquipe(filtreActif, supItem ? supItem.prof : 'Prof', 'Professeur retiré de la classe');
     });
   });
 
@@ -837,19 +1074,18 @@ function majDossierClasseDetail(filtreActif){
     btn.addEventListener('click', function(){
       var idx = parseInt(btn.getAttribute('data-supedtclasse'));
       var st = obtenirDossierClasse(filtreActif);
+      var supCr = st.dossier.edt[idx];
       st.dossier.edt.splice(idx, 1);
       sauverInfosClasses(st.infos);
       majDossierClasseDetail(filtreActif);
+      logActiviteEquipe(filtreActif, supCr ? supCr.matiere : 'EDT', 'Créneau emploi du temps retiré');
     });
   });
 }
 
 document.getElementById('btnAjoutProfClasse').addEventListener('click', function(){
   var filtreActif = document.getElementById('filtreClasse').value;
-  if(!filtreActif || filtreActif === 'Toutes'){
-    alert('Choisissez d\'abord un dossier de classe précis (ex. : 4ème ou 6ème A) !');
-    return;
-  }
+  if(!filtreActif || filtreActif === 'Toutes'){ alert('Choisissez d\'abord un dossier de classe précis (ex. : 4ème ou 6ème A) !'); return; }
   var mat = document.getElementById('classeProfMatiere').value.trim();
   var pr = document.getElementById('classeProfNom').value.trim();
   if(!mat || !pr){ alert('Écrivez la matière et le nom du professeur !'); return; }
@@ -859,14 +1095,12 @@ document.getElementById('btnAjoutProfClasse').addEventListener('click', function
   document.getElementById('classeProfMatiere').value = '';
   document.getElementById('classeProfNom').value = '';
   majDossierClasseDetail(filtreActif);
+  logActiviteEquipe(filtreActif, pr, 'Professeur ajouté en classe (' + mat + ')');
 });
 
 document.getElementById('btnAjoutEdtClasse').addEventListener('click', function(){
   var filtreActif = document.getElementById('filtreClasse').value;
-  if(!filtreActif || filtreActif === 'Toutes'){
-    alert('Choisissez d\'abord un dossier de classe précis (ex. : 4ème ou 6ème A) !');
-    return;
-  }
+  if(!filtreActif || filtreActif === 'Toutes'){ alert('Choisissez d\'abord un dossier de classe précis (ex. : 4ème ou 6ème A) !'); return; }
   var jour = document.getElementById('edtJour').value;
   var horaire = document.getElementById('edtHoraire').value.trim();
   var matiere = document.getElementById('edtMatiere').value.trim();
@@ -879,60 +1113,45 @@ document.getElementById('btnAjoutEdtClasse').addEventListener('click', function(
   document.getElementById('edtMatiere').value = '';
   document.getElementById('edtProf').value = '';
   majDossierClasseDetail(filtreActif);
+  logActiviteEquipe(filtreActif, matiere, 'Créneau EDT ajouté (' + jour + ' ' + horaire + ')');
 });
 
 function majDossiersClasses(filtreActif){
   var cont = document.getElementById('dossiersClasses');
   if(!cont) return;
-
   var toutesClasses = classesListe.slice();
   eleves.forEach(function(e){
     var clClean = nettoyerNomClasse(e.classe);
-    if(clClean && toutesClasses.indexOf(clClean)===-1){
-      toutesClasses.push(clClean);
-    }
+    if(clClean && toutesClasses.indexOf(clClean)===-1){ toutesClasses.push(clClean); }
   });
-
   var totalActifs = eleves.filter(function(e){ return e.statut === 'actif'; }).length;
   var html = '<button type="button" class="dossier-btn '+(filtreActif==='Toutes'?'actif':'')+'" data-dossier="Toutes">Toutes classes <span class="dossier-count">'+totalActifs+'</span></button>';
-
   toutesClasses.forEach(function(cl){
     var nb = eleves.filter(function(e){ return e.statut === 'actif' && e.classe === cl; }).length;
     var estActif = (filtreActif === cl) ? 'actif' : '';
     html += '<button type="button" class="dossier-btn '+estActif+'" data-dossier="'+cl+'">'+cl+' <span class="dossier-count">'+nb+'</span></button>';
   });
-
   cont.innerHTML = html;
-
   cont.querySelectorAll('[data-dossier]').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var cible = btn.getAttribute('data-dossier');
-      document.getElementById('filtreClasse').value = cible;
+      document.getElementById('filtreClasse').value = btn.getAttribute('data-dossier');
       afficher();
     });
   });
-
   majDossierClasseDetail(filtreActif);
 }
 
 document.getElementById('btnExportCSV').addEventListener('click', function(){
   var filtre = document.getElementById('filtreClasse').value;
   var pts = parseInt(document.getElementById('valeurPoint').value || 2);
-  var liste = eleves.filter(function(e){
-    return e.statut==='actif' && (filtre==='Toutes' || e.classe===filtre);
-  }).sort(function(a,b){return a.nom.localeCompare(b.nom);});
+  var liste = eleves.filter(function(e){ return e.statut==='actif' && (filtre==='Toutes' || e.classe===filtre); }).sort(function(a,b){return a.nom.localeCompare(b.nom);});
   if(!liste.length){ alert('Aucun élève à exporter !'); return; }
-
   var csv = '\uFEFFN°;Matricule;Nom et Prénom;Sexe;Classe;Parent;Téléphone;Absences Justifiées;Absences Non Justifiées;Heures Absentées;Points à retirer;Décision\n';
   liste.forEach(function(e, i){
     var total = e.just + e.nonjust;
     var decision = total >= seuils.tot ? 'CONVOQUER PARENT' : (e.just >= seuils.avert ? 'AVERTIR ÉLÈVE' : 'OK');
-    csv += [
-      i+1, e.matricule||'-', '"'+e.nom+'"', e.sexe||'-', e.classe, '"'+e.parent+'"', e.tel,
-      e.just, e.nonjust, calculerHeures(e)+'h', '-'+(e.nonjust*pts), decision
-    ].join(';') + '\n';
+    csv += [i+1, e.matricule||'-', '"'+e.nom+'"', e.sexe||'-', e.classe, '"'+e.parent+'"', e.tel, e.just, e.nonjust, calculerHeures(e)+'h', '-'+(e.nonjust*pts), decision].join(';') + '\n';
   });
-
   var blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
@@ -940,13 +1159,12 @@ document.getElementById('btnExportCSV').addEventListener('click', function(){
   a.download = 'Bilan_Absences_Hounde_' + anneeActuelle + '_' + filtre.replace(/\s+/g,'_') + '.csv';
   a.click();
 });
- document.getElementById('btnExportBackup').addEventListener('click', function(){
+
+document.getElementById('btnExportBackup').addEventListener('click', function(){
   var backup = {};
   for(var i=0; i<localStorage.length; i++){
     var k = localStorage.key(i);
-    if(k.indexOf('hounde_')===0 || k.indexOf('archive_')===0){
-      backup[k] = localStorage.getItem(k);
-    }
+    if(k.indexOf('hounde_')===0 || k.indexOf('archive_')===0){ backup[k] = localStorage.getItem(k); }
   }
   var blob = new Blob([JSON.stringify(backup)], {type: 'application/json'});
   var url = URL.createObjectURL(blob);
@@ -964,92 +1182,116 @@ document.getElementById('inputImportBackup').addEventListener('change', function
     try {
       var data = JSON.parse(ev.target.result);
       Object.keys(data).forEach(function(k){ localStorage.setItem(k, data[k]); });
+      pousserEtatGlobalMaintenant();
+      pousserToutesClassesFirestore();
       alert('Sauvegarde restaurée avec succès ! La page va se recharger.');
       location.reload();
-    } catch(err){
-      alert('Fichier de sauvegarde invalide !');
-    }
+    } catch(err){ alert('Fichier de sauvegarde invalide !'); }
   };
   r.readAsText(f);
 });
 
-function majBoutonArchive(){
-  var estC = (role==='C');
-  document.getElementById('btnArchiver').style.display = estC ? 'block' : 'none';
-  document.getElementById('txtArchive').style.display = estC ? 'block' : 'none';
-  document.getElementById('btnDeverrouiller').style.display = 'block';
+function obtenirCodeArchiveUnique(){
+  return localStorage.getItem('hounde_code_archive') || 'LRH2026';
 }
-function verifierArchive(){
-  if(role!=='C'){ alert('Seul le Conseiller !'); return false; }
+function majAffichageCodeArchive(){
+  var el = document.getElementById('codeArchiveActuelAffichage');
+  if(el) el.textContent = obtenirCodeArchiveUnique();
+}
+majAffichageCodeArchive();
+
+function majBoutonArchive(){
+  var estC = (role === 'C');
+  document.getElementById('btnArchiver').disabled = !estC;
+  document.getElementById('btnChangerCodeArchive').disabled = !estC;
+  document.getElementById('txtArchive').textContent = estC
+    ? 'Mode Conseiller actif : saisissez le code unique et cliquez sur VERROUILLER.'
+    : 'Seul le Conseiller peut verrouiller ou déverrouiller une année.';
+  majAffichageCodeArchive();
+}
+
+function verifierCodeArchiveUnique(){
+  if(role !== 'C'){ alert('Seul le Conseiller peut utiliser le verrouillage d\'année !'); return false; }
   var codeTape = document.getElementById('codeArchive').value.trim();
-  var vraiCode = localStorage.getItem('hounde_code_archive') || 'ARCHIVE2026';
-  if(codeTape !== vraiCode){ alert('Mot de passe Archive faux ! Demandez au Conseiller.'); return false; }
+  var vraiCode = obtenirCodeArchiveUnique();
+  if(!codeTape || codeTape !== vraiCode){
+    alert('Code unique incorrect ! Code actuel enregistré : ' + vraiCode);
+    return false;
+  }
   return true;
 }
+
 document.getElementById('btnChangerCodeArchive').addEventListener('click', function(){
-  if(!verifierArchive()) return;
+  if(role !== 'C'){ alert('Seul le Conseiller peut modifier le code unique !'); return; }
   var nv = document.getElementById('nouveauCodeArchive').value.trim();
-  if(!nv){ alert('Entrez le nouveau mot de passe Archive.'); return; }
+  if(!nv){ alert('Écrivez le nouveau code unique du Conseiller.'); return; }
   localStorage.setItem('hounde_code_archive', nv);
   document.getElementById('codeArchive').value = nv;
   document.getElementById('nouveauCodeArchive').value = '';
-  alert('Mot de passe Archive mis à jour !');
+  majAffichageCodeArchive();
+  planifierSyncEtatGlobal();
+  logActiviteEquipe('Archive', 'Code unique', 'Code unique du Conseiller mis à jour');
+  alert('Code unique enregistré : ' + nv + ' !');
 });
-document.getElementById('btnCreerEmpreinte').addEventListener('click', function(){
-  if(role!=='C'){ alert('Seul le Conseiller peut enregistrer son empreinte !'); return; }
-  localStorage.setItem('hounde_empreinte', 'OUI');
-  document.getElementById('etatEmpreinte').textContent = 'Empreinte : Enregistrée - OK';
-  alert('Empreinte enregistrée ! Maintenant appuyez sur DÉVERROUILLER.');
-});
-document.getElementById('btnDeverrouiller').addEventListener('click', function(){
-  if(!verifierArchive()) return;
-  if(!localStorage.getItem('hounde_empreinte')){ alert('Enregistrez d\'abord votre empreinte digitale !'); return; }
-  document.getElementById('btnArchiver').style.display = 'block';
-  document.getElementById('btnDeverrouiller').textContent = 'ARCHIVE DÉVERROUILLÉE - Vous pouvez maintenant ARCHIVER';
-  document.getElementById('btnDeverrouiller').style.background = 'linear-gradient(135deg,#0f5132,#15803d)';
-  alert('Archive déverrouillée ! Appuyez maintenant sur ARCHIVER LE TRAVAIL.');
-  majArchives();
-});
+
 document.getElementById('btnArchiver').addEventListener('click', function(){
-  if(!verifierArchive()) return;
-  if(!confirm('Archiver l\'année ' + anneeActuelle + ' ?')) return;
-  var cle = 'archive_' + anneeActuelle;
-  localStorage.setItem(cle, JSON.stringify({eleves:eleves, profs:profs, seuils:seuils, date:new Date().toLocaleDateString('fr-FR'), verrouille:true}));
+  if(!verifierCodeArchiveUnique()) return;
+  var anCible = (anneeArchiveCible && anneeArchiveCible.value) ? anneeArchiveCible.value : anneePrecedenteDe(anneeActuelle);
+  if(!confirm('Verrouiller et archiver l\'année scolaire ' + anCible + ' ?')) return;
+  var elevesCible = (anCible === anneeActuelle) ? eleves : chargerElevesAnnee(anCible);
+  var cle = 'archive_' + anCible;
+  localStorage.setItem(cle, JSON.stringify({
+    annee: anCible,
+    eleves: elevesCible,
+    profs: profs,
+    seuils: seuils,
+    date: new Date().toLocaleDateString('fr-FR'),
+    verrouille: true
+  }));
   majArchives();
-  alert('Année archivée et verrouillée !');
+  planifierSyncEtatGlobal();
+  logActiviteEquipe('Archive', anCible, 'Année verrouillée avec le code unique');
+  alert('Année ' + anCible + ' verrouillée avec succès !');
 });
+
 function majArchives(){
   var html = ''; var trouve = false;
   for(var k in localStorage){
     if(k.indexOf('archive_')===0){
       trouve = true;
-      html += '<p>'+k.replace('archive_','')+' - VERROUILLÉ - <button type="button" class="btn btn-gray" style="width:auto;padding:6px 10px" data-voir="'+k+'">Voir</button> <button type="button" class="btn btn-red" style="width:auto;padding:6px 10px" data-desarch="'+k+'">DÉSARCHIVER - Erreur</button></p>';
+      var anArch = k.replace('archive_','');
+      html += '<p><b>'+anArch+'</b> - VERROUILLÉ - <button type="button" class="btn btn-gray" style="width:auto;padding:6px 10px" data-voir="'+k+'">Voir</button> <button type="button" class="btn btn-red" style="width:auto;padding:6px 10px" data-desarch="'+k+'">DÉVERROUILLER</button></p>';
     }
   }
-  if(!trouve) html = '<p style="font-size:12px"><i>Aucune année archivée.</i></p>';
+  if(!trouve) html = '<p style="font-size:12px"><i>Aucune année verrouillée pour le moment.</i></p>';
   document.getElementById('listeArchives').innerHTML = html;
   document.querySelectorAll('[data-voir]').forEach(function(b){
     b.addEventListener('click', function(){
-      if(!verifierArchive()) return;
+      if(!verifierCodeArchiveUnique()) return;
       var d = JSON.parse(localStorage.getItem(b.getAttribute('data-voir')));
-      alert('Archive : ' + (d.eleves?d.eleves.length:0) + ' élèves. Date : ' + d.date);
+      alert('Archive : ' + (d.eleves?d.eleves.length:0) + ' élève(s) - Date : ' + d.date);
     });
   });
   document.querySelectorAll('[data-desarch]').forEach(function(b){
     b.addEventListener('click', function(){
-      if(!verifierArchive()) return;
-      if(!confirm('Désarchiver ? Cela remet les élèves dans la liste.')) return;
-      var d = JSON.parse(localStorage.getItem(b.getAttribute('data-desarch')));
-      if(d.eleves){ eleves = d.eleves; save(); afficher(); }
-      localStorage.removeItem(b.getAttribute('data-desarch'));
+      if(!verifierCodeArchiveUnique()) return;
+      if(!confirm('Déverrouiller cette année archivée ?')) return;
+      var cleArch = b.getAttribute('data-desarch');
+      var anArch = cleArch.replace('archive_','');
+      var d = JSON.parse(localStorage.getItem(cleArch));
+      if(d && Array.isArray(d.eleves)){
+        localStorage.setItem('hounde_eleves_' + anArch, JSON.stringify(d.eleves));
+        if(anArch === anneeActuelle){ eleves = d.eleves; save(anArch, false); afficher(); }
+      }
+      localStorage.removeItem(cleArch);
       majArchives();
-      alert('Désarchivé ! Erreur corrigée.');
+      planifierSyncEtatGlobal();
+      logActiviteEquipe('Archive', anArch, 'Année déverrouillée');
+      alert('Année ' + anArch + ' déverrouillée !');
     });
   });
-  if(localStorage.getItem('hounde_empreinte')) document.getElementById('etatEmpreinte').textContent = 'Empreinte : Enregistrée - OK';
-}
-
-function afficher(){
+  }
+  function afficher(){
   var rech = document.getElementById('recherche').value.toLowerCase().trim();
   var filtre = document.getElementById('filtreClasse').value || 'Toutes';
 
@@ -1103,8 +1345,9 @@ function afficher(){
       compresserImage(f, 220, function(dataUrl){
         var idxP = parseInt(inp.getAttribute('data-photo'));
         eleves[idxP].photo = dataUrl;
-        save(eleves[idxP].classe);
+        save(eleves[idxP].classe, false);
         afficher();
+        logActiviteEquipe(eleves[idxP].classe, eleves[idxP].nom, 'Photo élève mise à jour');
       });
     });
   });
@@ -1114,9 +1357,11 @@ function afficher(){
       var champ = cell.getAttribute('data-excel');
       var val = cell.textContent.trim();
       if(!val) val = '-';
+      if(eleves[idx][champ] === val) return;
       eleves[idx][champ] = val;
-      save(eleves[idx].classe);
+      save(eleves[idx].classe, false);
       if(champ === 'nom') afficher();
+      logActiviteEquipe(eleves[idx].classe, eleves[idx].nom, 'Champ "' + champ + '" modifié (' + val + ')');
     });
   });
 
@@ -1134,7 +1379,7 @@ function afficher(){
     b.addEventListener('click', function(){
       var idxR = parseInt(b.getAttribute('data-retour'));
       eleves[idxR].statut = 'actif';
-      save(eleves[idxR].classe);
+      save(eleves[idxR].classe, false);
       afficher();
       logActiviteEquipe(eleves[idxR].classe, eleves[idxR].nom, 'Remis en classe (actif)');
     });
@@ -1222,14 +1467,10 @@ function majAbsencesFiche(){
       var absItem = ee.absences[ai];
       absItem.type = 'just';
       recalculerCompteursEleve(ee);
-      save(ee.classe);
+      save(ee.classe, false);
       majAbsencesFiche();
       afficher();
-      logActiviteEquipe(
-        ee.classe || '-',
-        ee.nom || '-',
-        'Absence justifiée : ' + (absItem.matiere || '-') + ' (' + (absItem.heure || '-') + ')'
-      );
+      logActiviteEquipe(ee.classe || '-', ee.nom || '-', 'Absence justifiée : ' + (absItem.matiere || '-') + ' (' + (absItem.heure || '-') + ')');
     });
   });
 
@@ -1241,14 +1482,10 @@ function majAbsencesFiche(){
       var absSup = ee.absences[ai];
       ee.absences.splice(ai, 1);
       recalculerCompteursEleve(ee);
-      save(ee.classe);
+      save(ee.classe, false);
       majAbsencesFiche();
       afficher();
-      logActiviteEquipe(
-        ee.classe || '-',
-        ee.nom || '-',
-        'Absence supprimée : ' + ((absSup && absSup.matiere) || '-') + ' (' + ((absSup && absSup.heure) || '-') + ')'
-      );
+      logActiviteEquipe(ee.classe || '-', ee.nom || '-', 'Absence supprimée : ' + ((absSup && absSup.matiere) || '-') + ' (' + ((absSup && absSup.heure) || '-') + ')');
     });
   });
 }
@@ -1287,14 +1524,10 @@ document.getElementById('btnAjoutAbsence').addEventListener('click', function(){
   });
 
   recalculerCompteursEleve(e);
-  save(e.classe);
+  save(e.classe, false);
   majAbsencesFiche();
   afficher();
-  logActiviteEquipe(
-    e.classe || '-',
-    e.nom || '-',
-    mat + ' (' + heureFinale + ', ' + (type === 'just' ? 'Justifiée' : 'Non Justifiée') + ')'
-  );
+  logActiviteEquipe(e.classe || '-', e.nom || '-', mat + ' (' + heureFinale + ', ' + (type === 'just' ? 'Justifiée' : 'Non Justifiée') + ')');
 
   document.getElementById('ficheMotifDetail').value = '';
   document.querySelectorAll('#ficheHoraires input:checked').forEach(function(c){ c.checked = false; });
@@ -1307,7 +1540,7 @@ document.getElementById('btnAjoutAbsence').addEventListener('click', function(){
 document.getElementById('btnExpulser').addEventListener('click', function(){
   var e = eleves[ficheIndex];
   e.statut = 'expulse';
-  save(e.classe);
+  save(e.classe, false);
   afficher();
   logActiviteEquipe(e.classe || '-', e.nom || '-', 'Élève marqué EXPULSÉ');
   document.getElementById('modalFiche').classList.add('hidden');
@@ -1316,7 +1549,7 @@ document.getElementById('btnExpulser').addEventListener('click', function(){
 document.getElementById('btnAbandon').addEventListener('click', function(){
   var e = eleves[ficheIndex];
   e.statut = 'abandon';
-  save(e.classe);
+  save(e.classe, false);
   afficher();
   logActiviteEquipe(e.classe || '-', e.nom || '-', 'Élève marqué ABANDON');
   document.getElementById('modalFiche').classList.add('hidden');
@@ -1328,7 +1561,7 @@ document.getElementById('btnSupprimerEleve').addEventListener('click', function(
     var clNom = e.classe;
     var nomSup = e.nom;
     eleves.splice(ficheIndex,1);
-    save(clNom);
+    save(clNom, false);
     afficher();
     logActiviteEquipe(clNom || '-', nomSup || '-', 'Fiche élève supprimée');
     document.getElementById('modalFiche').classList.add('hidden');
@@ -1338,8 +1571,8 @@ document.getElementById('btnSupprimerEleve').addEventListener('click', function(
 document.getElementById('btnFermerFiche').addEventListener('click', function(){ document.getElementById('modalFiche').classList.add('hidden'); });
 document.getElementById('recherche').addEventListener('input', afficher);
 document.getElementById('filtreClasse').addEventListener('change', afficher);
-document.getElementById('btnCalculer').addEventListener('click', afficher);
-document.getElementById('valeurPoint').addEventListener('input', afficher);
+document.getElementById('btnCalculer').addEventListener('click', function(){ afficher(); planifierSyncEtatGlobal(); });
+document.getElementById('valeurPoint').addEventListener('input', function(){ afficher(); planifierSyncEtatGlobal(); });
 document.getElementById('btnImprimer').addEventListener('click', function(){ window.print(); });
 
 majProfs();
@@ -1361,18 +1594,19 @@ window.afficherActivitesUI = function(liste) {
 };
 
 if(typeof window.demarrerEcouteFirestore === 'function'){
-  window.demarrerEcouteFirestore();
+  window.demarrerEcouteFirestore(anneeActuelle);
 }
 
 });
 </script>
-<script type="module">
+  <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
   import {
     getFirestore,
     collection,
     doc,
     setDoc,
+    getDoc,
     addDoc,
     getDocs,
     onSnapshot,
@@ -1394,7 +1628,6 @@ if(typeof window.demarrerEcouteFirestore === 'function'){
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
   window.db = db;
-  console.log("Firestore connecté :", db.app.name);
 
   function normaliserIdClasse(nomClasse) {
     return (nomClasse || "classe")
@@ -1404,6 +1637,11 @@ if(typeof window.demarrerEcouteFirestore === 'function'){
       .toLowerCase() || "classe";
   }
 
+  function normaliserIdAnnee(annee) {
+    return (annee || "2026-2027")
+      .replace(/[^a-zA-Z0-9_-]/g, "_") || "2026-2027";
+  }
+
   window.synchroniserClasseFirestore = async function(annee, nomClasse, elevesClasse) {
     if (!window.db || !nomClasse) return;
     const docId = normaliserIdClasse(nomClasse);
@@ -1411,7 +1649,20 @@ if(typeof window.demarrerEcouteFirestore === 'function'){
       annee: annee || "2026-2027",
       nomClasse: nomClasse,
       eleves: elevesClasse || [],
-      misAJourLe: serverTimestamp()
+      misAJourLe: serverTimestamp(),
+      clientTs: Date.now()
+    }, { merge: true });
+  };
+
+  window.synchroniserEtatGlobalFirestore = async function(annee, payloadEtat) {
+    if (!window.db || !payloadEtat) return;
+    const anneeSafe = annee || "2026-2027";
+    const docId = "etat_" + normaliserIdAnnee(anneeSafe);
+    await setDoc(doc(window.db, "etat_application", docId), {
+      annee: anneeSafe,
+      etat: payloadEtat,
+      misAJourLe: serverTimestamp(),
+      clientTs: Date.now()
     }, { merge: true });
   };
 
@@ -1419,10 +1670,15 @@ if(typeof window.demarrerEcouteFirestore === 'function'){
     if (!window.db) return [];
     const snap = await getDocs(collection(window.db, "classe"));
     const resultats = [];
-    snap.forEach((d) => {
-      resultats.push({ id: d.id, ...d.data() });
-    });
+    snap.forEach((d) => { resultats.push({ id: d.id, ...d.data() }); });
     return resultats;
+  };
+
+  window.chargerEtatGlobalFirestore = async function(annee) {
+    if (!window.db) return null;
+    const docId = "etat_" + normaliserIdAnnee(annee || "2026-2027");
+    const snap = await getDoc(doc(window.db, "etat_application", docId));
+    return snap.exists() ? snap.data() : null;
   };
 
   window.enregistrerActivite = async function(auteur, role, classe, eleve, motif) {
@@ -1439,8 +1695,10 @@ if(typeof window.demarrerEcouteFirestore === 'function'){
 
   let unsubscribeActivites = null;
   let unsubscribeClasses = null;
+  let unsubscribeEtatGlobal = null;
+  let anneeEcouteActuelle = null;
 
-  window.demarrerEcouteFirestore = function() {
+  window.demarrerEcouteFirestore = function(anneeCible) {
     if (!window.db) return;
 
     if (!unsubscribeActivites) {
@@ -1451,9 +1709,7 @@ if(typeof window.demarrerEcouteFirestore === 'function'){
         if (typeof window.afficherActivitesUI === "function") {
           window.afficherActivitesUI(liste);
         }
-      }, (err) => {
-        console.warn("Écoute activités Firestore :", err);
-      });
+      }, (err) => { console.warn("Écoute activités Firestore :", err); });
     }
 
     if (!unsubscribeClasses) {
@@ -1463,15 +1719,36 @@ if(typeof window.demarrerEcouteFirestore === 'function'){
         if (typeof window.recevoirClassesFirestore === "function") {
           window.recevoirClassesFirestore(docsClasses);
         }
-      }, (err) => {
-        console.warn("Écoute classes Firestore :", err);
-      });
+      }, (err) => { console.warn("Écoute classes Firestore :", err); });
+    }
+
+    const anneeDemandee = anneeCible || (typeof window.obtenirAnneeActive === "function" ? window.obtenirAnneeActive() : "2026-2027");
+    if (unsubscribeEtatGlobal && anneeEcouteActuelle !== anneeDemandee) {
+      unsubscribeEtatGlobal();
+      unsubscribeEtatGlobal = null;
+    }
+
+    if (!unsubscribeEtatGlobal) {
+      anneeEcouteActuelle = anneeDemandee;
+      const docIdEtat = "etat_" + normaliserIdAnnee(anneeDemandee);
+      unsubscribeEtatGlobal = onSnapshot(doc(window.db, "etat_application", docIdEtat), (snap) => {
+        if (!snap.exists()) return;
+        const dataDoc = snap.data();
+        if (typeof window.recevoirEtatGlobalFirestore === "function") {
+          window.recevoirEtatGlobalFirestore(dataDoc);
+        }
+      }, (err) => { console.warn("Écoute état global Firestore :", err); });
     }
   };
 
   window.demarrerEcouteClassesFirestore = window.demarrerEcouteFirestore;
   window.demarrerEcouteFirestore();
 </script>
-
 </body>
 </html>
+
+  
+  
+  
+  
+  
