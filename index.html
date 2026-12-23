@@ -236,7 +236,6 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid var(--blue-60
   </div>
 </details>
 </div>
-
 <div class="card no-print"><h3 style="margin-top:0">VERROUILLAGE ANNÉE + Recherche</h3><p>Année active : <b id="anneeActive">2026-2027</b> - Vu par <span id="vuPar">M. Kaboré</span> - <span id="dateJour"></span></p><input type="text" id="recherche" placeholder="Tapez 2-3 lettres (nom ou matricule) et l'élève apparaît..."><select id="filtreClasse"></select></div>
 
 <div class="card no-print">
@@ -765,10 +764,16 @@ document.addEventListener('DOMContentLoaded', function(){
   function majBoutonArchive(){var estC=(role==='C');document.getElementById('btnArchiver').disabled=!estC;document.getElementById('btnChangerCodeArchive').disabled=!estC;document.getElementById('txtArchive').textContent=estC?'Mode Conseiller actif : verrouillage 14j et restauration avant 14j disponibles.':'Seul le Conseiller peut verrouiller ou déverrouiller une année.';majAffichageCodeArchive();}
   function verifierCodeArchiveUnique(){if(role!=='C'){alert('Seul le Conseiller peut verrouiller une année !');return false;}var t=document.getElementById('codeArchive').value.trim(),v=obtenirCodeArchiveUnique();if(!t||t!==v){alert('Code unique incorrect !');return false;}return true;}
   document.getElementById('btnChangerCodeArchive').addEventListener('click',function(){if(role!=='C')return;var nv=document.getElementById('nouveauCodeArchive').value.trim();if(!nv)return;localStorage.setItem('hounde_code_archive',nv);document.getElementById('codeArchive').value=nv;document.getElementById('nouveauCodeArchive').value='';majAffichageCodeArchive();planifierSyncEtatGlobal();alert('Code unique enregistré : '+nv);});
+  function afficherMessageArchiveVidee(an){
+    var txt=document.getElementById('txtArchive');
+    if(txt){txt.innerHTML='<b>Dossiers de classes vidés et archivés dans « ARCHIVE ANNÉE - VERROUILLÉE ».</b> ('+an+')';}
+    var box=document.getElementById('ficheBilanArchive');
+    if(box){box.innerHTML='<p style="margin:0;color:var(--navy-900);font-weight:700">Dossiers de classes vidés et archivés dans « ARCHIVE ANNÉE - VERROUILLÉE » — '+an+'.</p>';box.classList.remove('hidden');}
+  }
   document.getElementById('btnArchiver').addEventListener('click',function(){
     if(!verifierCodeArchiveUnique())return;
     var an=anneeArchiveCible.value||anneePrecedenteDe(anneeActuelle);
-    if(!confirm('Verrouiller '+an+' ? Les listes, photos, EDT, créneaux, profs, matières et courbes seront archivés et les listes des classes remises à zéro.'))return;
+    if(!confirm('Verrouiller '+an+' ? Les élèves, photos, EDT, créneaux, profs, matières et courbes seront archivés et les dossiers de classes seront vidés (0 élève) pour la nouvelle année.'))return;
     var snap=construireSnapshotAnnee(an);
     snap.verrouille=true;
     snap.verrouilleTs=snap.verrouilleLe;
@@ -779,11 +784,16 @@ document.addEventListener('DOMContentLoaded', function(){
     if(typeof verrouillerDossierUnique==='function')verrouillerDossierUnique(an);
     eleves=[];
     try{localStorage.setItem('hounde_eleves_'+anneeActuelle,JSON.stringify([]));}catch(e){}
-    classesListe.forEach(function(cl){if(typeof window.synchroniserClasseFirestore==='function')window.synchroniserClasseFirestore(anneeActuelle,cl,[]);});
+    classesListe.forEach(function(cl){
+      if(!estAnneeScolaire(cl)&&typeof window.synchroniserClasseFirestore==='function'){
+        window.synchroniserClasseFirestore(anneeActuelle,cl,[]);
+      }
+    });
     majArchives();
     afficher();
+    afficherMessageArchiveVidee(an);
     pousserEtatGlobalMaintenant();
-    logActiviteEquipe('Archive',an,'Année verrouillée (14j) + classes remises à zéro');
+    logActiviteEquipe('Archive',an,'Année verrouillée (14j) + dossiers vidés (0 élève)');
   });
   function afficherBilanArchive(cleArchive){
     var d=JSON.parse(localStorage.getItem(cleArchive)||'{}'),box=document.getElementById('ficheBilanArchive');
@@ -845,6 +855,7 @@ document.addEventListener('DOMContentLoaded', function(){
     synchroniserSelectMatieresFiche();
     majArchives();
     afficher();
+    majBoutonArchive();
     pousserEtatGlobalMaintenant();
     logActiviteEquipe('Archive',an,'Déverrouillée avant 14j et restaurée à l\'identique');
   }
