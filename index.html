@@ -533,6 +533,7 @@ document.addEventListener('DOMContentLoaded', function(){
       dossiersClasses:existant.infosClasses||(snapFourni&&snapFourni.infosClasses)||infosAn,eleves:sourceEleves
     });
     localStorage.setItem(cle,JSON.stringify(payload));
+    if(typeof window.synchroniserArchiveFirestore==='function')window.synchroniserArchiveFirestore(anCible,payload);
   }
   function deverrouillerDossierUnique(anArch){var cle='archive_'+anArch;localStorage.removeItem(cle);marquerArchiveSupprimee(cle);}
   function clonerInfosClassesSansMut(infosObj){
@@ -554,14 +555,19 @@ document.addEventListener('DOMContentLoaded', function(){
     profs={};localStorage.setItem('hounde_profs',JSON.stringify({}));
     return archivesEdtParClasse;
   }
-  function collecterArchivesLocales(){var a={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('archive_')===0)a[k]=localStorage.getItem(k);}return a;}
   function construirePayloadEtatGlobal(){
+    function limiterImageDoc(val, maxLen){
+      if(!val || typeof val !== 'string') return '';
+      return val.length <= maxLen ? val : '';
+    }
     return{
       anneeActive:anneeActuelle,anneesPerso:anneesPerso,classesListe:classesListe,profs:profs,seuils:seuils,noms:noms,
       infosClasses:JSON.parse(localStorage.getItem('hounde_infos_classes_'+anneeActuelle)||'{}'),
-      logo:localStorage.getItem('hounde_logo')||'',photoC:localStorage.getItem('hounde_photo_C')||'',
-      photo1:localStorage.getItem('hounde_photo_1')||'',photo2:localStorage.getItem('hounde_photo_2')||'',
-      archives:collecterArchivesLocales(),archivesSupprimees:archivesSupprimeesLocale,valeurPoint:valeurPointActuelle
+      logo:limiterImageDoc(localStorage.getItem('hounde_logo')||'', 180000),
+      photoC:limiterImageDoc(localStorage.getItem('hounde_photo_C')||'', 90000),
+      photo1:limiterImageDoc(localStorage.getItem('hounde_photo_1')||'', 90000),
+      photo2:limiterImageDoc(localStorage.getItem('hounde_photo_2')||'', 90000),
+      archivesSupprimees:archivesSupprimeesLocale.slice(-50),valeurPoint:valeurPointActuelle
     };
   }
   function pousserEtatGlobalMaintenant(){if(estApplicationDistante||typeof window.synchroniserEtatGlobalFirestore!=='function')return;window.synchroniserEtatGlobalFirestore(anneeActuelle,construirePayloadEtatGlobal()).catch(function(e){console.warn(e);});}
@@ -929,35 +935,164 @@ document.addEventListener('DOMContentLoaded', function(){
     z.innerHTML=merged.length?merged.map(function(it){var dObj=it.date&&it.date.toDate?it.date.toDate():(it.dateTs?new Date(it.dateTs):new Date()),dateStr=dObj.toLocaleDateString('fr-FR'),heureStr=dObj.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}),rl=(it.role||'').toLowerCase(),ph=photosRole[rl]||'';var avatar=ph?'<img src="'+escapeHtml(ph)+'" class="avatar-petit" style="border-radius:50%">':'<div class="avatar-petit" style="border-radius:50%">'+escapeHtml((it.auteur||'É').charAt(0))+'</div>';return'<div style="display:flex;gap:10px;align-items:center;background:var(--slate-50);border:1px solid var(--slate-300);padding:8px;border-radius:10px;margin:6px 0;font-size:13px">'+avatar+'<div><b>'+escapeHtml(it.auteur||'Équipe')+'</b> ('+escapeHtml(it.role||'')+') — <b>'+escapeHtml(it.classe||'-')+'</b> : '+escapeHtml(it.eleve||'-')+'<br><span style="color:var(--slate-600)">'+escapeHtml(it.motif||'')+'</span><br><small style="color:var(--navy-900);font-weight:700">'+escapeHtml(dateStr)+' à '+escapeHtml(heureStr)+'</small></div></div>';}).join(''):'<p><i>Aucune activité enregistrée.</i></p>';
   };
   document.getElementById('btnImprimerActivites').addEventListener('click',function(){var logo=document.getElementById('logoImg').src,contenu=document.getElementById('journalActivitesFirestore').innerHTML,win=window.open('','_blank');win.document.write('<html><body style="font-family:Arial;padding:20px"><div style="text-align:center;border-bottom:3px solid #081f44;padding-bottom:10px;margin-bottom:14px"><img src="'+escapeHtml(logo)+'" style="width:64px;height:64px;border-radius:50%"><h2>LYCÉE RÉGIONAL DE HOUNDÉ — JOURNAL DES ACTIVITÉS</h2></div>'+contenu+'<script>window.onload=function(){window.print();};<\/script></body></html>');win.document.close();});
+  var badgeSync=document.createElement('div');
+  badgeSync.id='badgeSyncFirestore';
+  badgeSync.style.cssText='position:fixed;bottom:10px;left:10px;background:#081f44;color:#f6d365;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:800;z-index:999;border:1px solid #d4a017';
+  badgeSync.textContent='Sync : attente';
+  document.body.appendChild(badgeSync);
+  window.majEtatSyncUI=function(txt,couleur){
+    badgeSync.textContent=txt;
+    badgeSync.style.background=couleur||'#081f44';
+    badgeSync.style.color='#fff';
+  };
+  var btnCnx=document.getElementById('btnContinuer');
+  if(btnCnx){
+    btnCnx.addEventListener('click',function(){
+      var r=document.getElementById('qui').value.trim();
+      var mdp=document.getElementById('codeAcces').value.trim();
+      if(r&&mdp&&mdp===codes[r]&&typeof window.connecterFirebaseEquipe==='function'){
+        window.connecterFirebaseEquipe(r,mdp).catch(function(e){console.warn('Auth Firebase:',e);});
+      }
+    },true);
+  }
+  window.synchroniserArchiveFirestore=function(annee,snap){
+    if(typeof window.sauverArchiveFirestore==='function'){
+      window.sauverArchiveFirestore(annee,snap).catch(function(e){console.warn(e);});
+    }
+  };
   majProfs();synchroniserSelectMatieresFiche();afficher();if(typeof window.demarrerEcouteFirestore==='function')window.demarrerEcouteFirestore(anneeActuelle);
 });
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-import { getFirestore, collection, doc, setDoc, deleteDoc, getDoc, addDoc, getDocs, onSnapshot, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, deleteDoc, getDoc, addDoc, getDocs, onSnapshot, query, where, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
 const firebaseConfig = { apiKey: "AIzaSyCRYYK9BfP7cDKXJQRegyd1qR4amnhLUeo", authDomain: "gestion-des-absences-au-lrh.firebaseapp.com", projectId: "gestion-des-absences-au-lrh", storageBucket: "gestion-des-absences-au-lrh.firebasestorage.app", messagingSenderId: "213009864824", appId: "1:213009864824:web:5fe9fbfe711db98669b58d", measurementId: "G-PT69QT1XPH" };
-const app = initializeApp(firebaseConfig), db = getFirestore(app); window.db = db;
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+window.db = db;
+
+const EMAILS_EQUIPE = {
+  C: "conseiller.lrh@example.com",
+  "1": "educateur1.lrh@example.com",
+  "2": "educateur2.lrh@example.com"
+};
+const MAX_DOC_BYTES = 900000;
+
+function tailleEstimeeOctets(obj){
+  try{ return new Blob([JSON.stringify(obj)]).size; }catch(_){ return 0; }
+}
+function verifierTailleDoc(label, payload){
+  const taille = tailleEstimeeOctets(payload);
+  if(taille > MAX_DOC_BYTES){
+    window.majEtatSyncUI("Sync : trop lourd ("+label+")", "#991b1b");
+    return false;
+  }
+  return true;
+}
 function normaliserIdClasse(n){return(n||"classe").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9_-]/g,"").toLowerCase()||"classe";}
 function normaliserIdAnnee(a){return(a||"2026-2027").replace(/[^a-zA-Z0-9_-]/g,"_")||"2026-2027";}
 function idDocClasseAnnee(annee, nomClasse){return normaliserIdAnnee(annee)+"__"+normaliserIdClasse(nomClasse);}
-window.synchroniserClasseFirestore = async function(annee, nomClasse, elevesClasse){if(!window.db||!nomClasse)return;const an=annee||"2026-2027";await setDoc(doc(window.db,"classe",idDocClasseAnnee(an,nomClasse)),{annee:an,nomClasse:nomClasse,eleves:elevesClasse||[],misAJourLe:serverTimestamp(),clientTs:Date.now()},{merge:true});};
-window.supprimerClasseFirestore = async function(annee, nomClasse){if(!window.db||!nomClasse)return;const an=typeof nomClasse==="string"?(annee||"2026-2027"):"2026-2027";const cl=typeof nomClasse==="string"?nomClasse:annee;await deleteDoc(doc(window.db,"classe",idDocClasseAnnee(an,cl)));};
-window.synchroniserEtatGlobalFirestore = async function(annee, payloadEtat){if(!window.db||!payloadEtat)return;const an=annee||"2026-2027";await setDoc(doc(window.db,"etat_application","etat_"+normaliserIdAnnee(an)),{annee:an,etat:payloadEtat,misAJourLe:serverTimestamp(),clientTs:Date.now()},{merge:true});};
-window.chargerToutesClassesFirestore = async function(annee){if(!window.db)return[];const snap=annee?await getDocs(query(collection(window.db,"classe"),where("annee","==",annee))):await getDocs(collection(window.db,"classe"));const res=[];snap.forEach((d)=>res.push({id:d.id,...d.data()}));return res;};
-window.chargerEtatGlobalFirestore = async function(annee){if(!window.db)return null;const snap=await getDoc(doc(window.db,"etat_application","etat_"+normaliserIdAnnee(annee||"2026-2027")));return snap.exists()?snap.data():null;};
-window.enregistrerActivite = async function(auteur, role, classe, eleve, motif){if(!window.db)return;await addDoc(collection(window.db,"activites"),{auteur,role,classe,eleve,motif,date:serverTimestamp(),dateTs:Date.now()});};
+
+window.connecterFirebaseEquipe = async function(role, motDePasse){
+  const email = EMAILS_EQUIPE[role];
+  if(!email || !motDePasse) return;
+  try{
+    await signInWithEmailAndPassword(auth, email, motDePasse);
+    window.majEtatSyncUI("Sync : connecté ("+role+")", "#15803d");
+  }catch(e){
+    window.majEtatSyncUI("Sync : local (Auth à vérifier)", "#b47b0c");
+    throw e;
+  }
+};
+window.deconnecterFirebaseEquipe = async function(){
+  try{ await signOut(auth); }catch(_){}
+};
+window.synchroniserClasseFirestore = async function(annee, nomClasse, elevesClasse){
+  if(!window.db||!nomClasse)return;
+  const an=annee||"2026-2027";
+  const payload={annee:an,nomClasse:nomClasse,eleves:elevesClasse||[],misAJourLe:serverTimestamp(),clientTs:Date.now()};
+  if(!verifierTailleDoc("classe "+nomClasse, payload))return;
+  try{
+    await setDoc(doc(window.db,"classe",idDocClasseAnnee(an,nomClasse)),payload,{merge:true});
+    window.majEtatSyncUI("Sync : OK", "#15803d");
+  }catch(e){
+    window.majEtatSyncUI("Sync : refusée / hors ligne", "#991b1b");
+    throw e;
+  }
+};
+window.supprimerClasseFirestore = async function(annee, nomClasse){
+  if(!window.db||!nomClasse)return;
+  const an=typeof nomClasse==="string"?(annee||"2026-2027"):"2026-2027";
+  const cl=typeof nomClasse==="string"?nomClasse:annee;
+  await deleteDoc(doc(window.db,"classe",idDocClasseAnnee(an,cl)));
+};
+window.synchroniserEtatGlobalFirestore = async function(annee, payloadEtat){
+  if(!window.db||!payloadEtat)return;
+  const an=annee||"2026-2027";
+  const docPayload={annee:an,etat:payloadEtat,misAJourLe:serverTimestamp(),clientTs:Date.now()};
+  if(!verifierTailleDoc("état "+an, docPayload))return;
+  try{
+    await setDoc(doc(window.db,"etat_application","etat_"+normaliserIdAnnee(an)),docPayload,{merge:true});
+    window.majEtatSyncUI("Sync : OK", "#15803d");
+  }catch(e){
+    window.majEtatSyncUI("Sync : refusée / hors ligne", "#991b1b");
+    throw e;
+  }
+};
+window.sauverArchiveFirestore = async function(annee, snap){
+  if(!window.db||!annee||!snap)return;
+  const cle="archive_"+normaliserIdAnnee(annee);
+  const payload={annee:annee,archive:snap,misAJourLe:serverTimestamp(),clientTs:Date.now()};
+  if(!verifierTailleDoc("archive "+annee, payload))return;
+  await setDoc(doc(window.db,"archives",cle),payload,{merge:true});
+};
+window.chargerToutesClassesFirestore = async function(annee){
+  if(!window.db)return[];
+  const snap=annee?await getDocs(query(collection(window.db,"classe"),where("annee","==",annee))):await getDocs(collection(window.db,"classe"));
+  const res=[];snap.forEach((d)=>res.push({id:d.id,...d.data()}));return res;
+};
+window.chargerEtatGlobalFirestore = async function(annee){
+  if(!window.db)return null;
+  const snap=await getDoc(doc(window.db,"etat_application","etat_"+normaliserIdAnnee(annee||"2026-2027")));
+  return snap.exists()?snap.data():null;
+};
+window.enregistrerActivite = async function(auteur, role, classe, eleve, motif){
+  if(!window.db)return;
+  await addDoc(collection(window.db,"activites"),{auteur,role,classe,eleve,motif,date:serverTimestamp(),dateTs:Date.now()});
+};
 let unsubAct=null,unsubCl=null,unsubEtat=null,anneeEcoute=null;
 window.demarrerEcouteFirestore = function(anneeCible){
   if(!window.db)return;
   const an=anneeCible||(typeof window.obtenirAnneeActive==="function"?window.obtenirAnneeActive():"2026-2027");
-  if(!unsubAct)unsubAct=onSnapshot(query(collection(window.db,"activites"),orderBy("date","desc")),(snap)=>{const l=[];snap.forEach((d)=>l.push({id:d.id,...d.data()}));if(typeof window.afficherActivitesUI==="function")window.afficherActivitesUI(l);},(e)=>console.warn(e));
-  if(unsubCl&&anneeEcoute!==an){unsubCl();unsubCl=null;}
-  if(!unsubCl)unsubCl=onSnapshot(query(collection(window.db,"classe"),where("annee","==",an)),(snap)=>{const l=[];snap.forEach((d)=>l.push({id:d.id,...d.data()}));if(typeof window.recevoirClassesFirestore==="function")window.recevoirClassesFirestore(l);},(e)=>console.warn(e));
-  if(unsubEtat&&anneeEcoute!==an){unsubEtat();unsubEtat=null;}
-  anneeEcoute=an;
-  if(!unsubEtat)unsubEtat=onSnapshot(doc(window.db,"etat_application","etat_"+normaliserIdAnnee(an)),(snap)=>{if(!snap.exists())return;if(typeof window.recevoirEtatGlobalFirestore==="function")window.recevoirEtatGlobalFirestore(snap.data());},(e)=>console.warn(e));
+  if(!unsubAct){
+    unsubAct=onSnapshot(query(collection(window.db,"activites"),orderBy("date","desc"),limit(100)),(snap)=>{
+      const l=[];snap.forEach((d)=>l.push({id:d.id,...d.data()}));
+      if(typeof window.afficherActivitesUI==="function")window.afficherActivitesUI(l);
+    },(e)=>console.warn(e));
+  }
+  if(anneeEcoute!==an){
+    if(unsubCl){unsubCl();unsubCl=null;}
+    if(unsubEtat){unsubEtat();unsubEtat=null;}
+    anneeEcoute=an;
+  }
+  if(!unsubCl){
+    unsubCl=onSnapshot(query(collection(window.db,"classe"),where("annee","==",an)),(snap)=>{
+      const l=[];snap.forEach((d)=>l.push({id:d.id,...d.data()}));
+      if(typeof window.recevoirClassesFirestore==="function")window.recevoirClassesFirestore(l);
+    },(e)=>window.majEtatSyncUI("Sync : lecture bloquée","#991b1b"));
+  }
+  if(!unsubEtat){
+    unsubEtat=onSnapshot(doc(window.db,"etat_application","etat_"+normaliserIdAnnee(an)),(snap)=>{
+      if(!snap.exists())return;
+      if(typeof window.recevoirEtatGlobalFirestore==="function")window.recevoirEtatGlobalFirestore(snap.data());
+    },(e)=>window.majEtatSyncUI("Sync : état bloqué","#991b1b"));
+  }
 };
-window.demarrerEcouteClassesFirestore=window.demarrerEcouteFirestore;window.demarrerEcouteFirestore();
+window.demarrerEcouteClassesFirestore=window.demarrerEcouteFirestore;
+window.demarrerEcouteFirestore();
 </script>
 </body>
 </html>
