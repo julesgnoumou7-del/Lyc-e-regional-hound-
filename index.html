@@ -221,7 +221,6 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid var(--blue-60
     </table>
   </div>
 </div>
-
 <div class="card no-print">
 <details class="fenetre-boite">
   <summary>RÉGLAGES CONVOCATION + AVERTISSEMENT - Décidé par le Conseiller et son équipe</summary>
@@ -763,6 +762,10 @@ document.addEventListener('DOMContentLoaded', function(){
       });
       return{classe:cl,just:j,nonjust:nj,total:j+nj};
     });
+    var svgCourbe=document.querySelector('#grapheCourbesClasses svg');
+    var courbeSvgArchive=svgCourbe
+      ?new XMLSerializer().serializeToString(svgCourbe)
+      :(typeof construireSvgCourbeArchive==='function'?construireSvgCourbeArchive(statsCourbes):'');
     return{
       annee:annee,
       verrouilleLe:Date.now(),
@@ -771,6 +774,7 @@ document.addEventListener('DOMContentLoaded', function(){
       infosClasses:infosClones,
       edtParClasseArchive:edtParClasseArchive,
       courbes:statsCourbes,
+      courbeSvgArchive:courbeSvgArchive,
       analyseAutoArchive:genererTexteAnalyseCourbes(statsCourbes,'l\'année complète'),
       eleves:eleves.map(function(e){
         var copy=Object.assign({},e);
@@ -823,6 +827,35 @@ document.addEventListener('DOMContentLoaded', function(){
       return aEleves||aCourbes;
     }catch(e){return false;}
   }
+  function capturerCourbeSvgActuelle(){
+    var svg=document.querySelector('#grapheCourbesClasses svg');
+    if(!svg)return'';
+    return new XMLSerializer().serializeToString(svg);
+  }
+  function construireSvgCourbeArchive(stats){
+    var liste=(Array.isArray(stats)?stats:[]).filter(function(s){return!estClasseExclueBilanArchive(s.classe);});
+    if(!liste.length)return'';
+    var w=Math.max(360,liste.length*82),h=210;
+    var maxVal=Math.max(5,Math.max.apply(null,liste.map(function(s){return Math.max(Number(s.just||0),Number(s.nonjust||0),Number(s.total||0));})));
+    var ptsJ='',ptsNJ='',labels='';
+    liste.forEach(function(s,i){
+      var j=Number(s.just||0),nj=Number(s.nonjust||0);
+      var x=50+(liste.length===1?80:i*((w-90)/(liste.length-1)));
+      var yJ=h-38-((j/maxVal)*(h-68));
+      var yNJ=h-38-((nj/maxVal)*(h-68));
+      ptsJ+=(i?' ':'')+x+','+yJ;
+      ptsNJ+=(i?' ':'')+x+','+yNJ;
+      labels+='<line x1="'+x+'" y1="22" x2="'+x+'" y2="'+(h-34)+'" stroke="#e2e8f0" stroke-dasharray="3,3"/>'
+        +'<text x="'+x+'" y="'+(h-12)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#081f44">'+s.classe+'</text>'
+        +'<circle cx="'+x+'" cy="'+yJ+'" r="4.5" fill="#15803d"/><text x="'+x+'" y="'+(yJ-8)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">'+j+'h</text>'
+        +'<circle cx="'+x+'" cy="'+yNJ+'" r="4.5" fill="#dc2626"/><text x="'+x+'" y="'+(yNJ+15)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">'+nj+'h</text>';
+    });
+    return '<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:auto;display:block">'
+      +'<line x1="36" y1="'+(h-34)+'" x2="'+(w-16)+'" y2="'+(h-34)+'" stroke="#94a3b8" stroke-width="1.5"/>'
+      +'<polyline fill="none" stroke="#15803d" stroke-width="3" points="'+ptsJ+'"/>'
+      +'<polyline fill="none" stroke="#dc2626" stroke-width="3" points="'+ptsNJ+'"/>'
+      +labels+'</svg>';
+  }
   document.getElementById('btnArchiver').addEventListener('click',function(){
     if(!verifierCodeArchiveUnique())return;
     var an=anneeArchiveCible.value||anneePrecedenteDe(anneeActuelle);
@@ -832,6 +865,9 @@ document.addEventListener('DOMContentLoaded', function(){
     if(dejaVerrouilleeAvecDonnees){
       var existant=JSON.parse(rawEx||'{}');
       existant.verrouille=true;
+      if(!existant.courbeSvgArchive&&Array.isArray(existant.courbes)){
+        existant.courbeSvgArchive=construireSvgCourbeArchive(existant.courbes);
+      }
       verrouillerDossierUnique(an,existant);
       majArchives();
       afficherMessageArchiveVidee(an,true);
@@ -840,6 +876,7 @@ document.addEventListener('DOMContentLoaded', function(){
     }
     if(!confirm('Verrouiller '+an+' ? Les élèves, professeurs, EDT par classe, courbes et analyse automatique seront archivés, et le tableau de bord repartira à zéro pour la nouvelle année.'))return;
     var snap=construireSnapshotAnnee(an);
+    snap.courbeSvgArchive=capturerCourbeSvgActuelle()||construireSvgCourbeArchive(snap.courbes);
     snap.verrouille=true;
     snap.verrouilleTs=snap.verrouilleLe;
     snap.date=new Date().toLocaleDateString('fr-FR');
@@ -875,11 +912,19 @@ document.addEventListener('DOMContentLoaded', function(){
     });
     var html='<div class="flex" style="justify-content:space-between;align-items:center"><h4 style="margin:0;color:var(--navy-900)">Bilan Annuel Verrouillé — '+d.annee+'</h4><button type="button" class="btn btn-blue" id="btnImprimerBilanArchive" style="width:auto;padding:6px 12px;font-size:12px">IMPRIMER BILAN + LOGO</button></div>';
     if(Array.isArray(d.courbes)&&d.courbes.length){
-      var rowsCourbes=d.courbes.filter(function(s){return!estClasseExclueBilanArchive(s.classe);}).map(function(s){
+      var courbesFiltrees=d.courbes.filter(function(s){return!estClasseExclueBilanArchive(s.classe);});
+      var svgArchive=d.courbeSvgArchive||construireSvgCourbeArchive(courbesFiltrees);
+      var courbeHtml=svgArchive
+        ?('<div class="sous-bloc-classe" style="margin-bottom:8px">'
+          +'<div style="font-size:12.5px;font-weight:800;color:var(--navy-900);margin-bottom:6px">'
+          +'<span style="color:var(--ok-800)">● Justifiées</span> &nbsp;|&nbsp; <span style="color:var(--danger-600)">● Non Justifiées</span>'
+          +'</div>'+svgArchive+'</div>')
+        :'';
+      var rowsCourbes=courbesFiltrees.map(function(s){
         return'<tr><td><b>'+s.classe+'</b></td><td style="color:var(--ok-800);font-weight:700">'+(s.just||0)+'h</td><td style="color:var(--danger-600);font-weight:700">'+(s.nonjust||0)+'h</td><td><b>'+(s.total||0)+'h</b></td></tr>';
       }).join('');
       var analyseHtml=d.analyseAutoArchive?('<div class="sous-bloc-classe" style="background:var(--slate-50);font-size:13px;margin-bottom:8px">'+d.analyseAutoArchive+'</div>'):'';
-      html+='<details class="fenetre-boite" style="margin-top:8px" open><summary>Courbes &amp; Synthèse Archivées ('+d.annee+')</summary><div class="fenetre-corps" style="overflow:auto">'+analyseHtml+'<table><thead><tr><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Total</th></tr></thead><tbody>'+rowsCourbes+'</tbody></table></div></details>';
+      html+='<details class="fenetre-boite" style="margin-top:8px" open><summary>Courbes &amp; Synthèse Archivées ('+d.annee+')</summary><div class="fenetre-corps" style="overflow:auto">'+courbeHtml+analyseHtml+'<table><thead><tr><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Total</th></tr></thead><tbody>'+rowsCourbes+'</tbody></table></div></details>';
     }
     var classesKeys=Object.keys(parClasse).sort(function(a,b){return a.localeCompare(b,'fr');});
     if(!classesKeys.length)html+='<p><i>Aucune liste d\'élèves archivée pour cette année.</i></p>';
