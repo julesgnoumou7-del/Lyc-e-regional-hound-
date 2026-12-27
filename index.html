@@ -515,22 +515,26 @@ document.addEventListener('DOMContentLoaded', function(){
     alert('Année archivée : '+(label||'modification')+' réservée au Conseiller.');
     return false;
   }
-  function verrouillerDossierUnique(anCible){
+  function verrouillerDossierUnique(anCible,snapFourni){
     var cle='archive_'+anCible,existant={};
     try{existant=JSON.parse(localStorage.getItem(cle)||'{}');}catch(e){}
     var infosAn=JSON.parse(localStorage.getItem('hounde_infos_classes_'+anCible)||'{}');
     var maintenant=Date.now();
     demarquerArchiveSupprimee(cle);
-    var payload=Object.assign({},existant,{
+    var existantEleves=Array.isArray(existant.eleves)?existant.eleves:[];
+    var sourceEleves=(snapFourni&&Array.isArray(snapFourni.eleves)&&snapFourni.eleves.length)
+      ?snapFourni.eleves
+      :(existantEleves.length?existantEleves:(anCible===anneeActuelle?eleves:chargerElevesAnnee(anCible)));
+    var payload=Object.assign({},existant,snapFourni||{},{
       annee:anCible,
       verrouille:true,
       verrouilleLe:existant.verrouilleLe||maintenant,
       verrouilleTs:existant.verrouilleTs||maintenant,
       date:existant.date||new Date().toLocaleDateString('fr-FR'),
-      classes:existant.classesListe||classesListe.slice(),
-      profsParMatiere:existant.profsSnapshot||Object.assign({},profs),
-      dossiersClasses:existant.infosClasses||infosAn,
-      eleves:Array.isArray(existant.eleves)?existant.eleves:(anCible===anneeActuelle?eleves:chargerElevesAnnee(anCible))
+      classes:existant.classesListe||(snapFourni&&snapFourni.classesListe)||classesListe.slice(),
+      profsParMatiere:existant.profsSnapshot||(snapFourni&&snapFourni.profsSnapshot)||Object.assign({},profs),
+      dossiersClasses:existant.infosClasses||(snapFourni&&snapFourni.infosClasses)||infosAn,
+      eleves:sourceEleves
     });
     localStorage.setItem(cle,JSON.stringify(payload));
   }
@@ -725,6 +729,23 @@ document.addEventListener('DOMContentLoaded', function(){
     var k=normaliserCleClasseArchive(nom);
     return !k||estAnneeScolaire(nom)||k==='4emea';
   }
+  function genererTexteAnalyseCourbes(stats,periode){
+    var totJ=0,totNJ=0,pic=null,alertesCl=[];
+    stats.forEach(function(s){
+      totJ+=s.just;totNJ+=s.nonjust;
+      if(!pic||s.total>pic.total)pic=s;
+      if(s.nonjust>=seuils.avert||s.total>=seuils.tot)alertesCl.push(s.classe);
+    });
+    var totGlobal=totJ+totNJ;
+    if(!totGlobal){
+      return '<b style="color:var(--navy-900)">Analyse automatique ('+periode+') :</b> Aucune absence enregistrée sur cette période. La courbe reste plate au niveau zéro — situation disciplinaire saine.';
+    }
+    var pctNJ=Math.round((totNJ/totGlobal)*100),pctJ=100-pctNJ;
+    var picTxt=(pic&&pic.total>0)?('Le pic de la courbe se situe en <b>'+pic.classe+'</b> avec <b>'+pic.total+'h</b> ('+pic.nonjust+'h NJ / '+pic.just+'h J).'):'';
+    var tendance=(pctNJ>=60)?'La courbe rouge (Non Justifiées) domine nettement ('+pctNJ+'% contre '+pctJ+'% de justifiées) : priorité au contrôle d\'assiduité et aux appels aux parents.':(pctJ>pctNJ?'La courbe verte (Justifiées) est majoritaire ('+pctJ+'% contre '+pctNJ+'%) : les absences sont majoritairement signalées ou médicales.':'Équilibre entre absences justifiées ('+pctJ+'%) et non justifiées ('+pctNJ+'%).');
+    var reco=alertesCl.length?('<br><span style="color:var(--danger-900);font-weight:800">Classes à surveiller en priorité : '+alertesCl.join(', ')+'</span> — déclencher avertissements / convocations selon les seuils.'):'<br><span style="color:var(--ok-800);font-weight:800">Aucune classe ne dépasse les seuils critiques d\'alerte.</span>';
+    return '<b style="color:var(--navy-900)">Analyse &amp; interprétation automatique ('+periode+') :</b> '+picTxt+' '+tendance+reco;
+  }
   function construireSnapshotAnnee(annee){
     var infos=chargerInfosClasses();
     var infosClones=clonerInfosClassesSansMut(infos);
@@ -750,6 +771,7 @@ document.addEventListener('DOMContentLoaded', function(){
       infosClasses:infosClones,
       edtParClasseArchive:edtParClasseArchive,
       courbes:statsCourbes,
+      analyseAutoArchive:genererTexteAnalyseCourbes(statsCourbes,'l\'année complète'),
       eleves:eleves.map(function(e){
         var copy=Object.assign({},e);
         copy.photo=e.photo||'';
@@ -763,22 +785,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var box=document.getElementById('analyseCourbesAuto');
     if(!box)return;
     var periode=(tri==='T1')?'Trimestre 1':((tri==='T2')?'Trimestre 2':((tri==='T3')?'Trimestre 3':'l\'année complète'));
-    var totJ=0,totNJ=0,pic=null,alertesCl=[];
-    stats.forEach(function(s){
-      totJ+=s.just;totNJ+=s.nonjust;
-      if(!pic||s.total>pic.total)pic=s;
-      if(s.nonjust>=seuils.avert||s.total>=seuils.tot)alertesCl.push(s.classe);
-    });
-    var totGlobal=totJ+totNJ;
-    if(!totGlobal){
-      box.innerHTML='<b style="color:var(--navy-900)">Analyse automatique ('+periode+') :</b> Aucune absence enregistrée sur cette période. La courbe reste plate au niveau zéro — situation disciplinaire saine.';
-      return;
-    }
-    var pctNJ=Math.round((totNJ/totGlobal)*100),pctJ=100-pctNJ;
-    var picTxt=(pic&&pic.total>0)?('Le pic de la courbe se situe en <b>'+pic.classe+'</b> avec <b>'+pic.total+'h</b> ('+pic.nonjust+'h NJ / '+pic.just+'h J).'):'';
-    var tendance=(pctNJ>=60)?'La courbe rouge (Non Justifiées) domine nettement ('+pctNJ+'% contre '+pctJ+'% de justifiées) : priorité au contrôle d\'assiduité et aux appels aux parents.':(pctJ>pctNJ?'La courbe verte (Justifiées) est majoritaire ('+pctJ+'% contre '+pctNJ+'%) : les absences sont majoritairement signalées ou médicales.':'Équilibre entre absences justifiées ('+pctJ+'%) et non justifiées ('+pctNJ+'%).');
-    var reco=alertesCl.length?('<br><span style="color:var(--danger-900);font-weight:800">Classes à surveiller en priorité : '+alertesCl.join(', ')+'</span> — déclencher avertissements / convocations selon les seuils.'):'<br><span style="color:var(--ok-800);font-weight:800">Aucune classe ne dépasse les seuils critiques d\'alerte.</span>';
-    box.innerHTML='<b style="color:var(--navy-900)">Analyse &amp; interprétation automatique ('+periode+') :</b> '+picTxt+' '+tendance+reco;
+    box.innerHTML=genererTexteAnalyseCourbes(stats,periode);
   }
   function rendreDashboardExcel(){var tri=(document.getElementById('trimestreGraphe')&&document.getElementById('trimestreGraphe').value)||'ALL';var stats=classesListe.map(function(cl){var j=0,nj=0;eleves.filter(function(e){return e.classe===cl;}).forEach(function(e){(e.absences||[]).forEach(function(a){if(tri!=='ALL'&&trimestreDeDate(a.date)!==tri)return;var p=a.nbHeures||1;if(a.type==='just')j+=p;else nj+=p;});});return{classe:cl,just:j,nonjust:nj,total:j+nj};});var w=Math.max(360,stats.length*82),h=200,maxVal=Math.max(5,Math.max.apply(null,stats.map(function(s){return Math.max(s.just,s.nonjust,s.total);})));var ptsJ='',ptsNJ='',labels='';stats.forEach(function(s,i){var x=50+(stats.length===1?80:i*((w-90)/(stats.length-1))),yJ=h-35-((s.just/maxVal)*(h-65)),yNJ=h-35-((s.nonjust/maxVal)*(h-65));ptsJ+=(i?' ':'')+x+','+yJ;ptsNJ+=(i?' ':'')+x+','+yNJ;labels+='<text x="'+x+'" y="'+(h-12)+'" text-anchor="middle" font-size="11" fill="#081f44">'+s.classe+'</text><circle cx="'+x+'" cy="'+yJ+'" r="4" fill="#15803d"/><circle cx="'+x+'" cy="'+yNJ+'" r="4" fill="#dc2626"/>';});document.getElementById('grapheCourbesClasses').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:auto"><polyline fill="none" stroke="#15803d" stroke-width="3" points="'+ptsJ+'"/><polyline fill="none" stroke="#dc2626" stroke-width="3" points="'+ptsNJ+'"/>'+labels+'</svg>';analyserCourbesClasses(stats,tri);}
   document.getElementById('trimestreGraphe').addEventListener('change',rendreDashboardExcel);
@@ -798,24 +805,47 @@ document.addEventListener('DOMContentLoaded', function(){
   function majBoutonArchive(){var estC=(role==='C');document.getElementById('btnArchiver').disabled=!estC;document.getElementById('btnChangerCodeArchive').disabled=!estC;document.getElementById('txtArchive').textContent=estC?'Mode Conseiller actif : verrouillage 14j et restauration avant 14j disponibles.':'Seul le Conseiller peut verrouiller ou déverrouiller une année.';majAffichageCodeArchive();}
   function verifierCodeArchiveUnique(){if(role!=='C'){alert('Seul le Conseiller peut verrouiller une année !');return false;}var t=document.getElementById('codeArchive').value.trim(),v=obtenirCodeArchiveUnique();if(!t||t!==v){alert('Code unique incorrect !');return false;}return true;}
   document.getElementById('btnChangerCodeArchive').addEventListener('click',function(){if(role!=='C')return;var nv=document.getElementById('nouveauCodeArchive').value.trim();if(!nv)return;localStorage.setItem('hounde_code_archive',nv);document.getElementById('codeArchive').value=nv;document.getElementById('nouveauCodeArchive').value='';majAffichageCodeArchive();planifierSyncEtatGlobal();alert('Code unique enregistré : '+nv);});
-  function afficherMessageArchiveVidee(an){
+  function afficherMessageArchiveVidee(an,dejaArchivee){
     var txt=document.getElementById('txtArchive');
-    if(txt){txt.innerHTML='<b>Dossiers de classes vidés et archivés dans « ARCHIVE ANNÉE - VERROUILLÉE ».</b> ('+an+')';}
+    var msg=dejaArchivee
+      ?('<b>'+an+' est déjà verrouillée et archivée.</b> Vos classes, listes d\'élèves et courbes restent intactes dans les archives.')
+      :('<b>Dossiers de classes et tableau de bord Excel vidés et archivés dans « ARCHIVE ANNÉE - VERROUILLÉE ».</b> ('+an+')');
+    if(txt){txt.innerHTML=msg;}
     var box=document.getElementById('ficheBilanArchive');
-    if(box){box.innerHTML='<p style="margin:0;color:var(--navy-900);font-weight:700">Dossiers de classes vidés et archivés dans « ARCHIVE ANNÉE - VERROUILLÉE » — '+an+'.</p>';box.classList.remove('hidden');}
+    if(box){box.innerHTML='<p style="margin:0;color:var(--navy-900);font-weight:700">'+msg+'</p>';box.classList.remove('hidden');}
+  }
+  function archiveContientDonnees(raw){
+    if(!raw)return false;
+    try{
+      var d=JSON.parse(raw);
+      var aEleves=Array.isArray(d.eleves)&&d.eleves.length>0;
+      var aCourbes=Array.isArray(d.courbes)&&d.courbes.some(function(s){return(s.total||0)>0||(s.just||0)>0||(s.nonjust||0)>0;});
+      return aEleves||aCourbes;
+    }catch(e){return false;}
   }
   document.getElementById('btnArchiver').addEventListener('click',function(){
     if(!verifierCodeArchiveUnique())return;
     var an=anneeArchiveCible.value||anneePrecedenteDe(anneeActuelle);
-    if(!confirm('Verrouiller '+an+' ? Les élèves, professeurs, EDT par classe et courbes seront archivés, et les dossiers repartiront à zéro pour la nouvelle année.'))return;
+    var cle='archive_'+an;
+    var rawEx=localStorage.getItem(cle);
+    var dejaVerrouilleeAvecDonnees=archiveContientDonnees(rawEx);
+    if(dejaVerrouilleeAvecDonnees){
+      var existant=JSON.parse(rawEx||'{}');
+      existant.verrouille=true;
+      verrouillerDossierUnique(an,existant);
+      majArchives();
+      afficherMessageArchiveVidee(an,true);
+      pousserEtatGlobalMaintenant();
+      return;
+    }
+    if(!confirm('Verrouiller '+an+' ? Les élèves, professeurs, EDT par classe, courbes et analyse automatique seront archivés, et le tableau de bord repartira à zéro pour la nouvelle année.'))return;
     var snap=construireSnapshotAnnee(an);
     snap.verrouille=true;
     snap.verrouilleTs=snap.verrouilleLe;
     snap.date=new Date().toLocaleDateString('fr-FR');
-    var cle='archive_'+an;
     demarquerArchiveSupprimee(cle);
     localStorage.setItem(cle,JSON.stringify(snap));
-    if(typeof verrouillerDossierUnique==='function')verrouillerDossierUnique(an);
+    verrouillerDossierUnique(an,snap);
     eleves=[];
     try{localStorage.setItem('hounde_eleves_'+anneeActuelle,JSON.stringify([]));}catch(e){}
     localStorage.setItem('hounde_annee_verrouillee_reset_'+anneeActuelle,'1');
@@ -829,9 +859,9 @@ document.addEventListener('DOMContentLoaded', function(){
     majProfs();
     majArchives();
     afficher();
-    afficherMessageArchiveVidee(an);
+    afficherMessageArchiveVidee(an,false);
     pousserEtatGlobalMaintenant();
-    logActiviteEquipe('Archive',an,'Année verrouillée (14j) : élèves, profs, EDT et courbes archivés + réinitialisés');
+    logActiviteEquipe('Archive',an,'Année verrouillée (14j) : élèves, profs, EDT, courbes & analyse archivés');
   });
   function afficherBilanArchive(cleArchive){
     var d=JSON.parse(localStorage.getItem(cleArchive)||'{}'),box=document.getElementById('ficheBilanArchive');
@@ -848,7 +878,8 @@ document.addEventListener('DOMContentLoaded', function(){
       var rowsCourbes=d.courbes.filter(function(s){return!estClasseExclueBilanArchive(s.classe);}).map(function(s){
         return'<tr><td><b>'+s.classe+'</b></td><td style="color:var(--ok-800);font-weight:700">'+(s.just||0)+'h</td><td style="color:var(--danger-600);font-weight:700">'+(s.nonjust||0)+'h</td><td><b>'+(s.total||0)+'h</b></td></tr>';
       }).join('');
-      html+='<details class="fenetre-boite" style="margin-top:8px" open><summary>Courbes &amp; Synthèse Archivées ('+d.annee+')</summary><div class="fenetre-corps" style="overflow:auto"><table><thead><tr><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Total</th></tr></thead><tbody>'+rowsCourbes+'</tbody></table></div></details>';
+      var analyseHtml=d.analyseAutoArchive?('<div class="sous-bloc-classe" style="background:var(--slate-50);font-size:13px;margin-bottom:8px">'+d.analyseAutoArchive+'</div>'):'';
+      html+='<details class="fenetre-boite" style="margin-top:8px" open><summary>Courbes &amp; Synthèse Archivées ('+d.annee+')</summary><div class="fenetre-corps" style="overflow:auto">'+analyseHtml+'<table><thead><tr><th>Classe</th><th>Justifiées</th><th>Non Justifiées</th><th>Total</th></tr></thead><tbody>'+rowsCourbes+'</tbody></table></div></details>';
     }
     var classesKeys=Object.keys(parClasse).sort(function(a,b){return a.localeCompare(b,'fr');});
     if(!classesKeys.length)html+='<p><i>Aucune liste d\'élèves archivée pour cette année.</i></p>';
