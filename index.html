@@ -963,7 +963,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, deleteDoc, getDoc, addDoc, getDocs, onSnapshot, query, where, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const firebaseConfig = { apiKey: "AIzaSyCRYYK9BfP7cDKXJQRegyd1qR4amnhLUeo", authDomain: "gestion-des-absences-au-lrh.firebaseapp.com", projectId: "gestion-des-absences-au-lrh", storageBucket: "gestion-des-absences-au-lrh.firebasestorage.app", messagingSenderId: "213009864824", appId: "1:213009864824:web:5fe9fbfe711db98669b58d", measurementId: "G-PT69QT1XPH" };
@@ -972,20 +972,26 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 window.db = db;
 
+// 3 nouveaux comptes à créer exactement dans Firebase Console -> Authentication -> Users
 const EMAILS_EQUIPE = {
-  C: "conseiller.lrh@tondomaine.bf",
-  "1": "educateur1.lrh@tondomaine.bf",
-  "2": "educateur2.lrh@tondomaine.bf"
+  C: "lrh.hounde.conseiller@gmail.com",
+  "1": "lrh.hounde.educ1@gmail.com",
+  "2": "lrh.hounde.educ2@gmail.com"
 };
 const MAX_DOC_BYTES = 900000;
 
+function majEtatSync(texte, couleur){
+  if(typeof window.majEtatSyncUI === "function"){
+    window.majEtatSyncUI(texte, couleur);
+  }
+}
 function tailleEstimeeOctets(obj){
   try{ return new Blob([JSON.stringify(obj)]).size; }catch(_){ return 0; }
 }
 function verifierTailleDoc(label, payload){
   const taille = tailleEstimeeOctets(payload);
   if(taille > MAX_DOC_BYTES){
-    window.majEtatSyncUI("Sync : trop lourd ("+label+")", "#991b1b");
+    majEtatSync("Sync : trop lourd ("+label+")", "#991b1b");
     return false;
   }
   return true;
@@ -994,103 +1000,128 @@ function normaliserIdClasse(n){return(n||"classe").normalize("NFD").replace(/[\u
 function normaliserIdAnnee(a){return(a||"2026-2027").replace(/[^a-zA-Z0-9_-]/g,"_")||"2026-2027";}
 function idDocClasseAnnee(annee, nomClasse){return normaliserIdAnnee(annee)+"__"+normaliserIdClasse(nomClasse);}
 
+let unsubAct=null, unsubCl=null, unsubEtat=null, anneeEcoute=null;
+function stopperEcoutesFirestore(){
+  if(unsubAct){ unsubAct(); unsubAct=null; }
+  if(unsubCl){ unsubCl(); unsubCl=null; }
+  if(unsubEtat){ unsubEtat(); unsubEtat=null; }
+  anneeEcoute = null;
+}
+
 window.connecterFirebaseEquipe = async function(role, motDePasse){
   const email = EMAILS_EQUIPE[role];
   if(!email || !motDePasse) return;
   try{
     await signInWithEmailAndPassword(auth, email, motDePasse);
-    window.majEtatSyncUI("Sync : connecté ("+role+")", "#15803d");
+    majEtatSync("Sync : connecté ("+role+")", "#15803d");
+    const an = typeof window.obtenirAnneeActive === "function" ? window.obtenirAnneeActive() : "2026-2027";
+    window.demarrerEcouteFirestore(an);
   }catch(e){
-    window.majEtatSyncUI("Sync : local (Auth à vérifier)", "#b47b0c");
+    majEtatSync("Sync : Auth refusée ("+(e && e.code ? e.code : "erreur")+")", "#991b1b");
     throw e;
   }
 };
 window.deconnecterFirebaseEquipe = async function(){
+  stopperEcoutesFirestore();
   try{ await signOut(auth); }catch(_){}
+  majEtatSync("Sync : déconnecté", "#64748b");
 };
 window.synchroniserClasseFirestore = async function(annee, nomClasse, elevesClasse){
-  if(!window.db||!nomClasse)return;
-  const an=annee||"2026-2027";
-  const payload={annee:an,nomClasse:nomClasse,eleves:elevesClasse||[],misAJourLe:serverTimestamp(),clientTs:Date.now()};
-  if(!verifierTailleDoc("classe "+nomClasse, payload))return;
+  if(!window.db || !nomClasse || !auth.currentUser) return;
+  const an = annee || "2026-2027";
+  const payload = {annee:an, nomClasse:nomClasse, eleves:elevesClasse||[], misAJourLe:serverTimestamp(), clientTs:Date.now()};
+  if(!verifierTailleDoc("classe "+nomClasse, payload)) return;
   try{
-    await setDoc(doc(window.db,"classe",idDocClasseAnnee(an,nomClasse)),payload,{merge:true});
-    window.majEtatSyncUI("Sync : OK", "#15803d");
+    await setDoc(doc(window.db,"classe",idDocClasseAnnee(an,nomClasse)), payload, {merge:true});
+    majEtatSync("Sync : OK", "#15803d");
   }catch(e){
-    window.majEtatSyncUI("Sync : refusée / hors ligne", "#991b1b");
+    majEtatSync("Sync : refusée / hors ligne", "#991b1b");
     throw e;
   }
 };
 window.supprimerClasseFirestore = async function(annee, nomClasse){
-  if(!window.db||!nomClasse)return;
-  const an=typeof nomClasse==="string"?(annee||"2026-2027"):"2026-2027";
-  const cl=typeof nomClasse==="string"?nomClasse:annee;
-  await deleteDoc(doc(window.db,"classe",idDocClasseAnnee(an,cl)));
+  if(!window.db || !nomClasse || !auth.currentUser) return;
+  await deleteDoc(doc(window.db,"classe",idDocClasseAnnee(annee||"2026-2027", nomClasse)));
 };
 window.synchroniserEtatGlobalFirestore = async function(annee, payloadEtat){
-  if(!window.db||!payloadEtat)return;
-  const an=annee||"2026-2027";
-  const docPayload={annee:an,etat:payloadEtat,misAJourLe:serverTimestamp(),clientTs:Date.now()};
-  if(!verifierTailleDoc("état "+an, docPayload))return;
+  if(!window.db || !payloadEtat || !auth.currentUser) return;
+  const an = annee || "2026-2027";
+  const docPayload = {annee:an, etat:payloadEtat, misAJourLe:serverTimestamp(), clientTs:Date.now()};
+  if(!verifierTailleDoc("état "+an, docPayload)) return;
   try{
-    await setDoc(doc(window.db,"etat_application","etat_"+normaliserIdAnnee(an)),docPayload,{merge:true});
-    window.majEtatSyncUI("Sync : OK", "#15803d");
+    await setDoc(doc(window.db,"etat_application","etat_"+normaliserIdAnnee(an)), docPayload, {merge:true});
+    majEtatSync("Sync : OK", "#15803d");
   }catch(e){
-    window.majEtatSyncUI("Sync : refusée / hors ligne", "#991b1b");
+    majEtatSync("Sync : refusée / hors ligne", "#991b1b");
     throw e;
   }
 };
 window.sauverArchiveFirestore = async function(annee, snap){
-  if(!window.db||!annee||!snap)return;
-  const cle="archive_"+normaliserIdAnnee(annee);
-  const payload={annee:annee,archive:snap,misAJourLe:serverTimestamp(),clientTs:Date.now()};
-  if(!verifierTailleDoc("archive "+annee, payload))return;
-  await setDoc(doc(window.db,"archives",cle),payload,{merge:true});
+  if(!window.db || !annee || !snap || !auth.currentUser) return;
+  const cle = "archive_"+normaliserIdAnnee(annee);
+  const payload = {annee:annee, archive:snap, misAJourLe:serverTimestamp(), clientTs:Date.now()};
+  if(!verifierTailleDoc("archive "+annee, payload)) return;
+  await setDoc(doc(window.db,"archives",cle), payload, {merge:true});
 };
 window.chargerToutesClassesFirestore = async function(annee){
-  if(!window.db)return[];
-  const snap=annee?await getDocs(query(collection(window.db,"classe"),where("annee","==",annee))):await getDocs(collection(window.db,"classe"));
-  const res=[];snap.forEach((d)=>res.push({id:d.id,...d.data()}));return res;
+  if(!window.db || !auth.currentUser) return [];
+  const snap = annee ? await getDocs(query(collection(window.db,"classe"),where("annee","==",annee))) : await getDocs(collection(window.db,"classe"));
+  const res=[]; snap.forEach((d)=>res.push({id:d.id,...d.data()})); return res;
 };
 window.chargerEtatGlobalFirestore = async function(annee){
-  if(!window.db)return null;
-  const snap=await getDoc(doc(window.db,"etat_application","etat_"+normaliserIdAnnee(annee||"2026-2027")));
-  return snap.exists()?snap.data():null;
+  if(!window.db || !auth.currentUser) return null;
+  const snap = await getDoc(doc(window.db,"etat_application","etat_"+normaliserIdAnnee(annee||"2026-2027")));
+  return snap.exists() ? snap.data() : null;
 };
 window.enregistrerActivite = async function(auteur, role, classe, eleve, motif){
-  if(!window.db)return;
-  await addDoc(collection(window.db,"activites"),{auteur,role,classe,eleve,motif,date:serverTimestamp(),dateTs:Date.now()});
+  if(!window.db || !auth.currentUser) return;
+  await addDoc(collection(window.db,"activites"), {auteur, role, classe, eleve, motif, date:serverTimestamp(), dateTs:Date.now()});
 };
-let unsubAct=null,unsubCl=null,unsubEtat=null,anneeEcoute=null;
+
 window.demarrerEcouteFirestore = function(anneeCible){
-  if(!window.db)return;
-  const an=anneeCible||(typeof window.obtenirAnneeActive==="function"?window.obtenirAnneeActive():"2026-2027");
-  if(!unsubAct){
-    unsubAct=onSnapshot(query(collection(window.db,"activites"),orderBy("date","desc"),limit(100)),(snap)=>{
-      const l=[];snap.forEach((d)=>l.push({id:d.id,...d.data()}));
-      if(typeof window.afficherActivitesUI==="function")window.afficherActivitesUI(l);
-    },(e)=>console.warn(e));
+  if(!window.db || !auth.currentUser) return;
+  const an = anneeCible || (typeof window.obtenirAnneeActive === "function" ? window.obtenirAnneeActive() : "2026-2027");
+  if(anneeEcoute !== an){
+    stopperEcoutesFirestore();
+    anneeEcoute = an;
   }
-  if(anneeEcoute!==an){
-    if(unsubCl){unsubCl();unsubCl=null;}
-    if(unsubEtat){unsubEtat();unsubEtat=null;}
-    anneeEcoute=an;
+  if(!unsubAct){
+    unsubAct = onSnapshot(query(collection(window.db,"activites"),orderBy("date","desc"),limit(100)), (snap)=>{
+      const l=[]; snap.forEach((d)=>l.push({id:d.id,...d.data()}));
+      if(typeof window.afficherActivitesUI === "function") window.afficherActivitesUI(l);
+    }, (e)=>console.warn(e));
   }
   if(!unsubCl){
-    unsubCl=onSnapshot(query(collection(window.db,"classe"),where("annee","==",an)),(snap)=>{
-      const l=[];snap.forEach((d)=>l.push({id:d.id,...d.data()}));
-      if(typeof window.recevoirClassesFirestore==="function")window.recevoirClassesFirestore(l);
-    },(e)=>window.majEtatSyncUI("Sync : lecture bloquée","#991b1b"));
+    unsubCl = onSnapshot(query(collection(window.db,"classe"),where("annee","==",an)), (snap)=>{
+      const l=[]; snap.forEach((d)=>l.push({id:d.id,...d.data()}));
+      if(typeof window.recevoirClassesFirestore === "function") window.recevoirClassesFirestore(l);
+      majEtatSync("Sync : OK", "#15803d");
+    }, (e)=>{
+      unsubCl = null;
+      majEtatSync("Sync : lecture bloquée", "#991b1b");
+    });
   }
   if(!unsubEtat){
-    unsubEtat=onSnapshot(doc(window.db,"etat_application","etat_"+normaliserIdAnnee(an)),(snap)=>{
-      if(!snap.exists())return;
-      if(typeof window.recevoirEtatGlobalFirestore==="function")window.recevoirEtatGlobalFirestore(snap.data());
-    },(e)=>window.majEtatSyncUI("Sync : état bloqué","#991b1b"));
+    unsubEtat = onSnapshot(doc(window.db,"etat_application","etat_"+normaliserIdAnnee(an)), (snap)=>{
+      if(!snap.exists()) return;
+      if(typeof window.recevoirEtatGlobalFirestore === "function") window.recevoirEtatGlobalFirestore(snap.data());
+    }, (e)=>{
+      unsubEtat = null;
+      majEtatSync("Sync : état bloqué", "#991b1b");
+    });
   }
 };
-window.demarrerEcouteClassesFirestore=window.demarrerEcouteFirestore;
-window.demarrerEcouteFirestore();
+window.demarrerEcouteClassesFirestore = window.demarrerEcouteFirestore;
+
+onAuthStateChanged(auth, (user)=>{
+  if(user){
+    const an = typeof window.obtenirAnneeActive === "function" ? window.obtenirAnneeActive() : "2026-2027";
+    window.demarrerEcouteFirestore(an);
+  }else{
+    stopperEcoutesFirestore();
+    majEtatSync("Sync : connexion requise", "#b47b0c");
+  }
+});
 </script>
 </body>
 </html>
