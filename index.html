@@ -1010,7 +1010,7 @@ document.addEventListener('DOMContentLoaded', function(){
   majProfs();synchroniserSelectMatieresFiche();afficher();if(typeof window.demarrerEcouteFirestore==='function')window.demarrerEcouteFirestore(anneeActuelle);
 });
 </script>
-<script type="module">
+  <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, deleteDoc, getDoc, addDoc, getDocs, onSnapshot, query, where, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
@@ -1021,11 +1021,11 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 window.db = db;
 
-// 3 nouveaux comptes à créer exactement dans Firebase Console -> Authentication -> Users
+// Comptes d'équipe Firebase Authentication (vérifiez qu'il n'y a pas d'espace dans l'adresse Auth)
 const EMAILS_EQUIPE = {
-  C: "lrh.hounde.conseiller@gmail.com",
-  "1": "lrh.hounde.educ1@gmail.com",
-  "2": "lrh.hounde.educ2@gmail.com"
+  C: "conseiller.hounde@gmail.com",
+  "1": "educateur1.hounde@gmail.com",
+  "2": "educateur2.hounde@gmail.com"
 };
 const MAX_DOC_BYTES = 900000;
 
@@ -1048,6 +1048,12 @@ function verifierTailleDoc(label, payload){
 function normaliserIdClasse(n){return(n||"classe").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9_-]/g,"").toLowerCase()||"classe";}
 function normaliserIdAnnee(a){return(a||"2026-2027").replace(/[^a-zA-Z0-9_-]/g,"_")||"2026-2027";}
 function idDocClasseAnnee(annee, nomClasse){return normaliserIdAnnee(annee)+"__"+normaliserIdClasse(nomClasse);}
+function normaliserRoleEquipe(role){
+  const r = String(role || "").trim().toUpperCase();
+  if(r === "E1") return "1";
+  if(r === "E2") return "2";
+  return r;
+}
 
 let unsubAct=null, unsubCl=null, unsubEtat=null, anneeEcoute=null;
 function stopperEcoutesFirestore(){
@@ -1058,11 +1064,18 @@ function stopperEcoutesFirestore(){
 }
 
 window.connecterFirebaseEquipe = async function(role, motDePasse){
-  const email = EMAILS_EQUIPE[role];
-  if(!email || !motDePasse) return;
+  const cleRole = normaliserRoleEquipe(role);
+  const email = (EMAILS_EQUIPE[cleRole] || "").trim().toLowerCase();
+  const mdp = String(motDePasse || "").trim();
+  if(!email || !mdp){
+    const err = new Error("Rôle ou mot de passe manquant");
+    err.code = "auth/missing-credentials";
+    majEtatSync("Sync : identifiants manquants", "#991b1b");
+    throw err;
+  }
   try{
-    await signInWithEmailAndPassword(auth, email, motDePasse);
-    majEtatSync("Sync : connecté ("+role+")", "#15803d");
+    await signInWithEmailAndPassword(auth, email, mdp);
+    majEtatSync("Sync : connecté ("+cleRole+")", "#15803d");
     const an = typeof window.obtenirAnneeActive === "function" ? window.obtenirAnneeActive() : "2026-2027";
     window.demarrerEcouteFirestore(an);
   }catch(e){
@@ -1174,3 +1187,4 @@ onAuthStateChanged(auth, (user)=>{
 </script>
 </body>
 </html>
+
