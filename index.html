@@ -709,8 +709,57 @@ document.addEventListener('DOMContentLoaded', function(){
   document.getElementById('nomC').textContent=noms['C'];document.getElementById('nom1').textContent=noms['1'];document.getElementById('nom2').textContent=noms['2'];
   function choisir(v){role=v;document.getElementById('qui').value=v;document.getElementById('msgErreur').style.display='none';}
   document.getElementById('btnC').addEventListener('click',function(){choisir('C');});document.getElementById('btn1').addEventListener('click',function(){choisir('1');});document.getElementById('btn2').addEventListener('click',function(){choisir('2');});
-  document.getElementById('btnContinuer').addEventListener('click',function(){var v=document.getElementById('qui').value.trim();if(!v){document.getElementById('msgErreur').style.display='block';return;}if(document.getElementById('codeAcces').value.trim()!==codes[v]){alert('CODE FAUX !');return;}role=v;document.getElementById('pageConnexion').classList.add('hidden');document.getElementById('pageApp').classList.remove('hidden');document.getElementById('quiConnecte').textContent=noms[v]+' ('+rolesNom[v]+')';document.getElementById('vuPar').textContent=noms[v];document.getElementById('nouveauNom').value=noms[v];majBoutonArchive();majArchives();majProfs();synchroniserSelectMatieresFiche();afficher();window.scrollTo(0,0);if(typeof window.demarrerEcouteFirestore==='function')window.demarrerEcouteFirestore(anneeActuelle);});
-  document.getElementById('btnDeconnexion').addEventListener('click',function(){document.getElementById('pageApp').classList.add('hidden');document.getElementById('pageConnexion').classList.remove('hidden');document.getElementById('qui').value='';document.getElementById('codeAcces').value='';});
+  var btnContinuer=document.getElementById('btnContinuer'),connexionEnCours=false;
+  btnContinuer.addEventListener('click',async function(){
+    if(connexionEnCours)return;
+    var v=document.getElementById('qui').value.trim().toUpperCase();
+    if(v==='E1')v='1';if(v==='E2')v='2';
+    if(['C','1','2'].indexOf(v)===-1){document.getElementById('msgErreur').style.display='block';return;}
+    var codeSaisi=document.getElementById('codeAcces').value.trim();
+    if(!codeSaisi){alert('Tapez votre CODE secret !');return;}
+    if(typeof window.connecterFirebaseEquipe==='function'){
+      connexionEnCours=true;
+      var texteInit=btnContinuer.textContent;
+      btnContinuer.disabled=true;
+      btnContinuer.textContent='CONNEXION...';
+      try{
+        await window.connecterFirebaseEquipe(v,codeSaisi);
+        codes[v]=codeSaisi;
+        localStorage.setItem('hounde_codes',JSON.stringify(codes));
+      }catch(err){
+        var codeErr=(err&&err.code)?err.code:'erreur';
+        alert('Connexion Firebase refusée ('+codeErr+'). Vérifiez l\'e-mail et le mot de passe du rôle '+v+' dans Firebase Auth.');
+        btnContinuer.disabled=false;
+        btnContinuer.textContent=texteInit;
+        connexionEnCours=false;
+        return;
+      }
+      btnContinuer.disabled=false;
+      btnContinuer.textContent=texteInit;
+      connexionEnCours=false;
+    }else if(codeSaisi!==codes[v]){
+      alert('CODE FAUX !');
+      return;
+    }
+    role=v;
+    document.getElementById('pageConnexion').classList.add('hidden');
+    document.getElementById('pageApp').classList.remove('hidden');
+    document.getElementById('quiConnecte').textContent=noms[v]+' ('+rolesNom[v]+')';
+    document.getElementById('vuPar').textContent=noms[v];
+    document.getElementById('nouveauNom').value=noms[v];
+    majBoutonArchive();majArchives();majProfs();synchroniserSelectMatieresFiche();afficher();
+    window.scrollTo(0,0);
+    if(typeof window.demarrerEcouteFirestore==='function')window.demarrerEcouteFirestore(anneeActuelle);
+  });
+  document.getElementById('btnDeconnexion').addEventListener('click',async function(){
+    if(typeof window.deconnecterFirebaseEquipe==='function'){
+      try{await window.deconnecterFirebaseEquipe();}catch(_){}
+    }
+    document.getElementById('pageApp').classList.add('hidden');
+    document.getElementById('pageConnexion').classList.remove('hidden');
+    document.getElementById('qui').value='';
+    document.getElementById('codeAcces').value='';
+  });
   document.getElementById('btnChangerMoi').addEventListener('click',function(){var nn=document.getElementById('nouveauNom').value.trim();if(!nn){alert('Écrivez votre nouveau nom !');return;}var anc=document.getElementById('ancienCode').value.trim(),nouv=document.getElementById('nouveauCode').value.trim();if(nouv&&anc!==codes[role]){alert('Tapez votre ancien code exact !');return;}noms[role]=nn;localStorage.setItem('hounde_noms',JSON.stringify(noms));if(nouv){codes[role]=nouv;localStorage.setItem('hounde_codes',JSON.stringify(codes));}document.getElementById('nom'+role).textContent=nn;document.getElementById('quiConnecte').textContent=nn+' ('+rolesNom[role]+')';document.getElementById('vuPar').textContent=nn;document.getElementById('ancienCode').value='';document.getElementById('nouveauCode').value='';planifierSyncEtatGlobal();logActiviteEquipe('Équipe',nn,'Profil / code mis à jour');afficher();});
   function ajouterClasseManuelle(nomBrut,activer){var nc=nettoyerNomClasse(nomBrut);if(!nc||estAnneeScolaire(nc))return'';demarquerClasseSupprimee(nc);var ex=classesListe.find(function(c){return c.toLowerCase()===nc.toLowerCase();});var finalNom=ex||nc;if(!ex){classesListe.push(finalNom);localStorage.setItem('hounde_classes_4_6',JSON.stringify(classesListe));}remplirSelectsClasses();if(activer){document.getElementById('filtreClasse').value=finalNom;document.getElementById('eClasse').value=finalNom;document.getElementById('classeListeComplete').value=finalNom;}return finalNom;}
   function remplirSelectsClasses(){['eClasse','filtreClasse','classeListeComplete'].forEach(function(id){var s=document.getElementById(id),prev=s.value;s.innerHTML=id==='filtreClasse'?'<option value="Toutes">Toutes les classes</option>':'';classesListe.forEach(function(cl){var o=document.createElement('option');o.value=cl;o.textContent=cl;s.appendChild(o);});if(prev&&Array.from(s.options).some(function(o){return o.value===prev;}))s.value=prev;else if(id==='filtreClasse'&&classesListe.length)s.value=classesListe[0];});}
