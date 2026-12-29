@@ -1010,7 +1010,7 @@ document.addEventListener('DOMContentLoaded', function(){
   majProfs();synchroniserSelectMatieresFiche();afficher();if(typeof window.demarrerEcouteFirestore==='function')window.demarrerEcouteFirestore(anneeActuelle);
 });
 </script>
-  <script type="module">
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, deleteDoc, getDoc, addDoc, getDocs, onSnapshot, query, where, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
@@ -1136,8 +1136,28 @@ window.chargerEtatGlobalFirestore = async function(annee){
   return snap.exists() ? snap.data() : null;
 };
 window.enregistrerActivite = async function(auteur, role, classe, eleve, motif){
-  if(!window.db || !auth.currentUser) return;
-  await addDoc(collection(window.db,"activites"), {auteur, role, classe, eleve, motif, date:serverTimestamp(), dateTs:Date.now()});
+  if(!window.db || !auth.currentUser){
+    majEtatSync("Sync : activité non envoyée (non connecté)", "#991b1b");
+    return;
+  }
+  const payload = {
+    auteur: String(auteur || auth.currentUser.email || "Équipe").trim() || "Équipe",
+    role: String(role || "").trim(),
+    classe: String(classe || "-").trim() || "-",
+    eleve: String(eleve || "-").trim() || "-",
+    motif: String(motif || "Action enregistrée").trim() || "Action enregistrée",
+    uid: auth.currentUser.uid,
+    date: serverTimestamp(),
+    dateTs: Date.now()
+  };
+  try{
+    await addDoc(collection(window.db,"activites"), payload);
+    majEtatSync("Sync : OK", "#15803d");
+  }catch(e){
+    console.error("Erreur Firestore activites:", e);
+    majEtatSync("Sync : activité bloquée ("+(e && e.code ? e.code : "règles")+")", "#991b1b");
+    throw e;
+  }
 };
 
 window.demarrerEcouteFirestore = function(anneeCible){
@@ -1151,7 +1171,11 @@ window.demarrerEcouteFirestore = function(anneeCible){
     unsubAct = onSnapshot(query(collection(window.db,"activites"),orderBy("date","desc"),limit(100)), (snap)=>{
       const l=[]; snap.forEach((d)=>l.push({id:d.id,...d.data()}));
       if(typeof window.afficherActivitesUI === "function") window.afficherActivitesUI(l);
-    }, (e)=>console.warn(e));
+    }, (e)=>{
+      unsubAct = null;
+      console.warn("Snapshot activites bloqué:", e);
+      majEtatSync("Sync : journal bloqué", "#991b1b");
+    });
   }
   if(!unsubCl){
     unsubCl = onSnapshot(query(collection(window.db,"classe"),where("annee","==",an)), (snap)=>{
@@ -1187,4 +1211,3 @@ onAuthStateChanged(auth, (user)=>{
 </script>
 </body>
 </html>
-
