@@ -28,7 +28,8 @@
   --danger-600:#dc2626;
   --ok-800:#15803d;
   --shadow-card:0 14px 32px rgba(8,31,68,.11),0 2px 6px rgba(8,31,68,.05);
-}*{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif}
+}
+*{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif}
 body{
   margin:0;
   background:radial-gradient(circle at top,#edf3fb 0%,#dde7f5 52%,#cfdcec 100%);
@@ -452,15 +453,18 @@ document.addEventListener('DOMContentLoaded', function(){
   function csvCell(v){var s=String(v==null?'':v).replace(/"/g,'""');return /^[=+\-@]/.test(s)?"'"+s:s;}
   function formaterTelBF(tel){var d=(tel||'').replace(/\D/g,'');if(!d)return'';return(d.indexOf('226')===0&&d.length>8)?d:'226'+d;}
   function nettoyerNomClasse(nom){return(nom||'').replace(/\s+/g,' ').trim();}
+  function cleClasse(nom){return nettoyerNomClasse(nom).toLowerCase();}
+  function memeClasse(a,b){return cleClasse(a)===cleClasse(b);}
   function estAnneeScolaire(val){return /^\d{4}-\d{4}$/.test(nettoyerNomClasse(val));}
   function compresserImage(file,maxW,callback){var r=new FileReader();r.onload=function(ev){var img=new Image();img.onload=function(){var c=document.createElement('canvas'),ratio=Math.min(maxW/img.width,maxW/img.height,1);c.width=img.width*ratio;c.height=img.height*ratio;c.getContext('2d').drawImage(img,0,0,c.width,c.height);callback(c.toDataURL('image/jpeg',0.72));};img.src=ev.target.result;};r.readAsDataURL(file);}
-  var estApplicationDistante=false,dernierClientTsRecu=0,timerSyncEtat=null;
-  var classesSupprimeesLocale=JSON.parse(localStorage.getItem('hounde_classes_supprimees')||'[]').map(function(c){return nettoyerNomClasse(c).toLowerCase();});
+  var estApplicationDistante=false,dernierModifLocaleTs=0,timerSyncEtat=null;
+  window.obtenirDernierModifLocaleTs=function(){return dernierModifLocaleTs;};
+  var classesSupprimeesLocale=JSON.parse(localStorage.getItem('hounde_classes_supprimees')||'[]').map(function(c){return cleClasse(c);});
   var archivesSupprimeesLocale=JSON.parse(localStorage.getItem('hounde_archives_supprimees')||'[]');
   function marquerArchiveSupprimee(cleArchive){if(cleArchive&&archivesSupprimeesLocale.indexOf(cleArchive)===-1){archivesSupprimeesLocale.push(cleArchive);localStorage.setItem('hounde_archives_supprimees',JSON.stringify(archivesSupprimeesLocale));}}
   function demarquerArchiveSupprimee(cleArchive){archivesSupprimeesLocale=archivesSupprimeesLocale.filter(function(k){return k!==cleArchive;});localStorage.setItem('hounde_archives_supprimees',JSON.stringify(archivesSupprimeesLocale));}
-  function marquerClasseSupprimee(nomCl){var k=nettoyerNomClasse(nomCl).toLowerCase();if(k&&classesSupprimeesLocale.indexOf(k)===-1){classesSupprimeesLocale.push(k);localStorage.setItem('hounde_classes_supprimees',JSON.stringify(classesSupprimeesLocale));}}
-  function demarquerClasseSupprimee(nomCl){var k=nettoyerNomClasse(nomCl).toLowerCase();classesSupprimeesLocale=classesSupprimeesLocale.filter(function(x){return x!==k;});localStorage.setItem('hounde_classes_supprimees',JSON.stringify(classesSupprimeesLocale));}
+  function marquerClasseSupprimee(nomCl){var k=cleClasse(nomCl);if(k&&classesSupprimeesLocale.indexOf(k)===-1){classesSupprimeesLocale.push(k);localStorage.setItem('hounde_classes_supprimees',JSON.stringify(classesSupprimeesLocale));}}
+  function demarquerClasseSupprimee(nomCl){var k=cleClasse(nomCl);classesSupprimeesLocale=classesSupprimeesLocale.filter(function(x){return x!==k;});localStorage.setItem('hounde_classes_supprimees',JSON.stringify(classesSupprimeesLocale));}
   var anneeActuelle=localStorage.getItem('hounde_annee_active')||'2026-2027';
   var anneesPerso=JSON.parse(localStorage.getItem('hounde_annees_perso')||'[]');
   var anneeSelect=document.getElementById('anneeSelect'),anneeArchiveCible=document.getElementById('anneeArchiveCible');
@@ -484,7 +488,7 @@ document.addEventListener('DOMContentLoaded', function(){
   var noms=JSON.parse(localStorage.getItem('hounde_noms')||'{"C":"M. Kaboré","1":"M. Ouédraogo","2":"Mme Sawadogo"}');
   var codes=JSON.parse(localStorage.getItem('hounde_codes')||'{"C":"C2026","1":"E12026","2":"E22026"}');
   var rolesNom={'C':'conseiller','1':'éducateur 1','2':'éducateur 2'};
-  var classesListe=JSON.parse(localStorage.getItem('hounde_classes_4_6')||'["4ème","6ème A"]').map(nettoyerNomClasse).filter(function(c){return c&&!estAnneeScolaire(c)&&classesSupprimeesLocale.indexOf(c.toLowerCase())===-1;});
+  var classesListe=JSON.parse(localStorage.getItem('hounde_classes_4_6')||'["4ème","6ème A"]').map(nettoyerNomClasse).filter(function(c){return c&&!estAnneeScolaire(c)&&classesSupprimeesLocale.indexOf(cleClasse(c))===-1;});
   if(!classesListe.length)classesListe=['4ème','6ème A'];
   localStorage.setItem('hounde_classes_4_6',JSON.stringify(classesListe));
   var profs=JSON.parse(localStorage.getItem('hounde_profs')||'{}');
@@ -523,6 +527,7 @@ document.addEventListener('DOMContentLoaded', function(){
     localStorage.removeItem('archive_'+cible);
     localStorage.removeItem('hounde_annee_verrouillee_reset_'+cible);
     demarquerArchiveSupprimee('archive_'+cible);
+    dernierModifLocaleTs=Date.now();
     if(typeof window.supprimerArchiveFirestore==='function'){
       window.supprimerArchiveFirestore(cible).catch(function(){});
     }
@@ -591,9 +596,21 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   function pousserEtatGlobalMaintenant(){if(estApplicationDistante||typeof window.synchroniserEtatGlobalFirestore!=='function')return;window.synchroniserEtatGlobalFirestore(anneeActuelle,construirePayloadEtatGlobal()).catch(function(e){console.warn(e);});}
   function planifierSyncEtatGlobal(){if(estApplicationDistante)return;if(timerSyncEtat)clearTimeout(timerSyncEtat);timerSyncEtat=setTimeout(pousserEtatGlobalMaintenant,250);}
-  function pousserToutesClassesFirestore(){if(estApplicationDistante||typeof window.synchroniserClasseFirestore!=='function')return;var map={};classesListe.forEach(function(c){if(!estAnneeScolaire(c))map[c]=true;});eleves.forEach(function(e){var c=nettoyerNomClasse(e.classe);if(c&&!estAnneeScolaire(c))map[c]=true;});Object.keys(map).forEach(function(nomCl){window.synchroniserClasseFirestore(anneeActuelle,nomCl,eleves.filter(function(el){return nettoyerNomClasse(el.classe)===nomCl;})).catch(function(e){console.warn(e);});});}
+  function pousserToutesClassesFirestore(){if(estApplicationDistante||typeof window.synchroniserClasseFirestore!=='function')return;var map={};classesListe.forEach(function(c){if(!estAnneeScolaire(c))map[cleClasse(c)]=nettoyerNomClasse(c);});eleves.forEach(function(e){var c=nettoyerNomClasse(e.classe);if(c&&!estAnneeScolaire(c))map[cleClasse(c)]=c;});Object.keys(map).forEach(function(k){var nomCl=map[k];window.synchroniserClasseFirestore(anneeActuelle,nomCl,eleves.filter(function(el){return memeClasse(el.classe,nomCl);})).catch(function(e){console.warn(e);});});}
   function logActiviteEquipe(classeNom,eleveNom,detailAction){if(estApplicationDistante||typeof window.enregistrerActivite!=='function')return;window.enregistrerActivite((role&&noms[role])?noms[role]:'M. Kaboré',(role&&rolesNom[role])?rolesNom[role]:(role||'conseiller'),classeNom||'-',eleveNom||'-',detailAction||'').catch(function(e){console.warn(e);});}
-  function save(classeCible,syncEtat){try{localStorage.setItem('hounde_eleves_'+anneeActuelle,JSON.stringify(eleves));}catch(err){alert('Mémoire pleine ! Téléchargez une sauvegarde (.JSON).');}if(estApplicationDistante)return;if(classeCible&&typeof window.synchroniserClasseFirestore==='function'){var clClean=nettoyerNomClasse(classeCible);window.synchroniserClasseFirestore(anneeActuelle,clClean,eleves.filter(function(el){return nettoyerNomClasse(el.classe)===clClean;})).catch(function(e){console.warn(e);});}else pousserToutesClassesFirestore();if(syncEtat!==false)planifierSyncEtatGlobal();}
+  function save(classeCible,syncEtat){
+    if(!estApplicationDistante){
+      dernierModifLocaleTs=Date.now();
+      if(eleves.length>0)localStorage.removeItem('hounde_annee_verrouillee_reset_'+anneeActuelle);
+    }
+    try{localStorage.setItem('hounde_eleves_'+anneeActuelle,JSON.stringify(eleves));}catch(err){alert('Mémoire pleine ! Téléchargez une sauvegarde (.JSON).');}
+    if(estApplicationDistante)return;
+    if(classeCible&&typeof window.synchroniserClasseFirestore==='function'){
+      var clClean=nettoyerNomClasse(classeCible);
+      window.synchroniserClasseFirestore(anneeActuelle,clClean,eleves.filter(function(el){return memeClasse(el.classe,clClean);})).catch(function(e){console.warn(e);});
+    }else pousserToutesClassesFirestore();
+    if(syncEtat!==false)planifierSyncEtatGlobal();
+  }
   function chargerInfosClasses(){return JSON.parse(localStorage.getItem('hounde_infos_classes_'+anneeActuelle)||'{}');}
   function sauverInfosClasses(infos){localStorage.setItem('hounde_infos_classes_'+anneeActuelle,JSON.stringify(infos));majProfs();planifierSyncEtatGlobal();}
   function obtenirDossierClasse(nom){var infos=chargerInfosClasses();if(!infos[nom])infos[nom]={profs:[],edt:[]};return{infos:infos,dossier:infos[nom]};}
@@ -622,13 +639,13 @@ document.addEventListener('DOMContentLoaded', function(){
     var infos=chargerInfosClasses(),lignes=[],vu={};
     Object.keys(infos).forEach(function(cl){
       var clClean=nettoyerNomClasse(cl);
-      if(!clClean||estAnneeScolaire(clClean)||classesSupprimeesLocale.indexOf(clClean.toLowerCase())!==-1)return;
+      if(!clClean||estAnneeScolaire(clClean)||classesSupprimeesLocale.indexOf(cleClasse(clClean))!==-1)return;
       var d=infos[cl]||{};
       ((Array.isArray(d.edt)?d.edt:[]).concat(Array.isArray(d.profs)?d.profs:[])).forEach(function(item){
         if(!item)return;
         var mat=nettoyerNomClasse(item.matiere),prof=nettoyerNomClasse(item.prof);
         if(!mat||!prof||prof==='-')return;
-        var key=clClean.toLowerCase()+'|'+normaliserMatiereAuto(mat)+'|'+prof.toLowerCase();
+        var key=cleClasse(clClean)+'|'+normaliserMatiereAuto(mat)+'|'+prof.toLowerCase();
         if(vu[key])return;vu[key]=true;
         lignes.push({classe:clClean,matiere:mat,prof:prof});
       });
@@ -639,8 +656,8 @@ document.addEventListener('DOMContentLoaded', function(){
     if(!mat||!classeCible)return'';
     var jourCible=jourSemaineDeDateISO(dateStr);
     if(!jourCible||jourCible==='Dimanche')return'';
-    var cibleMat=normaliserMatiereAuto(mat),cibleCl=nettoyerNomClasse(classeCible).toLowerCase(),infos=chargerInfosClasses();
-    var cleCl=Object.keys(infos).find(function(k){return nettoyerNomClasse(k).toLowerCase()===cibleCl;});
+    var cibleMat=normaliserMatiereAuto(mat),cibleCl=cleClasse(classeCible),infos=chargerInfosClasses();
+    var cleCl=Object.keys(infos).find(function(k){return cleClasse(k)===cibleCl;});
     if(!cleCl)return'';
     var d=infos[cleCl]||{};
     var edtMatch=(Array.isArray(d.edt)?d.edt:[]).find(function(c){
@@ -652,7 +669,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var sel=document.getElementById('ficheMatiereSelect');if(!sel)return;
     var base=['Maths','Français','Anglais','Physique-Chimie','SVT','Histoire-Géo','Éducation civique','EPS','Philosophie','Autre'];
     var val=sel.value,liste=base.slice(),infos=chargerInfosClasses();
-    var cleCl=classeCible?Object.keys(infos).find(function(k){return nettoyerNomClasse(k).toLowerCase()===nettoyerNomClasse(classeCible).toLowerCase();}):null;
+    var cleCl=classeCible?Object.keys(infos).find(function(k){return cleClasse(k)===cleClasse(classeCible);}):null;
     if(cleCl){
       var d=infos[cleCl]||{},extra=[];
       ((d.edt||[]).concat(d.profs||[])).forEach(function(c){
@@ -682,7 +699,7 @@ document.addEventListener('DOMContentLoaded', function(){
       if(Array.isArray(etat.archivesSupprimees)){etat.archivesSupprimees.forEach(function(k){marquerArchiveSupprimee(k);localStorage.removeItem(k);});}
       if(Array.isArray(etat.anneesPerso)){anneesPerso=etat.anneesPerso.slice();localStorage.setItem('hounde_annees_perso',JSON.stringify(anneesPerso));remplirSelectAnnees();}
       if(typeof etat.codeArchiveUnique==='string'&&etat.codeArchiveUnique){localStorage.setItem('hounde_code_archive',etat.codeArchiveUnique);majAffichageCodeArchive();}
-      if(Array.isArray(etat.classesListe)&&etat.classesListe.length){classesListe=etat.classesListe.map(nettoyerNomClasse).filter(function(c){return c&&!estAnneeScolaire(c)&&classesSupprimeesLocale.indexOf(c.toLowerCase())===-1;});localStorage.setItem('hounde_classes_4_6',JSON.stringify(classesListe));remplirSelectsClasses();}
+      if(Array.isArray(etat.classesListe)&&etat.classesListe.length){classesListe=etat.classesListe.map(nettoyerNomClasse).filter(function(c){return c&&!estAnneeScolaire(c)&&classesSupprimeesLocale.indexOf(cleClasse(c))===-1;});localStorage.setItem('hounde_classes_4_6',JSON.stringify(classesListe));remplirSelectsClasses();}
       if(etat.seuils&&typeof etat.seuils==='object'){seuils={avert:parseInt(etat.seuils.avert||5,10),tot:parseInt(etat.seuils.tot||10,10)};localStorage.setItem('hounde_seuils',JSON.stringify(seuils));document.getElementById('seuilAvertissement').value=seuils.avert;document.getElementById('seuilConvocationTotale').value=seuils.tot;}
       if(etat.noms&&typeof etat.noms==='object'){noms=Object.assign({},noms,etat.noms);localStorage.setItem('hounde_noms',JSON.stringify(noms));document.getElementById('nomC').textContent=noms['C'];document.getElementById('nom1').textContent=noms['1'];document.getElementById('nom2').textContent=noms['2'];if(role&&noms[role]){document.getElementById('quiConnecte').textContent=noms[role]+' ('+rolesNom[role]+')';document.getElementById('vuPar').textContent=noms[role];}}
       if(etat.infosClasses&&typeof etat.infosClasses==='object'){var cleInfosAct='hounde_infos_classes_'+anneeActuelle;var resetActif=localStorage.getItem('hounde_annee_verrouillee_reset_'+anneeActuelle)==='1';if(!resetActif||!localStorage.getItem(cleInfosAct)){localStorage.setItem(cleInfosAct,JSON.stringify(etat.infosClasses));}}
@@ -698,20 +715,23 @@ document.addEventListener('DOMContentLoaded', function(){
   window.recevoirClassesFirestore=function(docsClasses){
     if(!Array.isArray(docsClasses)||!docsClasses.length)return;
     var modifie=false,resetActif=localStorage.getItem('hounde_annee_verrouillee_reset_'+anneeActuelle)==='1';
+    var modifLocaleRecente=(Date.now()-dernierModifLocaleTs)<5000;
     estApplicationDistante=true;
     try{
       docsClasses.forEach(function(docCl){
         if(docCl.annee&&docCl.annee!==anneeActuelle)return;
         var nomCl=nettoyerNomClasse(docCl.nomClasse||docCl.id);
-        if(!nomCl||estAnneeScolaire(nomCl)||classesSupprimeesLocale.indexOf(nomCl.toLowerCase())!==-1)return;
-        if(!classesListe.some(function(c){return c.toLowerCase()===nomCl.toLowerCase();})){classesListe.push(nomCl);modifie=true;}
+        if(!nomCl||estAnneeScolaire(nomCl)||classesSupprimeesLocale.indexOf(cleClasse(nomCl))!==-1)return;
+        if(!classesListe.some(function(c){return memeClasse(c,nomCl);})){classesListe.push(nomCl);modifie=true;}
         if(Array.isArray(docCl.eleves)){
           if(resetActif&&docCl.eleves.length>0&&eleves.length===0){
             localStorage.removeItem('hounde_annee_verrouillee_reset_'+anneeActuelle);
             resetActif=false;
           }
           if(resetActif&&docCl.eleves.length>0)return;
-          var autres=eleves.filter(function(e){return nettoyerNomClasse(e.classe).toLowerCase()!==nomCl.toLowerCase();});
+          var docTs=Number(docCl.clientTs||0);
+          if(modifLocaleRecente&&docTs&&docTs<dernierModifLocaleTs)return;
+          var autres=eleves.filter(function(e){return !memeClasse(e.classe,nomCl);});
           var clEleves=docCl.eleves.map(function(el){var c=Object.assign({},el);c.classe=nomCl;if(!Array.isArray(c.absences))c.absences=[];recalculerCompteursEleve(c);return c;});
           eleves=autres.concat(clEleves);modifie=true;
         }
@@ -942,7 +962,7 @@ document.addEventListener('DOMContentLoaded', function(){
   function afficher(){
     var rech=document.getElementById('recherche').value.toLowerCase().trim(),filtre=document.getElementById('filtreClasse').value||'Toutes';
     majDossiersClasses(filtre);
-    var baseClasse=eleves.filter(function(e){return e.statut==='actif'&&(filtre==='Toutes'||e.classe===filtre);}).sort(function(a,b){return a.nom.localeCompare(b.nom,'fr');});
+    var baseClasse=eleves.filter(function(e){return e.statut==='actif'&&(filtre==='Toutes'||memeClasse(e.classe,filtre));}).sort(function(a,b){return a.nom.localeCompare(b.nom,'fr');});
     var liste=baseClasse.filter(function(e){return!rech||e.nom.toLowerCase().indexOf(rech)!==-1||(e.matricule&&e.matricule.toLowerCase().indexOf(rech)!==-1);});
     var lbl=filtre==='Toutes'?'Toutes classes':filtre;
     document.getElementById('titreClasse').textContent=lbl;document.getElementById('titreBilanClasse').textContent=lbl+' ('+anneeActuelle+')';document.getElementById('nbEleves').textContent=liste.length+' élève(s)';
@@ -959,9 +979,9 @@ document.addEventListener('DOMContentLoaded', function(){
     tbExcel.querySelectorAll('[data-fiche]').forEach(function(b){b.addEventListener('click',function(){ouvrirFiche(parseInt(b.getAttribute('data-fiche'),10));});});
     tbExcel.querySelectorAll('[data-photo]').forEach(function(inp){inp.addEventListener('change',function(e){if(!verifierModificationAutorisee('Photo élève'))return;var f=e.target.files[0];if(!f)return;compresserImage(f,220,function(u){var idx=parseInt(inp.getAttribute('data-photo'),10);eleves[idx].photo=u;save(eleves[idx].classe,false);afficher();});});});
     tbExcel.querySelectorAll('[contenteditable]').forEach(function(cell){cell.addEventListener('blur',function(){var idx=parseInt(cell.getAttribute('data-idx'),10),champ=cell.getAttribute('data-excel'),val=cell.textContent.trim()||'-';if(eleves[idx][champ]===val)return;if(!verifierModificationAutorisee('Modification élève')){afficher();return;}eleves[idx][champ]=val;save(eleves[idx].classe,false);if(champ==='nom')afficher();logActiviteEquipe(eleves[idx].classe,eleves[idx].nom,'Champ "'+champ+'" modifié');});});
-    var exp=eleves.filter(function(e){return e.statut==='expulse'&&(filtre==='Toutes'||e.classe===filtre);});
+    var exp=eleves.filter(function(e){return e.statut==='expulse'&&(filtre==='Toutes'||memeClasse(e.classe,filtre));});
     document.getElementById('listeExpulses').innerHTML=exp.length?exp.map(function(e){return'<p>'+escapeHtml(e.nom)+' - '+escapeHtml(e.classe)+' <button type="button" class="btn btn-gray" style="width:auto;padding:6px 10px" data-retour="'+eleves.indexOf(e)+'">Remettre</button></p>';}).join(''):'<i>Aucun expulsé</i>';
-    var ab=eleves.filter(function(e){return e.statut==='abandon'&&(filtre==='Toutes'||e.classe===filtre);});
+    var ab=eleves.filter(function(e){return e.statut==='abandon'&&(filtre==='Toutes'||memeClasse(e.classe,filtre));});
     document.getElementById('listeAbandon').innerHTML=ab.length?ab.map(function(e){return'<p>'+escapeHtml(e.nom)+' - '+escapeHtml(e.classe)+' <button type="button" class="btn btn-gray" style="width:auto;padding:6px 10px" data-retour="'+eleves.indexOf(e)+'">Remettre</button></p>';}).join(''):'<i>Aucun abandon</i>';
     document.querySelectorAll('[data-retour]').forEach(function(b){b.addEventListener('click',function(){if(!verifierModificationAutorisee('Réintégration'))return;var idx=parseInt(b.getAttribute('data-retour'),10);eleves[idx].statut='actif';save(eleves[idx].classe,false);afficher();});});
     var tb=document.getElementById('tbodyBilan');tb.innerHTML='';
@@ -1110,7 +1130,10 @@ window.deconnecterFirebaseEquipe = async function(){
 window.synchroniserClasseFirestore = async function(annee, nomClasse, elevesClasse){
   if(!window.db || !nomClasse || !auth.currentUser) return;
   const an = annee || "2026-2027";
-  const payload = {annee:an, nomClasse:nomClasse, eleves:elevesClasse||[], misAJourLe:serverTimestamp(), clientTs:Date.now()};
+  const ts = (typeof window.obtenirDernierModifLocaleTs === "function" && window.obtenirDernierModifLocaleTs() > 0)
+    ? window.obtenirDernierModifLocaleTs()
+    : Date.now();
+  const payload = {annee:an, nomClasse:nomClasse, eleves:elevesClasse||[], misAJourLe:serverTimestamp(), clientTs:ts};
   if(!verifierTailleDoc("classe "+nomClasse, payload)) return;
   try{
     await setDoc(doc(window.db,"classe",idDocClasseAnnee(an,nomClasse)), payload, {merge:true});
@@ -1237,4 +1260,3 @@ onAuthStateChanged(auth, (user)=>{
 </script>
 </body>
 </html>
-
