@@ -310,7 +310,6 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid var(--blue-60
   </div>
 </details>
 </div>
-
 <div class="card" id="zoneBilan">
 <details class="fenetre-boite" open>
   <summary>BILAN TRIMESTRIEL - POINTS À RETIRER (<span id="titreBilanClasse">Toutes classes</span>)</summary>
@@ -377,7 +376,6 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid var(--blue-60
   <div class="fenetre-corps"><div id="alertes"><p>Aucune alerte pour le moment.</p></div></div>
 </details>
 </div>
-
 <div class="card card-jaune no-print">
 <details class="fenetre-boite">
   <summary>SAUVEGARDE DE SÉCURITÉ &amp; TRANSFERT (TÉLÉPHONE / PC)</summary>
@@ -405,6 +403,7 @@ td[contenteditable="true"]:focus{background:#fff;outline:2px solid var(--blue-60
       <button type="button" class="btn btn-gray" id="btnChangerCodeArchive" style="max-width:240px">ENREGISTRER CODE UNIQUE</button>
     </div>
     <button type="button" class="btn btn-blue" id="btnArchiver">VERROUILLER L'ANNÉE CHOISIE (CODE UNIQUE)</button>
+    <button type="button" class="btn btn-gold" id="btnDebloquerAnneeActive">DÉBLOQUER L'ANNÉE ACTIVE (CONSEILLER)</button>
     <p id="txtArchive" style="font-size:12px;text-align:center">Seul le Conseiller peut verrouiller ou déverrouiller une année.</p>
     <div id="listeArchives"></div>
     <div id="ficheBilanArchive" class="sous-bloc-classe hidden" style="margin-top:12px"></div>
@@ -494,24 +493,47 @@ document.addEventListener('DOMContentLoaded', function(){
   var valeurPointActuelle=parseFloat(localStorage.getItem('hounde_valeur_point')||'2');
   if(isNaN(valeurPointActuelle)||valeurPointActuelle<0)valeurPointActuelle=2;
   document.getElementById('valeurPoint').value=valeurPointActuelle;
+
   var JOURS_LOCK_MS=14*24*60*60*1000;
   function etatVerrouillageAnnee(an){
-    var raw=localStorage.getItem('archive_'+(an||anneeActuelle));
+    var cible=an||anneeActuelle;
+    var raw=localStorage.getItem('archive_'+cible);
     if(!raw)return{verrouillee:false,expiree14j:false,joursRestants:null};
     var d;try{d=JSON.parse(raw);}catch(e){return{verrouillee:false,expiree14j:false,joursRestants:null};}
     if(!d||d.verrouille!==true)return{verrouillee:false,expiree14j:false,joursRestants:null};
     var debut=Number(d.verrouilleLe||d.verrouilleTs||0);
-    if(!debut||isNaN(debut))return{verrouillee:true,expiree14j:false,joursRestants:14};
+    if(!debut||isNaN(debut)||debut>Date.now()){
+      debut=Date.now();
+      d.verrouilleLe=debut;d.verrouilleTs=debut;
+      try{localStorage.setItem('archive_'+cible,JSON.stringify(d));}catch(_){}
+    }
     var el=Math.max(0,Date.now()-debut);
     return{verrouillee:true,expiree14j:el>=JOURS_LOCK_MS,joursRestants:Math.max(0,Math.ceil((JOURS_LOCK_MS-el)/86400000))};
   }
   function verifierModificationAutorisee(label){
     var st=etatVerrouillageAnnee(anneeActuelle);
     if(!st.verrouillee)return true;
-    if(st.expiree14j){alert('Année verrouillée (+14 jours) : modification bloquée.');return false;}
+    if(st.expiree14j&&role!=='C'){alert('Année verrouillée (+14 jours) : modification réservée au Conseiller.');return false;}
     if(role==='C')return true;
     alert('Année archivée : '+(label||'modification')+' réservée au Conseiller.');
     return false;
+  }
+  function debloquerAnneeActiveConseiller(an){
+    if(role!=='C'){alert('Seul le Conseiller peut débloquer une année.');return;}
+    var cible=an||anneeActuelle;
+    localStorage.removeItem('archive_'+cible);
+    localStorage.removeItem('hounde_annee_verrouillee_reset_'+cible);
+    demarquerArchiveSupprimee('archive_'+cible);
+    if(typeof window.supprimerArchiveFirestore==='function'){
+      window.supprimerArchiveFirestore(cible).catch(function(){});
+    }
+    pousserEtatGlobalMaintenant();
+    pousserToutesClassesFirestore();
+    majArchives();
+    majBoutonArchive();
+    afficher();
+    logActiviteEquipe('Archive',cible,'Déblocage manuel par le Conseiller');
+    alert('Année '+cible+' débloquée ! Vous pouvez ajouter ou supprimer des élèves.');
   }
   function verrouillerDossierUnique(anCible,snapFourni){
     var cle='archive_'+anCible,existant={};
@@ -685,6 +707,10 @@ document.addEventListener('DOMContentLoaded', function(){
         if(!nomCl||estAnneeScolaire(nomCl)||classesSupprimeesLocale.indexOf(nomCl.toLowerCase())!==-1)return;
         if(!classesListe.some(function(c){return c.toLowerCase()===nomCl.toLowerCase();})){classesListe.push(nomCl);modifie=true;}
         if(Array.isArray(docCl.eleves)){
+          if(resetActif&&docCl.eleves.length>0&&eleves.length===0){
+            localStorage.removeItem('hounde_annee_verrouillee_reset_'+anneeActuelle);
+            resetActif=false;
+          }
           if(resetActif&&docCl.eleves.length>0)return;
           var autres=eleves.filter(function(e){return nettoyerNomClasse(e.classe).toLowerCase()!==nomCl.toLowerCase();});
           var clEleves=docCl.eleves.map(function(el){var c=Object.assign({},el);c.classe=nomCl;if(!Array.isArray(c.absences))c.absences=[];recalculerCompteursEleve(c);return c;});
@@ -827,8 +853,8 @@ document.addEventListener('DOMContentLoaded', function(){
   function obtenirCodeArchiveUnique(){return localStorage.getItem('hounde_code_archive')||'LRH2026';}
   function majAffichageCodeArchive(){var el=document.getElementById('codeArchiveActuelAffichage');if(el)el.textContent=obtenirCodeArchiveUnique();}
   majAffichageCodeArchive();
-  function majBoutonArchive(){var estC=(role==='C');document.getElementById('btnArchiver').disabled=!estC;document.getElementById('btnChangerCodeArchive').disabled=!estC;document.getElementById('txtArchive').textContent=estC?'Mode Conseiller actif : verrouillage 14j et restauration avant 14j disponibles.':'Seul le Conseiller peut verrouiller ou déverrouiller une année.';majAffichageCodeArchive();}
-  function verifierCodeArchiveUnique(){if(role!=='C'){alert('Seul le Conseiller peut verrouiller une année !');return false;}var t=document.getElementById('codeArchive').value.trim(),v=obtenirCodeArchiveUnique();if(!t||t!==v){alert('Code unique incorrect !');return false;}return true;}
+  function majBoutonArchive(){var estC=(role==='C');document.getElementById('btnArchiver').disabled=!estC;var btnDebloc=document.getElementById('btnDebloquerAnneeActive');if(btnDebloc)btnDebloc.disabled=!estC;document.getElementById('btnChangerCodeArchive').disabled=!estC;document.getElementById('txtArchive').textContent=estC?'Mode Conseiller actif : verrouillage 14j, déblocage et restauration disponibles.':'Seul le Conseiller peut verrouiller ou déverrouiller une année.';majAffichageCodeArchive();}
+  function verifierCodeArchiveUnique(){if(role!=='C'){alert('Seul le Conseiller peut verrouiller ou déverrouiller une année !');return false;}var t=document.getElementById('codeArchive').value.trim(),v=obtenirCodeArchiveUnique();if(!t||t!==v){alert('Code unique incorrect !');return false;}return true;}
   document.getElementById('btnChangerCodeArchive').addEventListener('click',function(){if(role!=='C')return;var nv=document.getElementById('nouveauCodeArchive').value.trim();if(!nv)return;localStorage.setItem('hounde_code_archive',nv);document.getElementById('codeArchive').value=nv;document.getElementById('nouveauCodeArchive').value='';majAffichageCodeArchive();planifierSyncEtatGlobal();alert('Code unique enregistré : '+nv);});
   function afficherMessageArchiveVidee(an,dejaArchivee){var txt=document.getElementById('txtArchive');var msg=dejaArchivee?('<b>'+escapeHtml(an)+' est déjà verrouillée et archivée.</b> Vos classes, listes d\'élèves et courbes restent intactes dans les archives.'):('<b>Dossiers de classes et tableau de bord Excel vidés et archivés dans « ARCHIVE ANNÉE - VERROUILLÉE ».</b> ('+escapeHtml(an)+')');if(txt)txt.innerHTML=msg;var box=document.getElementById('ficheBilanArchive');if(box){box.innerHTML='<p style="margin:0;color:var(--navy-900);font-weight:700">'+msg+'</p>';box.classList.remove('hidden');}}
   function archiveContientDonnees(raw){if(!raw)return false;try{var d=JSON.parse(raw);return(Array.isArray(d.eleves)&&d.eleves.length>0)||(Array.isArray(d.courbes)&&d.courbes.some(function(s){return(s.total||0)>0||(s.just||0)>0||(s.nonjust||0)>0;}));}catch(e){return false;}}
@@ -853,6 +879,12 @@ document.addEventListener('DOMContentLoaded', function(){
     reinitialiserInfosClassesPourNouvelleAnnee(anneeActuelle);
     classesListe.forEach(function(cl){if(!estAnneeScolaire(cl)&&typeof window.synchroniserClasseFirestore==='function')window.synchroniserClasseFirestore(anneeActuelle,cl,[]);});
     majDossierClasseDetail(document.getElementById('filtreClasse').value);majProfs();majArchives();afficher();afficherMessageArchiveVidee(an,false);pousserEtatGlobalMaintenant();logActiviteEquipe('Archive',an,'Année verrouillée (14j) : élèves, profs, EDT, courbes & analyse archivés');
+  });
+
+  var btnDebloc=document.getElementById('btnDebloquerAnneeActive');
+  if(btnDebloc)btnDebloc.addEventListener('click',function(){
+    if(!verifierCodeArchiveUnique())return;
+    if(confirm('Débloquer '+anneeActuelle+' et conserver les élèves actuels ?'))debloquerAnneeActiveConseiller(anneeActuelle);
   });
   function afficherBilanArchive(cleArchive){
     var d=JSON.parse(localStorage.getItem(cleArchive)||'{}'),box=document.getElementById('ficheBilanArchive');if(!box||!d.annee){alert('Archive introuvable.');return;}
@@ -879,7 +911,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   function restaurerArchiveAvant14Jours(an,cleArchive){
     var st=(typeof etatVerrouillageAnnee==='function')?etatVerrouillageAnnee(an):{expiree14j:false,joursRestants:14};
-    if(st&&st.expiree14j){alert('Délai de 14 jours dépassé : le déverrouillage et la restauration de '+an+' sont définitivement impossibles.');return;}
+    if(st&&st.expiree14j&&role!=='C'){alert('Délai de 14 jours dépassé : seul le Conseiller peut débloquer '+an+'.');return;}
     var raw=localStorage.getItem(cleArchive);if(!raw){alert('Snapshot introuvable pour '+an+'.');return;}
     var snap=JSON.parse(raw||'{}');localStorage.removeItem('hounde_annee_verrouillee_reset_'+anneeActuelle);
     if(Array.isArray(snap.classesListe)&&snap.classesListe.length){classesListe=snap.classesListe.map(nettoyerNomClasse).filter(function(c){return!estClasseExclueBilanArchive(c);});localStorage.setItem('hounde_classes_4_6',JSON.stringify(classesListe));remplirSelectsClasses();}
@@ -893,14 +925,14 @@ document.addEventListener('DOMContentLoaded', function(){
     }
     if(typeof deverrouillerDossierUnique==='function')deverrouillerDossierUnique(an);else{localStorage.removeItem(cleArchive);marquerArchiveSupprimee(cleArchive);}
     var box=document.getElementById('ficheBilanArchive');if(box){box.innerHTML='';box.classList.add('hidden');}
-    majDossierClasseDetail(document.getElementById('filtreClasse').value);majProfs();synchroniserSelectMatieresFiche();majArchives();afficher();majBoutonArchive();pousserEtatGlobalMaintenant();logActiviteEquipe('Archive',an,'Déverrouillée avant 14j et restaurée à l\'identique');
+    majDossierClasseDetail(document.getElementById('filtreClasse').value);majProfs();synchroniserSelectMatieresFiche();majArchives();afficher();majBoutonArchive();pousserEtatGlobalMaintenant();logActiviteEquipe('Archive',an,'Déverrouillée et restaurée à l\'identique');
   }
   function majArchives(){
     var html='',trouve=false;
     for(var k in localStorage){
       if(k.indexOf('archive_')===0){
         trouve=true;var an=k.replace('archive_',''),st=(typeof etatVerrouillageAnnee==='function')?etatVerrouillageAnnee(an):{expiree14j:false,joursRestants:14};
-        var btnDeverr=st.expiree14j?'<span style="color:var(--danger-900);font-weight:800;font-size:12px">Déverrouillage impossible (+14j)</span>':'<button type="button" class="btn btn-red" style="width:auto;padding:6px 10px" data-desarch="'+escapeHtml(an)+'" data-cle="'+escapeHtml(k)+'">DÉVERROUILLER</button>';
+        var btnDeverr='<button type="button" class="btn btn-red" style="width:auto;padding:6px 10px" data-desarch="'+escapeHtml(an)+'" data-cle="'+escapeHtml(k)+'">'+(st.expiree14j?'FORCER DÉBLOCAGE (+14j)':'DÉVERROUILLER')+'</button>';
         html+='<p><b>'+escapeHtml(an)+'</b> - VERROUILLÉ '+(st.expiree14j?'(LOCK +14j)':'('+st.joursRestants+'j restants)')+' - <button type="button" class="btn btn-gray" style="width:auto;padding:6px 10px" data-voir="'+escapeHtml(k)+'">Voir bilan</button> '+btnDeverr+'</p>';
       }
     }
@@ -992,16 +1024,6 @@ document.addEventListener('DOMContentLoaded', function(){
     badgeSync.style.background=couleur||'#081f44';
     badgeSync.style.color='#fff';
   };
-  var btnCnx=document.getElementById('btnContinuer');
-  if(btnCnx){
-    btnCnx.addEventListener('click',function(){
-      var r=document.getElementById('qui').value.trim();
-      var mdp=document.getElementById('codeAcces').value.trim();
-      if(r&&mdp&&mdp===codes[r]&&typeof window.connecterFirebaseEquipe==='function'){
-        window.connecterFirebaseEquipe(r,mdp).catch(function(e){console.warn('Auth Firebase:',e);});
-      }
-    },true);
-  }
   window.synchroniserArchiveFirestore=function(annee,snap){
     if(typeof window.sauverArchiveFirestore==='function'){
       window.sauverArchiveFirestore(annee,snap).catch(function(e){console.warn(e);});
@@ -1021,7 +1043,6 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 window.db = db;
 
-// Comptes d'équipe Firebase Authentication (vérifiez qu'il n'y a pas d'espace dans l'adresse Auth)
 const EMAILS_EQUIPE = {
   C: "conseiller.hounde@gmail.com",
   "1": "educateur1.hounde@gmail.com",
@@ -1054,7 +1075,6 @@ function normaliserRoleEquipe(role){
   if(r === "E2") return "2";
   return r;
 }
-
 let unsubAct=null, unsubCl=null, unsubEtat=null, anneeEcoute=null;
 function stopperEcoutesFirestore(){
   if(unsubAct){ unsubAct(); unsubAct=null; }
@@ -1125,6 +1145,11 @@ window.sauverArchiveFirestore = async function(annee, snap){
   if(!verifierTailleDoc("archive "+annee, payload)) return;
   await setDoc(doc(window.db,"archives",cle), payload, {merge:true});
 };
+window.supprimerArchiveFirestore = async function(annee){
+  if(!window.db || !annee || !auth.currentUser) return;
+  const cle = "archive_"+normaliserIdAnnee(annee);
+  await deleteDoc(doc(window.db,"archives",cle));
+};
 window.chargerToutesClassesFirestore = async function(annee){
   if(!window.db || !auth.currentUser) return [];
   const snap = annee ? await getDocs(query(collection(window.db,"classe"),where("annee","==",annee))) : await getDocs(collection(window.db,"classe"));
@@ -1137,6 +1162,7 @@ window.chargerEtatGlobalFirestore = async function(annee){
 };
 window.enregistrerActivite = async function(auteur, role, classe, eleve, motif){
   if(!window.db || !auth.currentUser){
+    window.dernierErreurActivite = "auth/not-signed-in";
     majEtatSync("Sync : activité non envoyée (non connecté)", "#991b1b");
     return;
   }
@@ -1152,14 +1178,15 @@ window.enregistrerActivite = async function(auteur, role, classe, eleve, motif){
   };
   try{
     await addDoc(collection(window.db,"activites"), payload);
+    window.dernierErreurActivite = null;
     majEtatSync("Sync : OK", "#15803d");
   }catch(e){
+    window.dernierErreurActivite = (e && e.code) ? e.code : String(e || 'erreur');
     console.error("Erreur Firestore activites:", e);
-    majEtatSync("Sync : activité bloquée ("+(e && e.code ? e.code : "règles")+")", "#991b1b");
+    majEtatSync("Sync : activité bloquée ("+window.dernierErreurActivite+")", "#991b1b");
     throw e;
   }
 };
-
 window.demarrerEcouteFirestore = function(anneeCible){
   if(!window.db || !auth.currentUser) return;
   const an = anneeCible || (typeof window.obtenirAnneeActive === "function" ? window.obtenirAnneeActive() : "2026-2027");
